@@ -1183,6 +1183,35 @@ CEHCTX_SIGN_RE = re.compile(
 # cephalosporin mg/kg table. Dogs and cats. Skip horse.
 # Schaad: ceftriaxone can cause reversible biliary
 # pseudolithiasis. △ Plumb.
+CEHCAIV_RE = re.compile(r"ceftriaxone", re.I)
+CEHCAIV_SIGN_RE = re.compile(
+    r"lactated ringer|"
+    r"\blrs\b|"
+    r"hartmann|"
+    r"y[ -]?site|"
+    r"calcium gluconate|"
+    r"calcium chloride|"
+    r"calcium[ -]containing|"
+    r"incompatibil|"
+    r"(?<!ceftriaxone[- ])\bcalcium\b(?![- ]ceftriaxone)|"
+    r"neonat.{0,48}(\biv\b|intravenous|calcium)|"
+    r"(\biv\b|intravenous|neonat).{0,48}calcium|"
+    r"(iv|intravenous|line|syringe|infus|y[ -]?site).{0,40}precipitat|"
+    r"precipitat.{0,40}(iv|intravenous|line|syringe|infus|y[ -]?site)",
+    re.I,
+)
+# Packet 406: named ceftriaxone plus calcium / lactated
+# Ringer / Y-site / precipitate / neonate IV only. Do
+# not fire biliary sludge without IV-calcium language
+# (405). Do not fire calcium-ceftriaxone as the biliary
+# salt without IV / LRS / Y-site language (405). Do not
+# fire MTT disulfiram (404). Do not fire MTT
+# hypoprothrombinemia (403). Do not fire cephalexin /
+# cefazolin / cefpodoxime / cefovecin. Do not use
+# aminoglycoside-beta-lactam syringe mix (372). Do not
+# harvest a cephalosporin mg/kg table. Dogs and cats.
+# Skip horse. Bradley: do not mix IV ceftriaxone with
+# calcium-containing fluids. △ Plumb.
 CPR_RE = re.compile(r"\b(cpr|cpa|arrest|asystole|pea|recover)\b", re.I)
 ANAPHYLAXIS_RE = re.compile(
     r"\banaphylax|\banaphyla|\ballergic shock\b|\bvaccine reaction\b|\bhymenoptera\b|"
@@ -7930,6 +7959,11 @@ def analyze(
         and CEHCTX_RE.search(text)
         and CEHCTX_SIGN_RE.search(text)
     )
+    steal_cehcaiv_dx = (
+        spec in {"dog", "cat"}
+        and CEHCAIV_RE.search(text)
+        and CEHCAIV_SIGN_RE.search(text)
+    )
     if fuo_named and not (
         steal_ie
         or steal_bart
@@ -8137,6 +8171,7 @@ def analyze(
         or steal_cehmtt_dx
         or steal_cehdis_dx
         or steal_cehctx_dx
+        or steal_cehcaiv_dx
     ):
         if spec == "cat":
             fuo_loc = (
@@ -23273,6 +23308,91 @@ def analyze(
         if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
             hard_stops.append(
                 "Azotemic: still no NSAID, including for ceftriaxone biliary sludge."
+            )
+
+    cehcaiv_named = (
+        spec in {"dog", "cat"}
+        and CEHCAIV_RE.search(text)
+        and CEHCAIV_SIGN_RE.search(text)
+    )
+    if cehcaiv_named:
+        if spec == "cat":
+            cehcaiv_loc = (
+                "Feline ceftriaxone-calcium IV precipitation. "
+                "Not a line-clog-alone."
+            )
+        else:
+            cehcaiv_loc = (
+                "Canine ceftriaxone-calcium IV precipitation. "
+                "Not a line-clog-alone."
+            )
+        localization = (
+            f"{localization} Also {cehcaiv_loc}"
+            if localization
+            else cehcaiv_loc
+        )
+        hard_stops.append(
+            "Do not mix ceftriaxone with calcium-containing IV "
+            "fluids, including lactated Ringer. "
+            "Do not harvest a cephalosporin mg/kg table. "
+            "Bradley: IV ceftriaxone plus calcium can "
+            "precipitate. Separate the lines. △ Plumb."
+        )
+        do_not.append(
+            "Do not call this a line-clog-alone. "
+            "Do not copy a cephalosporin recipe as lobby law. "
+            "Packet 405 still owns ceftriaxone biliary sludge "
+            "without IV-calcium / LRS / Y-site language. "
+            "Packet 404 still owns MTT disulfiram-like reaction. "
+            "Packet 403 still owns MTT hypoprothrombinemia. "
+            "Packet 372 still owns aminoglycoside-beta-lactam "
+            "syringe mix. "
+            "Cephalexin / cefazolin / cefpodoxime / cefovecin "
+            "are not this loc. "
+            "Bare calcium without named ceftriaxone is not this "
+            "loc. "
+            "Bare ceftriaxone without calcium / lactated Ringer "
+            "/ Y-site / precipitate / neonate IV language is "
+            "not this loc."
+        )
+        if spec == "cat":
+            do_next.append(
+                "Name feline ceftriaxone-calcium IV "
+                "precipitation. Not a line-clog-alone. Do not "
+                "mix with LRS or calcium gluconate. Separate "
+                "the lines. △ Plumb. Packet 405 still owns "
+                "biliary sludge. Do not copy a cephalosporin "
+                "table."
+            )
+        else:
+            do_next.append(
+                "Name canine ceftriaxone-calcium IV "
+                "precipitation. Not a line-clog-alone. Do not "
+                "mix with LRS or calcium gluconate. Separate "
+                "the lines. △ Plumb. Packet 405 still owns "
+                "biliary sludge. Do not copy a cephalosporin "
+                "table."
+            )
+        sources.append(
+            "Bradley Pediatrics 2009 PMID 19289450. Steadman "
+            "Antimicrob Agents Chemother 2010 PMID 20086152. "
+            "Monte Expert Opin Drug Saf 2008 PMID 18759704. "
+            "Gin Ann Pharmacother 2008 is pharmaceutics, "
+            "adjacent. Donnelly 2017 is recency review, not "
+            "this loc. Avci 2004 is ceftriaxone "
+            "nephrolithiasis, not this loc. Daudon 2018 is "
+            "drug-induced kidney stones, not this loc. Park "
+            "1991 is biliary calcium-ceftriaxone salt, not this "
+            "loc. Human chemistry is not canine incidence. Do "
+            "not harvest cephalosporin mg/kg. Skip horse."
+        )
+        if DEX_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no DexSP, including for ceftriaxone-calcium IV precipitation."
+            )
+        if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no NSAID, including for ceftriaxone-calcium IV precipitation."
             )
 
     gastritis_named = spec in {"dog", "cat"} and GASTRITIS_DX_RE.search(text)

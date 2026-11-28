@@ -6833,3 +6833,36 @@ Night rule: named ceftriaxone plus biliary sludge / cholelith / gallbladder prec
 - Attending: If the query is only “sludge,” why does this gate stay dark?
 - Attending: Horse ceftriaxone plus cholelithiasis — fire or skip?
 - Attending: Cat plus ceftriaxone plus calcium-ceftriaxone — which locs fire, and why?
+
+## 406. Canine ceftriaxone-calcium IV precipitation (Bradley Pediatrics 2009)
+
+No dedicated Plunkett ceftriaxone-calcium Y-site chapter in the owned SA EM splits. Bradley *Pediatrics* 2009 PMID 19289450 (95 cites, Rady Children's Hospital San Diego; loc-fit: intravenous ceftriaxone and calcium in the neonate, assessing the risk for cardiopulmonary adverse events; Wassel, Lee, Nambiar coauthors). Steadman *Antimicrob Agents Chemother* 2010 PMID 20086152 (29 cites, Midwestern University Chicago College of Pharmacy; loc-fit: evaluation of a potential clinical interaction between ceftriaxone and calcium). Monte *Expert Opin Drug Saf* 2008 PMID 18759704 (28 cites, CPL Associates Amherst NY) is ceftriaxone safety at extremes of age, adjacent. Gin *Ann Pharmacother* 2008 PMID 18230702 is clinical pharmaceutics and calcium-ceftriaxone, adjacent. Donnelly *Paediatr Drugs* 2017 PMID 27718120 (34 cites, University of Illinois at Chicago) is a recency systematic review of biliary and cardiopulmonary events, not this loc. Avci *Arch Dis Child* 2004 PMID 15499067 (55 cites, Baskent University Ankara) is ceftriaxone nephrolithiasis, not this loc. Daudon *Drugs* 2018 PMID 29264783 is drug-induced kidney stones, not this loc. Park *Gastroenterology* 1991 PMID 2019372 is biliary calcium-ceftriaxone salt, not this loc. Christensen *J Pediatr Pharmacol Ther* 2021 PMID 34588933 is recency concomitant therapy in infants, not this loc. PubMed weight (NIH iCite 2026-11-28; citations / journal / affiliation, not recency): loc-fit chemistry is Bradley Pediatrics 2009 plus Steadman AAC 2010. Do not overweight Donnelly 2017 recency or Avci / Daudon urinary-stone papers as this SA Y-site loc. Human chemistry is not canine incidence. Packet 405 still owns ceftriaxone biliary sludge without IV-calcium / LRS / Y-site language. Packet 404 still owns MTT disulfiram-like reaction. Packet 403 still owns MTT hypoprothrombinemia. Packet 372 still owns aminoglycoside-beta-lactam syringe mix. Do not harvest a cephalosporin mg/kg table as lobby law. Do not fire on bare ceftriaxone. Do not fire on bare calcium. Do not fire cephalexin / cefazolin / cefpodoxime / cefovecin. Dogs and cats. Skip horse.
+
+Agree with Bradley / Steadman: **named ceftriaxone plus calcium / lactated Ringer / Y-site / precipitate / neonate IV is not a line-clog-alone.** Do not mix with calcium-containing IV fluids. Printed cephalosporin mg/kg stay on the page (`△ Plumb`).
+
+Night split: named ceftriaxone plus calcium / lactated Ringer / Y-site / precipitate / neonate IV is canine (or feline) ceftriaxone-calcium IV precipitation; not a line-clog-alone. Bare ceftriaxone stays dark. Bare calcium stays dark. Dual biliary sludge without LRS / Y-site / IV-calcium stays 405. Dual calcium-ceftriaxone as the biliary salt without IV language stays 405. Dual biliary sludge plus LRS concatenates 405 then 406. Dual cephalexin plus LRS stays dark for this loc. Horse does not fire.
+
+Book/public traps:
+
+- Do not harvest a cephalosporin mg/kg table.
+- Do not call this a line-clog-alone.
+- Do not mix ceftriaxone into lactated Ringer.
+- Do not treat biliary sludge without IV-calcium language (405) as this loc.
+- Do not treat calcium-ceftriaxone biliary salt (405) as this loc.
+- Do not treat MTT disulfiram-like reaction (404) as this loc.
+- Do not treat MTT hypoprothrombinemia (403) as this loc.
+- Do not treat aminoglycoside-beta-lactam syringe mix (372) as this loc.
+- Do not treat Avci ceftriaxone nephrolithiasis as this loc.
+- Do not treat Donnelly 2017 recency as this loc.
+- Do not treat calcium without named ceftriaxone as this loc.
+
+Night rule: named ceftriaxone plus calcium / lactated Ringer / Y-site / precipitate / neonate IV → **Canine ceftriaxone-calcium IV precipitation. Not a line-clog-alone.** Do not mix with calcium-containing IV fluids. Separate the lines. △ Plumb.
+
+가채점 (original; not official NAVLE/board):
+- NAVLE 1: Why is ceftriaxone plus LRS not a line-flush-and-home night?
+- NAVLE 2: Why does ceftriaxone plus biliary sludge stay 405, not this loc?
+- NAVLE 3: Dual-named “ceftriaxone, LRS, biliary sludge” — which locs should fire, and why?
+- Oral: How do you tell the owner that leftover ceftriaxone is not for the same drip as calcium without inventing a mg/kg table?
+- Attending: If the query is only “calcium,” why does this gate stay dark?
+- Attending: Horse ceftriaxone plus Y-site — fire or skip?
+- Attending: Cat plus ceftriaxone plus calcium gluconate — which locs fire, and why?

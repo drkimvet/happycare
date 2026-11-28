@@ -342,6 +342,7 @@ Suggested names are short so they show up after three letters.
 | `ddx-cehmtt` | Assessment | Canine cephalosporin MTT-side-chain hypoprothrombinemia / not a coagulopathy-alone |
 | `ddx-cehdis` | Assessment | Canine cephalosporin MTT disulfiram-like reaction / not an intoxication-alone |
 | `ddx-cehctx` | Assessment | Canine ceftriaxone biliary sludge / not a cholecystitis-alone |
+| `ddx-cehcaiv` | Assessment | Canine ceftriaxone-calcium IV precipitation / not a line-clog-alone |
 | `ddx-uti` | Assessment | Sporadic cystitis |
 | `ddx-rabbit` | Assessment | Rabbit not eating |
 | `dc-master` | Discharge | Generic ER home |
@@ -437,6 +438,7 @@ Suggested names are short so they show up after three letters.
 | `dc-cehmtt` | Discharge | After MTT-cephalosporin / bleeding talk |
 | `dc-cehdis` | Discharge | After MTT-cephalosporin / alcohol talk |
 | `dc-cehctx` | Discharge | After ceftriaxone / biliary-sludge talk |
+| `dc-cehcaiv` | Discharge | After ceftriaxone / calcium IV-incompatibility talk |
 | `dc-ahds` | Discharge | AHDS / bloody diarrhea |
 | `dc-parvo` | Discharge | Parvo isolation / decline |
 | `dc-eclampsia` | Discharge | Eclampsia / nursing tetany |
@@ -5107,6 +5109,21 @@ DDX:
 Do not: harvest a cephalosporin mg/kg table. Call this a cholecystitis-alone. Treat leftover cephalexin as this loc. Treat 180 kiwi without named ceftriaxone as this loc.
 Do next: Name canine ceftriaxone biliary sludge. Not a cholecystitis-alone. Stop or adjust the drug. Ultrasound. △ Plumb. Packet 180 still owns mucocele. Do not copy a cephalosporin table.
 
+### `ddx-cehcaiv`
+
+Ceftriaxone-calcium IV precipitation — {{patient.name}}
+Canine ceftriaxone-calcium IV precipitation [yes / not]. Not a line-clog-alone [yes / not]. Do not mix with LRS / calcium [ ]. Packet 405 cehctx [ ]. Packet 372 mix [ ]. Packet 404 cehdis [ ]. Bare calcium [ ].
+
+DDX:
+1. Named ceftriaxone plus calcium / lactated Ringer / Y-site / precipitate / neonate IV — **Canine ceftriaxone-calcium IV precipitation. Not a line-clog-alone**
+2. Bradley Pediatrics 2009 PMID 19289450: do not mix IV ceftriaxone with calcium-containing fluids. Separate the lines. △ Plumb
+3. Packet 405 owns biliary sludge without IV-calcium / LRS / Y-site language. Packet 404 owns MTT disulfiram. Packet 403 owns MTT hypoprothrombinemia. Packet 372 owns AG-beta-lactam mix. Cephalexin / cefazolin / cefpodoxime / cefovecin are not this loc. Bare calcium is not this loc
+4. Do not harvest a cephalosporin table. Steadman 2010 is the clinical-interaction paper. Avci 2004 is nephrolithiasis, not this loc. Park 1991 is biliary calcium-ceftriaxone salt, not this loc. Donnelly 2017 is recency, not this loc
+5. Dog or cat can fire. Horse does not fire. Bare ceftriaxone or bare calcium stays dark. Dual biliary sludge plus LRS concatenates 405 then this loc. Do not copy a cephalosporin table
+
+Do not: harvest a cephalosporin mg/kg table. Call this a line-clog-alone. Mix ceftriaxone into LRS. Treat 405 calcium-ceftriaxone biliary salt as this loc.
+Do next: Name canine ceftriaxone-calcium IV precipitation. Not a line-clog-alone. Do not mix with LRS or calcium gluconate. Separate the lines. △ Plumb. Packet 405 still owns biliary sludge. Do not copy a cephalosporin table.
+
 ### `ddx-uti`
 
 Lower urinary — {{patient.name}}
@@ -5880,6 +5897,14 @@ Return now for vomiting, collapse, flushing, or if {{patient.pronoun}} is worse.
 We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover ceftriaxone from home.
 
 Return now for a painful belly, jaundice, collapse, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
+
+### `dc-cehcaiv`
+
+{{patient.name}} had ceftriaxone around a calcium-containing intravenous fluid, including lactated Ringer. Those two can form a precipitate in the line. Using leftover ceftriaxone in the same drip as calcium is not a simple clogged-line problem, and leftover cephalexin is not this problem. This is not a simple line-flush-and-home plan.
+
+We named the drug and separated or changed the fluids. Give only the medicines we sent, as labeled. Do not add leftover ceftriaxone from home.
+
+Return now for collapse, breathing trouble, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
 
 ### `dc-ahds`
 

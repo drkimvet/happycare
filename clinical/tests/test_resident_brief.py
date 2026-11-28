@@ -16385,6 +16385,91 @@ class ResidentBriefTests(unittest.TestCase):
         self.assertNotIn("feline ceftriaxone biliary sludge", loc)
         self.assertIsNone(b["mg_per_kg"])
 
+    def test_canine_cehcaiv_is_not_a_line_clog_alone(self):
+        b = analyze("dog", "ceftriaxone, LRS")
+        loc = b["localization"].lower()
+        self.assertIn("canine ceftriaxone-calcium iv precipitation", loc)
+        self.assertIn("not a line-clog-alone", loc)
+        joined = " ".join(b["hard_stops"] + b["do_not"] + b["do_next"]).lower()
+        self.assertIn("do not mix ceftriaxone with calcium-containing iv fluids", joined)
+        self.assertIn("cephalosporin mg/kg", joined)
+        self.assertNotIn("canine ceftriaxone biliary sludge", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_ceftriaxone_ysite_fires_cehcaiv(self):
+        b = analyze("dog", "ceftriaxone, Y-site")
+        loc = b["localization"].lower()
+        self.assertIn("canine ceftriaxone-calcium iv precipitation", loc)
+        self.assertIn("not a line-clog-alone", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_feline_ceftriaxone_calcium_gluconate_fires_cehcaiv(self):
+        b = analyze("cat", "ceftriaxone, calcium gluconate")
+        loc = b["localization"].lower()
+        self.assertIn("feline ceftriaxone-calcium iv precipitation", loc)
+        self.assertIn("not a line-clog-alone", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_ceftriaxone_neonate_iv_fires_cehcaiv(self):
+        b = analyze("dog", "ceftriaxone, neonate, IV")
+        loc = b["localization"].lower()
+        self.assertIn("canine ceftriaxone-calcium iv precipitation", loc)
+        self.assertIn("not a line-clog-alone", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehctx_concatenates_with_cehcaiv(self):
+        b = analyze("dog", "ceftriaxone, biliary sludge, LRS")
+        loc = b["localization"].lower()
+        self.assertIn("canine ceftriaxone biliary sludge", loc)
+        self.assertIn("canine ceftriaxone-calcium iv precipitation", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehctx_is_not_cehcaiv(self):
+        b = analyze("dog", "ceftriaxone, biliary sludge")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine ceftriaxone biliary sludge", loc)
+        self.assertNotIn("canine ceftriaxone-calcium iv precipitation", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_calcium_ceftriaxone_salt_is_not_cehcaiv(self):
+        b = analyze("dog", "ceftriaxone, calcium-ceftriaxone")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine ceftriaxone biliary sludge", loc)
+        self.assertNotIn("canine ceftriaxone-calcium iv precipitation", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephalexin_lrs_is_not_cehcaiv(self):
+        b = analyze("dog", "cephalexin, LRS")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine ceftriaxone-calcium iv precipitation", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehdis_is_not_cehcaiv(self):
+        b = analyze("dog", "cefotetan, alcohol")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin mtt disulfiram-like reaction", loc)
+        self.assertNotIn("canine ceftriaxone-calcium iv precipitation", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_bare_ceftriaxone_is_not_cehcaiv(self):
+        b = analyze("dog", "ceftriaxone")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine ceftriaxone-calcium iv precipitation", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_bare_calcium_is_not_cehcaiv(self):
+        b = analyze("dog", "calcium")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine ceftriaxone-calcium iv precipitation", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_horse_is_not_cehcaiv(self):
+        b = analyze("horse", "ceftriaxone, LRS")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine ceftriaxone-calcium iv precipitation", loc)
+        self.assertNotIn("feline ceftriaxone-calcium iv precipitation", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
     def test_pancreatitis_jaundice_concatenates_not_mucocele(self):
         b = analyze("dog", "pancreatitis, jaundice")
         loc = (b["localization"] or "").lower()
