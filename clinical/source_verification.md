@@ -6930,3 +6930,35 @@ Night rule: named ceftriaxone plus bilirubin / hyperbilirubin / kernicterus / al
 - Attending: If the query is only “jaundice,” why does this gate stay dark?
 - Attending: Horse ceftriaxone plus kernicterus — fire or skip?
 - Attending: Cat plus ceftriaxone plus bilirubin — which locs fire, and why?
+
+## 409. Canine cephalosporin false-positive Direct Coombs (Molthan NEJM 1967)
+
+No dedicated Plunkett cephalosporin-DAT chapter in the owned SA EM splits. Molthan *N Engl J Med* 1967 PMID 6054993 (119 cites; loc-fit: positive direct Coombs tests due to cephalothin; Reidenberg, Eichman coauthors; affiliation not in PubMed XML). Gralnick *JAMA* 1967 PMID 5335833 (82 cites; loc-fit: Coombs-positive reactions associated with sodium cephalothin therapy; Wright, McGinniss coauthors). Gralnick *JAMA* 1971 PMID 4998514 (71 cites) is hemolytic anemia associated with cephalothin, not this loc (true hemolysis sits with 392). Garratty *Am J Med* 1975 PMID 1090160 (118 cites) is drug-induced immune hemolytic anemia, not this loc. Garratty *Hematology Am Soc Hematol Educ Program* 2009 PMID 20008184 (162 cites) is DIIHA, not this loc. Arndt *Transfusion* 2009 PMID 19192254 (37 cites, American Red Cross Southern California) is oxaliplatin NIPA, not this named-cephalosporin loc. Duran-Suarez *Transfusion* 1987 PMID 3590289 is disulfide-bond adsorption chemistry, adjacent. PubMed weight (NIH iCite 2026-11-28; citations / journal / affiliation, not recency): loc-fit chemistry is Molthan NEJM 1967 plus Gralnick JAMA 1967. Do not overweight Garratty DIIHA papers or Gralnick 1971 hemolysis as this false-positive DAT loc. Human chemistry is not canine incidence. Packet 392 still owns true cephalosporin-associated IMHA (named cephalexin / cefazolin / cefpodoxime / cefovecin plus IMHA / hemolysis / spherocyte). Packet 126 still owns IMHA without named cephalosporin. Packet 408 still owns ceftriaxone bilirubin displacement. Packet 405 still owns ceftriaxone biliary sludge. Do not harvest a cephalosporin mg/kg table as lobby law. Do not fire on bare cephalosporin. Do not fire on bare Coombs. Dogs and cats. Skip horse.
+
+Agree with Molthan / Gralnick 1967: **named cephalosporin plus Coombs / DAT / direct antiglobulin / protein adsorption is not an IMHA-alone.** Stop or change the drug. Printed cephalosporin mg/kg stay on the page (`△ Plumb`).
+
+Night split: named cephalosporin / ceftriaxone / cephalexin / cefazolin plus Coombs / DAT / direct antiglobulin / protein adsorption is canine (or feline) cephalosporin false-positive Direct Coombs; not an IMHA-alone. Bare cephalosporin stays dark. Bare Coombs stays dark. Dual IMHA / hemolysis / spherocyte without Coombs / DAT stays 392. Dual ceftriaxone plus bilirubin without Coombs stays 408. Dual biliary sludge without Coombs stays 405. Dual IMHA plus Coombs concatenates 392 then 409. Dual ceftriaxone plus Coombs fires 409 without 392. Horse does not fire.
+
+Book/public traps:
+
+- Do not harvest a cephalosporin mg/kg table.
+- Do not call this an IMHA-alone.
+- Do not pred a cephalosporin-positive DAT as primary IMHA.
+- Do not treat true cephalosporin IMHA (392) as this loc.
+- Do not treat ceftriaxone bilirubin displacement (408) as this loc.
+- Do not treat ceftriaxone biliary sludge (405) as this loc.
+- Do not treat Gralnick 1971 hemolytic anemia as this loc.
+- Do not treat Garratty DIIHA as this loc.
+- Do not treat Arndt oxaliplatin NIPA as this loc.
+- Do not treat Coombs without named cephalosporin as this loc.
+
+Night rule: named cephalosporin plus Coombs / DAT / direct antiglobulin / protein adsorption → **Canine cephalosporin false-positive Direct Coombs. Not an IMHA-alone.** Stop or change the drug. △ Plumb.
+
+가채점 (original; not official NAVLE/board):
+- NAVLE 1: Why is cephalexin plus Coombs not a pred-and-home night?
+- NAVLE 2: Why does cephalexin plus IMHA stay 392, not this loc?
+- NAVLE 3: Dual-named “cephalexin, IMHA, Coombs” — which locs should fire, and why?
+- Oral: How do you tell the owner that leftover cephalexin is not the anemia plan without inventing a mg/kg table?
+- Attending: If the query is only “Coombs,” why does this gate stay dark?
+- Attending: Horse cephalexin plus DAT — fire or skip?
+- Attending: Cat plus ceftriaxone plus Coombs — which locs fire, and why?

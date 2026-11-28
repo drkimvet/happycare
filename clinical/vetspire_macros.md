@@ -345,6 +345,7 @@ Suggested names are short so they show up after three letters.
 | `ddx-cehcaiv` | Assessment | Canine ceftriaxone-calcium IV precipitation / not a line-clog-alone |
 | `ddx-cehnl` | Assessment | Canine ceftriaxone nephrolithiasis / not a urolith-alone |
 | `ddx-cehbili` | Assessment | Canine ceftriaxone bilirubin displacement / not a jaundice-alone |
+| `ddx-cehdat` | Assessment | Canine cephalosporin false-positive Direct Coombs / not an IMHA-alone |
 | `ddx-uti` | Assessment | Sporadic cystitis |
 | `ddx-rabbit` | Assessment | Rabbit not eating |
 | `dc-master` | Discharge | Generic ER home |
@@ -443,6 +444,7 @@ Suggested names are short so they show up after three letters.
 | `dc-cehcaiv` | Discharge | After ceftriaxone / calcium IV-incompatibility talk |
 | `dc-cehnl` | Discharge | After ceftriaxone / urinary-stone talk |
 | `dc-cehbili` | Discharge | After ceftriaxone / bilirubin-displacement talk |
+| `dc-cehdat` | Discharge | After cephalosporin / false-positive Coombs talk |
 | `dc-ahds` | Discharge | AHDS / bloody diarrhea |
 | `dc-parvo` | Discharge | Parvo isolation / decline |
 | `dc-eclampsia` | Discharge | Eclampsia / nursing tetany |
@@ -5158,6 +5160,21 @@ DDX:
 Do not: harvest a cephalosporin mg/kg table. Call this a jaundice-alone. Treat leftover cephalexin as this loc. Treat 405 biliary sludge as this loc.
 Do next: Name canine ceftriaxone bilirubin displacement. Not a jaundice-alone. Stop or change the drug. △ Plumb. Packet 405 still owns biliary sludge. Do not copy a cephalosporin table.
 
+### `ddx-cehdat`
+
+Cephalosporin false-positive Direct Coombs — {{patient.name}}
+Canine cephalosporin false-positive Direct Coombs [yes / not]. Not an IMHA-alone [yes / not]. Stop or change the cephalosporin [ ]. Packet 392 cehimha [ ]. Packet 126 IMHA [ ]. Packet 408 cehbili [ ]. Bare Coombs [ ].
+
+DDX:
+1. Named cephalosporin / ceftriaxone / cephalexin / cefazolin plus Coombs / DAT / direct antiglobulin / protein adsorption — **Canine cephalosporin false-positive Direct Coombs. Not an IMHA-alone**
+2. Molthan N Engl J Med 1967 PMID 6054993: cephalosporins can cause a positive Direct Coombs by non-immunologic protein adsorption. Stop or change the drug. △ Plumb
+3. Packet 392 owns true cephalosporin-associated IMHA. Packet 126 owns IMHA without named cephalosporin. Packet 408 owns ceftriaxone bilirubin displacement. Packet 405 owns biliary sludge. Bare Coombs is not this loc
+4. Do not harvest a cephalosporin table. Gralnick JAMA 1967 is Coombs-positive cephalothin. Gralnick JAMA 1971 is hemolytic anemia, not this loc. Garratty 1975 / 2009 are DIIHA, not this loc
+5. Dog or cat can fire. Horse does not fire. Bare cephalosporin or bare Coombs stays dark. Dual IMHA plus Coombs concatenates 392 then this loc. Dual ceftriaxone plus Coombs fires this loc without 392. Do not copy a cephalosporin table
+
+Do not: harvest a cephalosporin mg/kg table. Call this an IMHA-alone. Pred a DAT-positive cephalosporin as primary IMHA. Treat 392 hemolysis as this loc.
+Do next: Name canine cephalosporin false-positive Direct Coombs. Not an IMHA-alone. Stop or change the drug. △ Plumb. Packet 392 still owns true cephalosporin IMHA. Do not copy a cephalosporin table.
+
 ### `ddx-uti`
 
 Lower urinary — {{patient.name}}
@@ -5955,6 +5972,14 @@ Return now for straining to urinate, a blocked stream, collapse, or if {{patient
 We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover ceftriaxone from home.
 
 Return now for worsening yellow color, sleepiness, collapse, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
+
+### `dc-cehdat`
+
+{{patient.name}} had a positive Coombs / DAT test around a cephalosporin. That antibiotic can coat red cells with protein and turn the test positive without true immune hemolysis. Using leftover cephalexin or ceftriaxone as an anemia plan is not the same as treating IMHA. This is not a simple Coombs-and-pred-home plan.
+
+We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cephalexin, cefazolin, or ceftriaxone from home.
+
+Return now for pale gums, collapse, dark urine, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
 
 ### `dc-ahds`
 

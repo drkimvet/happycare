@@ -16650,6 +16650,79 @@ class ResidentBriefTests(unittest.TestCase):
         self.assertNotIn("feline ceftriaxone bilirubin displacement", loc)
         self.assertIsNone(b["mg_per_kg"])
 
+    def test_canine_cehdat_is_not_an_imha_alone(self):
+        b = analyze("dog", "cephalexin, Coombs")
+        loc = b["localization"].lower()
+        self.assertIn("canine cephalosporin false-positive direct coombs", loc)
+        self.assertIn("not an imha-alone", loc)
+        joined = " ".join(b["hard_stops"] + b["do_not"] + b["do_next"]).lower()
+        self.assertIn("do not pred a cephalosporin-positive dat as primary imha", joined)
+        self.assertIn("cephalosporin mg/kg", joined)
+        self.assertNotIn("canine cephalosporin-associated imha", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_ceftriaxone_dat_fires_cehdat(self):
+        b = analyze("dog", "ceftriaxone, DAT")
+        loc = b["localization"].lower()
+        self.assertIn("canine cephalosporin false-positive direct coombs", loc)
+        self.assertIn("not an imha-alone", loc)
+        self.assertNotIn("canine cephalosporin-associated imha", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_feline_cefazolin_protein_adsorption_fires_cehdat(self):
+        b = analyze("cat", "cefazolin, protein adsorption")
+        loc = b["localization"].lower()
+        self.assertIn("feline cephalosporin false-positive direct coombs", loc)
+        self.assertIn("not an imha-alone", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehimha_concatenates_with_cehdat(self):
+        b = analyze("dog", "cephalexin, IMHA, Coombs")
+        loc = b["localization"].lower()
+        self.assertIn("canine cephalosporin-associated imha", loc)
+        self.assertIn("canine cephalosporin false-positive direct coombs", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehimha_is_not_cehdat(self):
+        b = analyze("dog", "cephalexin, IMHA")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated imha", loc)
+        self.assertNotIn("canine cephalosporin false-positive direct coombs", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehbili_is_not_cehdat(self):
+        b = analyze("dog", "ceftriaxone, bilirubin")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine ceftriaxone bilirubin displacement", loc)
+        self.assertNotIn("canine cephalosporin false-positive direct coombs", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehctx_is_not_cehdat(self):
+        b = analyze("dog", "ceftriaxone, biliary sludge")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine ceftriaxone biliary sludge", loc)
+        self.assertNotIn("canine cephalosporin false-positive direct coombs", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_bare_cephalexin_is_not_cehdat(self):
+        b = analyze("dog", "cephalexin")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin false-positive direct coombs", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_bare_coombs_is_not_cehdat(self):
+        b = analyze("dog", "Coombs")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin false-positive direct coombs", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_horse_is_not_cehdat(self):
+        b = analyze("horse", "cephalexin, Coombs")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin false-positive direct coombs", loc)
+        self.assertNotIn("feline cephalosporin false-positive direct coombs", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
     def test_pancreatitis_jaundice_concatenates_not_mucocele(self):
         b = analyze("dog", "pancreatitis, jaundice")
         loc = (b["localization"] or "").lower()

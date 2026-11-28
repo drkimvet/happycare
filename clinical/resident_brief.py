@@ -1258,6 +1258,33 @@ CEHBILI_SIGN_RE = re.compile(
 # cephalosporin mg/kg table. Dogs and cats. Skip horse.
 # Fink: ceftriaxone can displace bilirubin from albumin.
 # △ Plumb.
+CEHDAT_RE = re.compile(
+    r"cephalosporin|"
+    r"ceftriaxone|"
+    r"cephalexin|"
+    r"cefazolin|"
+    r"cefpodoxime|"
+    r"cefovecin|"
+    r"cephalothin",
+    re.I,
+)
+CEHDAT_SIGN_RE = re.compile(
+    r"coombs|"
+    r"\bdat\b|"
+    r"direct antiglobulin|"
+    r"protein adsorp|"
+    r"non[- ]immunologic",
+    re.I,
+)
+# Packet 409: named cephalosporin / ceftriaxone /
+# cephalexin / cefazolin plus Coombs / DAT / direct
+# antiglobulin / protein adsorption only. Do not fire
+# true cephalosporin IMHA (392). Do not fire ceftriaxone
+# bilirubin displacement (408). Do not fire ceftriaxone
+# biliary sludge (405). Do not harvest a cephalosporin
+# mg/kg table. Dogs and cats. Skip horse. Molthan:
+# cephalosporins can cause a positive Direct Coombs by
+# non-immunologic protein adsorption. △ Plumb.
 CPR_RE = re.compile(r"\b(cpr|cpa|arrest|asystole|pea|recover)\b", re.I)
 ANAPHYLAXIS_RE = re.compile(
     r"\banaphylax|\banaphyla|\ballergic shock\b|\bvaccine reaction\b|\bhymenoptera\b|"
@@ -8020,6 +8047,11 @@ def analyze(
         and CEHBILI_RE.search(text)
         and CEHBILI_SIGN_RE.search(text)
     )
+    steal_cehdat_dx = (
+        spec in {"dog", "cat"}
+        and CEHDAT_RE.search(text)
+        and CEHDAT_SIGN_RE.search(text)
+    )
     if fuo_named and not (
         steal_ie
         or steal_bart
@@ -8230,6 +8262,7 @@ def analyze(
         or steal_cehcaiv_dx
         or steal_cehnl_dx
         or steal_cehbili_dx
+        or steal_cehdat_dx
     ):
         if spec == "cat":
             fuo_loc = (
@@ -23620,6 +23653,87 @@ def analyze(
         if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
             hard_stops.append(
                 "Azotemic: still no NSAID, including for ceftriaxone bilirubin displacement."
+            )
+
+    cehdat_named = (
+        spec in {"dog", "cat"}
+        and CEHDAT_RE.search(text)
+        and CEHDAT_SIGN_RE.search(text)
+    )
+    if cehdat_named:
+        if spec == "cat":
+            cehdat_loc = (
+                "Feline cephalosporin false-positive Direct Coombs. "
+                "Not an IMHA-alone."
+            )
+        else:
+            cehdat_loc = (
+                "Canine cephalosporin false-positive Direct Coombs. "
+                "Not an IMHA-alone."
+            )
+        localization = (
+            f"{localization} Also {cehdat_loc}"
+            if localization
+            else cehdat_loc
+        )
+        hard_stops.append(
+            "Do not pred a cephalosporin-positive DAT as "
+            "primary IMHA. "
+            "Do not harvest a cephalosporin mg/kg table. "
+            "Molthan: cephalosporins can cause a positive "
+            "Direct Coombs by non-immunologic protein "
+            "adsorption. Stop or change the drug. △ Plumb."
+        )
+        do_not.append(
+            "Do not call this an IMHA-alone. "
+            "Do not copy a cephalosporin recipe as lobby law. "
+            "Packet 392 still owns true cephalosporin-associated "
+            "IMHA. "
+            "Packet 408 still owns ceftriaxone bilirubin "
+            "displacement. "
+            "Packet 405 still owns ceftriaxone biliary sludge. "
+            "Packet 126 still owns IMHA without named "
+            "cephalosporin. "
+            "Bare Coombs without named cephalosporin is not "
+            "this loc. "
+            "Bare cephalosporin without Coombs / DAT / direct "
+            "antiglobulin / protein adsorption language is not "
+            "this loc."
+        )
+        if spec == "cat":
+            do_next.append(
+                "Name feline cephalosporin false-positive Direct "
+                "Coombs. Not an IMHA-alone. Stop or change the "
+                "drug. △ Plumb. Packet 392 still owns true "
+                "cephalosporin IMHA. Do not copy a cephalosporin "
+                "table."
+            )
+        else:
+            do_next.append(
+                "Name canine cephalosporin false-positive Direct "
+                "Coombs. Not an IMHA-alone. Stop or change the "
+                "drug. △ Plumb. Packet 392 still owns true "
+                "cephalosporin IMHA. Do not copy a cephalosporin "
+                "table."
+            )
+        sources.append(
+            "Molthan N Engl J Med 1967 PMID 6054993. Gralnick "
+            "JAMA 1967 PMID 5335833. Gralnick JAMA 1971 PMID "
+            "4998514 is cephalothin hemolytic anemia, not this "
+            "loc. Garratty Am J Med 1975 PMID 1090160 is DIIHA, "
+            "not this loc. Garratty Hematology 2009 PMID "
+            "20008184 is DIIHA, not this loc. Arndt Transfusion "
+            "2009 is oxaliplatin NIPA, not this loc. Human "
+            "chemistry is not canine incidence. Do not harvest "
+            "cephalosporin mg/kg. Skip horse."
+        )
+        if DEX_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no DexSP, including for cephalosporin false-positive Direct Coombs."
+            )
+        if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no NSAID, including for cephalosporin false-positive Direct Coombs."
             )
 
     gastritis_named = spec in {"dog", "cat"} and GASTRITIS_DX_RE.search(text)
