@@ -6866,3 +6866,35 @@ Night rule: named ceftriaxone plus calcium / lactated Ringer / Y-site / precipit
 - Attending: If the query is only “calcium,” why does this gate stay dark?
 - Attending: Horse ceftriaxone plus Y-site — fire or skip?
 - Attending: Cat plus ceftriaxone plus calcium gluconate — which locs fire, and why?
+
+## 407. Canine ceftriaxone nephrolithiasis (Avci Arch Dis Child 2004)
+
+No dedicated Plunkett ceftriaxone-nephrolithiasis chapter in the owned SA EM splits. Avci *Arch Dis Child* 2004 PMID 15499067 (55 cites, Baskent University Ankara; loc-fit: nephrolithiasis associated with ceftriaxone therapy, a prospective study in 51 children; Koktener, Uras, Catal, Karadag, Tekin coauthors). de Moor *Eur J Pediatr* 1999 PMID 10592073 (45 cites, Tweesteden Hospital Tilburg; loc-fit: ceftriaxone-associated nephrolithiasis and biliary pseudolithiasis; Egberts, Schröder coauthors). Mohkam *Pediatr Nephrol* 2007 PMID 17226043 (42 cites, Shahid Beheshti University of Medical Sciences Tehran; loc-fit: ceftriaxone associated nephrolithiasis, a prospective study in 284 children). Prince *Pediatr Radiol* 2003 PMID 12830336 (36 cites, UCSD) is a dual biliary-urinary case, adjacent. Gargollo *J Urol* 2005 PMID 15643261 (13 cites, Children's Hospital Boston) is pediatric ceftriaxone nephrolithiasis, adjacent. Biner *J Clin Ultrasound* 2006 PMID 16673364 is biliary pseudolithiasis, not this loc. Daudon *Drugs* 2018 PMID 29264783 (111 cites) is drug-induced kidney stones recency, not this loc. Park *Gastroenterology* 1991 PMID 2019372 is biliary calcium-ceftriaxone salt, not this loc. Grasberger *Ann Pharmacother* 2000 PMID 10981257 is a nephrolithiasis case, adjacent. Acun 2004 is gallbladder plus urinary precipitations, adjacent. PubMed weight (NIH iCite 2026-11-28; citations / journal / affiliation, not recency): loc-fit chemistry is Avci Arch Dis Child 2004 plus de Moor 1999 and Mohkam 2007. Do not overweight Daudon 2018 recency as this SA urinary-sludge loc. Human chemistry is not canine incidence. Packet 405 still owns ceftriaxone biliary sludge. Packet 406 still owns ceftriaxone-calcium IV precipitation. Packet 403 still owns MTT hypoprothrombinemia. Packet 365 still owns FQ crystalluria. Do not harvest a cephalosporin mg/kg table as lobby law. Do not fire on bare ceftriaxone. Do not fire on bare urolith. Do not fire cephalexin / cefazolin / cefpodoxime / cefovecin. Dogs and cats. Skip horse.
+
+Agree with Avci / de Moor / Mohkam: **named ceftriaxone plus nephrolith / urolith / urinary sludge / crystalluria / kidney stone is not a urolith-alone.** Stop or adjust the drug. Printed cephalosporin mg/kg stay on the page (`△ Plumb`).
+
+Night split: named ceftriaxone plus nephrolith / urolith / urinary sludge / crystalluria / kidney stone is canine (or feline) ceftriaxone nephrolithiasis; not a urolith-alone. Bare ceftriaxone stays dark. Bare urolith stays dark. Dual biliary sludge without urinary language stays 405. Dual LRS / Y-site without urinary language stays 406. Dual biliary sludge plus urinary sludge concatenates 405 then 407. Dual cephalexin plus nephrolith stays dark for this loc. Horse does not fire.
+
+Book/public traps:
+
+- Do not harvest a cephalosporin mg/kg table.
+- Do not call this a urolith-alone.
+- Do not send ceftriaxone urinary sludge home as a stone-first.
+- Do not treat biliary sludge (405) as this loc.
+- Do not treat ceftriaxone-calcium IV precipitation (406) as this loc.
+- Do not treat MTT hypoprothrombinemia (403) as this loc.
+- Do not treat FQ crystalluria (365) as this loc.
+- Do not treat Daudon 2018 recency as this loc.
+- Do not treat Biner 2006 biliary pseudolithiasis as this loc.
+- Do not treat urolith without named ceftriaxone as this loc.
+
+Night rule: named ceftriaxone plus nephrolith / urolith / urinary sludge / crystalluria / kidney stone → **Canine ceftriaxone nephrolithiasis. Not a urolith-alone.** Stop or adjust the drug. Ultrasound. △ Plumb.
+
+가채점 (original; not official NAVLE/board):
+- NAVLE 1: Why is ceftriaxone plus urinary sludge not a stone-and-cut night?
+- NAVLE 2: Why does ceftriaxone plus biliary sludge stay 405, not this loc?
+- NAVLE 3: Dual-named “ceftriaxone, biliary sludge, urinary sludge” — which locs should fire, and why?
+- Oral: How do you tell the owner that leftover ceftriaxone is not the stone plan without inventing a mg/kg table?
+- Attending: If the query is only “urolith,” why does this gate stay dark?
+- Attending: Horse ceftriaxone plus nephrolithiasis — fire or skip?
+- Attending: Cat plus ceftriaxone plus crystalluria — which locs fire, and why?

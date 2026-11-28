@@ -1162,7 +1162,7 @@ CEHCTX_RE = re.compile(r"ceftriaxone", re.I)
 CEHCTX_SIGN_RE = re.compile(
     r"biliary sludge|"
     r"gallbladder sludge|"
-    r"\bsludge\b|"
+    r"(?<!urinary )(?<!urine )(?<!renal )(?<!kidney )\bsludge\b|"
     r"cholelith|"
     r"gallstone|"
     r"pseudolith|"
@@ -1212,6 +1212,30 @@ CEHCAIV_SIGN_RE = re.compile(
 # harvest a cephalosporin mg/kg table. Dogs and cats.
 # Skip horse. Bradley: do not mix IV ceftriaxone with
 # calcium-containing fluids. △ Plumb.
+CEHNL_RE = re.compile(r"ceftriaxone", re.I)
+CEHNL_SIGN_RE = re.compile(
+    r"nephrolith|"
+    r"urolith|"
+    r"urinary sludge|"
+    r"urine sludge|"
+    r"renal sludge|"
+    r"kidney sludge|"
+    r"crystalluria|"
+    r"kidney stone|"
+    r"renal stone|"
+    r"urinary stone",
+    re.I,
+)
+# Packet 407: named ceftriaxone plus nephrolith / urolith /
+# urinary sludge / crystalluria / kidney stone only. Do
+# not fire biliary sludge (405). Do not fire
+# ceftriaxone-calcium IV precipitation (406). Do not
+# fire MTT hypoprothrombinemia (403). Do not fire
+# cephalexin / cefazolin / cefpodoxime / cefovecin. Do
+# not use FQ crystalluria (365). Do not harvest a
+# cephalosporin mg/kg table. Dogs and cats. Skip horse.
+# Avci: ceftriaxone can cause reversible nephrolithiasis.
+# △ Plumb.
 CPR_RE = re.compile(r"\b(cpr|cpa|arrest|asystole|pea|recover)\b", re.I)
 ANAPHYLAXIS_RE = re.compile(
     r"\banaphylax|\banaphyla|\ballergic shock\b|\bvaccine reaction\b|\bhymenoptera\b|"
@@ -7964,6 +7988,11 @@ def analyze(
         and CEHCAIV_RE.search(text)
         and CEHCAIV_SIGN_RE.search(text)
     )
+    steal_cehnl_dx = (
+        spec in {"dog", "cat"}
+        and CEHNL_RE.search(text)
+        and CEHNL_SIGN_RE.search(text)
+    )
     if fuo_named and not (
         steal_ie
         or steal_bart
@@ -8172,6 +8201,7 @@ def analyze(
         or steal_cehdis_dx
         or steal_cehctx_dx
         or steal_cehcaiv_dx
+        or steal_cehnl_dx
     ):
         if spec == "cat":
             fuo_loc = (
@@ -23393,6 +23423,89 @@ def analyze(
         if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
             hard_stops.append(
                 "Azotemic: still no NSAID, including for ceftriaxone-calcium IV precipitation."
+            )
+
+    cehnl_named = (
+        spec in {"dog", "cat"}
+        and CEHNL_RE.search(text)
+        and CEHNL_SIGN_RE.search(text)
+    )
+    if cehnl_named:
+        if spec == "cat":
+            cehnl_loc = (
+                "Feline ceftriaxone nephrolithiasis. "
+                "Not a urolith-alone."
+            )
+        else:
+            cehnl_loc = (
+                "Canine ceftriaxone nephrolithiasis. "
+                "Not a urolith-alone."
+            )
+        localization = (
+            f"{localization} Also {cehnl_loc}"
+            if localization
+            else cehnl_loc
+        )
+        hard_stops.append(
+            "Do not send ceftriaxone urinary sludge home as a "
+            "stone-first. "
+            "Do not harvest a cephalosporin mg/kg table. "
+            "Avci: ceftriaxone can cause reversible "
+            "nephrolithiasis. Stop or adjust the drug. "
+            "Ultrasound. △ Plumb."
+        )
+        do_not.append(
+            "Do not call this a urolith-alone. "
+            "Do not copy a cephalosporin recipe as lobby law. "
+            "Packet 405 still owns ceftriaxone biliary sludge. "
+            "Packet 406 still owns ceftriaxone-calcium IV "
+            "precipitation. "
+            "Packet 403 still owns MTT hypoprothrombinemia. "
+            "Packet 365 still owns FQ crystalluria. "
+            "Cephalexin / cefazolin / cefpodoxime / cefovecin "
+            "are not this loc. "
+            "Bare urolith without named ceftriaxone is not this "
+            "loc. "
+            "Bare ceftriaxone without nephrolith / urolith / "
+            "urinary sludge / crystalluria / kidney stone "
+            "language is not this loc."
+        )
+        if spec == "cat":
+            do_next.append(
+                "Name feline ceftriaxone nephrolithiasis. Not a "
+                "urolith-alone. Stop or adjust the drug. "
+                "Ultrasound. △ Plumb. Packet 405 still owns "
+                "biliary sludge. Do not copy a cephalosporin "
+                "table."
+            )
+        else:
+            do_next.append(
+                "Name canine ceftriaxone nephrolithiasis. Not a "
+                "urolith-alone. Stop or adjust the drug. "
+                "Ultrasound. △ Plumb. Packet 405 still owns "
+                "biliary sludge. Do not copy a cephalosporin "
+                "table."
+            )
+        sources.append(
+            "Avci Arch Dis Child 2004 PMID 15499067. de Moor "
+            "Eur J Pediatr 1999 PMID 10592073. Mohkam Pediatr "
+            "Nephrol 2007 PMID 17226043. Prince Pediatr Radiol "
+            "2003 is a dual biliary-urinary case, adjacent. "
+            "Gargollo J Urol 2005 is pediatric "
+            "nephrolithiasis, adjacent. Biner 2006 is biliary "
+            "pseudolithiasis, not this loc. Daudon Drugs 2018 "
+            "is kidney-stone recency, not this loc. Park 1991 "
+            "is biliary calcium-ceftriaxone salt, not this "
+            "loc. Human chemistry is not canine incidence. Do "
+            "not harvest cephalosporin mg/kg. Skip horse."
+        )
+        if DEX_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no DexSP, including for ceftriaxone nephrolithiasis."
+            )
+        if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no NSAID, including for ceftriaxone nephrolithiasis."
             )
 
     gastritis_named = spec in {"dog", "cat"} and GASTRITIS_DX_RE.search(text)

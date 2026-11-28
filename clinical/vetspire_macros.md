@@ -343,6 +343,7 @@ Suggested names are short so they show up after three letters.
 | `ddx-cehdis` | Assessment | Canine cephalosporin MTT disulfiram-like reaction / not an intoxication-alone |
 | `ddx-cehctx` | Assessment | Canine ceftriaxone biliary sludge / not a cholecystitis-alone |
 | `ddx-cehcaiv` | Assessment | Canine ceftriaxone-calcium IV precipitation / not a line-clog-alone |
+| `ddx-cehnl` | Assessment | Canine ceftriaxone nephrolithiasis / not a urolith-alone |
 | `ddx-uti` | Assessment | Sporadic cystitis |
 | `ddx-rabbit` | Assessment | Rabbit not eating |
 | `dc-master` | Discharge | Generic ER home |
@@ -439,6 +440,7 @@ Suggested names are short so they show up after three letters.
 | `dc-cehdis` | Discharge | After MTT-cephalosporin / alcohol talk |
 | `dc-cehctx` | Discharge | After ceftriaxone / biliary-sludge talk |
 | `dc-cehcaiv` | Discharge | After ceftriaxone / calcium IV-incompatibility talk |
+| `dc-cehnl` | Discharge | After ceftriaxone / urinary-stone talk |
 | `dc-ahds` | Discharge | AHDS / bloody diarrhea |
 | `dc-parvo` | Discharge | Parvo isolation / decline |
 | `dc-eclampsia` | Discharge | Eclampsia / nursing tetany |
@@ -5124,6 +5126,21 @@ DDX:
 Do not: harvest a cephalosporin mg/kg table. Call this a line-clog-alone. Mix ceftriaxone into LRS. Treat 405 calcium-ceftriaxone biliary salt as this loc.
 Do next: Name canine ceftriaxone-calcium IV precipitation. Not a line-clog-alone. Do not mix with LRS or calcium gluconate. Separate the lines. △ Plumb. Packet 405 still owns biliary sludge. Do not copy a cephalosporin table.
 
+### `ddx-cehnl`
+
+Ceftriaxone nephrolithiasis — {{patient.name}}
+Canine ceftriaxone nephrolithiasis [yes / not]. Not a urolith-alone [yes / not]. Stop or adjust ceftriaxone [ ]. Packet 405 cehctx [ ]. Packet 406 cehcaiv [ ]. Packet 365 FQ crystalluria [ ]. Bare urolith [ ].
+
+DDX:
+1. Named ceftriaxone plus nephrolith / urolith / urinary sludge / crystalluria / kidney stone — **Canine ceftriaxone nephrolithiasis. Not a urolith-alone**
+2. Avci Arch Dis Child 2004 PMID 15499067: ceftriaxone can cause reversible nephrolithiasis. Stop or adjust the drug. Ultrasound. △ Plumb
+3. Packet 405 owns biliary sludge. Packet 406 owns ceftriaxone-calcium IV precipitation. Packet 403 owns MTT hypoprothrombinemia. Packet 365 owns FQ crystalluria. Cephalexin / cefazolin / cefpodoxime / cefovecin are not this loc. Bare urolith is not this loc
+4. Do not harvest a cephalosporin table. de Moor 1999 is nephrolithiasis plus biliary pseudolithiasis. Mohkam 2007 is the 284-child prospective. Daudon 2018 is kidney-stone recency, not this loc. Biner 2006 is biliary, not this loc
+5. Dog or cat can fire. Horse does not fire. Bare ceftriaxone or bare urolith stays dark. Dual biliary sludge plus urinary sludge concatenates 405 then this loc. Do not copy a cephalosporin table
+
+Do not: harvest a cephalosporin mg/kg table. Call this a urolith-alone. Treat leftover cephalexin as this loc. Treat 405 biliary sludge as this loc.
+Do next: Name canine ceftriaxone nephrolithiasis. Not a urolith-alone. Stop or adjust the drug. Ultrasound. △ Plumb. Packet 405 still owns biliary sludge. Do not copy a cephalosporin table.
+
 ### `ddx-uti`
 
 Lower urinary — {{patient.name}}
@@ -5905,6 +5922,14 @@ Return now for a painful belly, jaundice, collapse, or if {{patient.pronoun}} is
 We named the drug and separated or changed the fluids. Give only the medicines we sent, as labeled. Do not add leftover ceftriaxone from home.
 
 Return now for collapse, breathing trouble, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
+
+### `dc-cehnl`
+
+{{patient.name}} had urinary sludge or a kidney stone around ceftriaxone. That antibiotic can form a calcium salt in urine that looks like stones on ultrasound and often goes away when the drug is stopped. Using leftover ceftriaxone as a stone plan is not the same as treating a simple urolith, and leftover cephalexin is not this problem. This is not a simple stone-and-home plan.
+
+We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover ceftriaxone from home.
+
+Return now for straining to urinate, a blocked stream, collapse, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
 
 ### `dc-ahds`
 

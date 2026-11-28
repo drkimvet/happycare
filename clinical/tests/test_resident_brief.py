@@ -16470,6 +16470,93 @@ class ResidentBriefTests(unittest.TestCase):
         self.assertNotIn("feline ceftriaxone-calcium iv precipitation", loc)
         self.assertIsNone(b["mg_per_kg"])
 
+    def test_canine_cehnl_is_not_a_urolith_alone(self):
+        b = analyze("dog", "ceftriaxone, nephrolith")
+        loc = b["localization"].lower()
+        self.assertIn("canine ceftriaxone nephrolithiasis", loc)
+        self.assertIn("not a urolith-alone", loc)
+        joined = " ".join(b["hard_stops"] + b["do_not"] + b["do_next"]).lower()
+        self.assertIn("do not send ceftriaxone urinary sludge home as a stone-first", joined)
+        self.assertIn("cephalosporin mg/kg", joined)
+        self.assertNotIn("canine ceftriaxone biliary sludge", loc)
+        self.assertNotIn("canine ceftriaxone-calcium iv precipitation", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_ceftriaxone_urinary_sludge_fires_cehnl(self):
+        b = analyze("dog", "ceftriaxone, urinary sludge")
+        loc = b["localization"].lower()
+        self.assertIn("canine ceftriaxone nephrolithiasis", loc)
+        self.assertIn("not a urolith-alone", loc)
+        self.assertNotIn("canine ceftriaxone biliary sludge", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_feline_ceftriaxone_crystalluria_fires_cehnl(self):
+        b = analyze("cat", "ceftriaxone, crystalluria")
+        loc = b["localization"].lower()
+        self.assertIn("feline ceftriaxone nephrolithiasis", loc)
+        self.assertIn("not a urolith-alone", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_ceftriaxone_kidney_stone_fires_cehnl(self):
+        b = analyze("dog", "ceftriaxone, kidney stone")
+        loc = b["localization"].lower()
+        self.assertIn("canine ceftriaxone nephrolithiasis", loc)
+        self.assertIn("not a urolith-alone", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehctx_concatenates_with_cehnl(self):
+        b = analyze("dog", "ceftriaxone, biliary sludge, urinary sludge")
+        loc = b["localization"].lower()
+        self.assertIn("canine ceftriaxone biliary sludge", loc)
+        self.assertIn("canine ceftriaxone nephrolithiasis", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehctx_is_not_cehnl(self):
+        b = analyze("dog", "ceftriaxone, biliary sludge")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine ceftriaxone biliary sludge", loc)
+        self.assertNotIn("canine ceftriaxone nephrolithiasis", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehcaiv_is_not_cehnl(self):
+        b = analyze("dog", "ceftriaxone, LRS")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine ceftriaxone-calcium iv precipitation", loc)
+        self.assertNotIn("canine ceftriaxone nephrolithiasis", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephalexin_nephrolith_is_not_cehnl(self):
+        b = analyze("dog", "cephalexin, nephrolith")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine ceftriaxone nephrolithiasis", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehmtt_is_not_cehnl(self):
+        b = analyze("dog", "cefotetan, bleeding")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin mtt-side-chain hypoprothrombinemia", loc)
+        self.assertNotIn("canine ceftriaxone nephrolithiasis", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_bare_ceftriaxone_is_not_cehnl(self):
+        b = analyze("dog", "ceftriaxone")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine ceftriaxone nephrolithiasis", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_bare_urolith_is_not_cehnl(self):
+        b = analyze("dog", "urolith")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine ceftriaxone nephrolithiasis", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_horse_is_not_cehnl(self):
+        b = analyze("horse", "ceftriaxone, nephrolith")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine ceftriaxone nephrolithiasis", loc)
+        self.assertNotIn("feline ceftriaxone nephrolithiasis", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
     def test_pancreatitis_jaundice_concatenates_not_mucocele(self):
         b = analyze("dog", "pancreatitis, jaundice")
         loc = (b["localization"] or "").lower()
