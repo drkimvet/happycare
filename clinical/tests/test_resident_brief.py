@@ -16723,6 +16723,96 @@ class ResidentBriefTests(unittest.TestCase):
         self.assertNotIn("feline cephalosporin false-positive direct coombs", loc)
         self.assertIsNone(b["mg_per_kg"])
 
+    def test_canine_cehfep_is_not_a_seizure_alone(self):
+        b = analyze("dog", "cefepime, encephalopathy")
+        loc = b["localization"].lower()
+        self.assertIn("canine cefepime neurotoxicity", loc)
+        self.assertIn("not a seizure-alone", loc)
+        joined = " ".join(b["hard_stops"] + b["do_not"] + b["do_next"]).lower()
+        self.assertIn("do not send cefepime encephalopathy home as idiopathic epilepsy", joined)
+        self.assertIn("cephalosporin mg/kg", joined)
+        self.assertNotIn("canine cephalosporin-associated seizures", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cefepime_nonconvulsive_status_fires_cehfep(self):
+        b = analyze("dog", "cefepime, nonconvulsive status")
+        loc = b["localization"].lower()
+        self.assertIn("canine cefepime neurotoxicity", loc)
+        self.assertIn("not a seizure-alone", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_feline_cefepime_myoclonus_fires_cehfep(self):
+        b = analyze("cat", "cefepime, myoclonus")
+        loc = b["localization"].lower()
+        self.assertIn("feline cefepime neurotoxicity", loc)
+        self.assertIn("not a seizure-alone", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cefepime_confusion_fires_cehfep(self):
+        b = analyze("dog", "cefepime, confusion")
+        loc = b["localization"].lower()
+        self.assertIn("canine cefepime neurotoxicity", loc)
+        self.assertIn("not a seizure-alone", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehsz_is_not_cehfep(self):
+        b = analyze("dog", "cefazolin, seizure")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated seizures", loc)
+        self.assertNotIn("canine cefepime neurotoxicity", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehcsf_is_not_cehfep(self):
+        b = analyze("dog", "cephalexin, meningitis")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin poor csf penetration", loc)
+        self.assertNotIn("canine cefepime neurotoxicity", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_procaineiv_is_not_cehfep(self):
+        b = analyze("dog", "procaine penicillin, IV")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cefepime neurotoxicity", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehdat_is_not_cehfep(self):
+        b = analyze("dog", "cephalexin, Coombs")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin false-positive direct coombs", loc)
+        self.assertNotIn("canine cefepime neurotoxicity", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_ceftriaxone_encephalopathy_is_not_cehfep(self):
+        b = analyze("dog", "ceftriaxone, encephalopathy")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cefepime neurotoxicity", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cefepime_seizure_without_encephalopathy_is_not_cehfep(self):
+        b = analyze("dog", "cefepime, seizure")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cefepime neurotoxicity", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_bare_cefepime_is_not_cehfep(self):
+        b = analyze("dog", "cefepime")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cefepime neurotoxicity", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_bare_seizure_is_not_cehfep(self):
+        b = analyze("dog", "seizure")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cefepime neurotoxicity", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_horse_is_not_cehfep(self):
+        b = analyze("horse", "cefepime, encephalopathy")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cefepime neurotoxicity", loc)
+        self.assertNotIn("feline cefepime neurotoxicity", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
     def test_pancreatitis_jaundice_concatenates_not_mucocele(self):
         b = analyze("dog", "pancreatitis, jaundice")
         loc = (b["localization"] or "").lower()

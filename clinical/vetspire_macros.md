@@ -346,6 +346,7 @@ Suggested names are short so they show up after three letters.
 | `ddx-cehnl` | Assessment | Canine ceftriaxone nephrolithiasis / not a urolith-alone |
 | `ddx-cehbili` | Assessment | Canine ceftriaxone bilirubin displacement / not a jaundice-alone |
 | `ddx-cehdat` | Assessment | Canine cephalosporin false-positive Direct Coombs / not an IMHA-alone |
+| `ddx-cehfep` | Assessment | Canine cefepime neurotoxicity / not a seizure-alone |
 | `ddx-uti` | Assessment | Sporadic cystitis |
 | `ddx-rabbit` | Assessment | Rabbit not eating |
 | `dc-master` | Discharge | Generic ER home |
@@ -445,6 +446,7 @@ Suggested names are short so they show up after three letters.
 | `dc-cehnl` | Discharge | After ceftriaxone / urinary-stone talk |
 | `dc-cehbili` | Discharge | After ceftriaxone / bilirubin-displacement talk |
 | `dc-cehdat` | Discharge | After cephalosporin / false-positive Coombs talk |
+| `dc-cehfep` | Discharge | After cefepime / encephalopathy talk |
 | `dc-ahds` | Discharge | AHDS / bloody diarrhea |
 | `dc-parvo` | Discharge | Parvo isolation / decline |
 | `dc-eclampsia` | Discharge | Eclampsia / nursing tetany |
@@ -5175,6 +5177,21 @@ DDX:
 Do not: harvest a cephalosporin mg/kg table. Call this an IMHA-alone. Pred a DAT-positive cephalosporin as primary IMHA. Treat 392 hemolysis as this loc.
 Do next: Name canine cephalosporin false-positive Direct Coombs. Not an IMHA-alone. Stop or change the drug. △ Plumb. Packet 392 still owns true cephalosporin IMHA. Do not copy a cephalosporin table.
 
+### `ddx-cehfep`
+
+Cefepime neurotoxicity — {{patient.name}}
+Canine cefepime neurotoxicity [yes / not]. Not a seizure-alone [yes / not]. Stop cefepime [ ]. EEG [ ]. Packet 402 cehsz [ ]. Packet 401 cehcsf [ ]. Packet 386 procaine [ ]. Bare seizure [ ].
+
+DDX:
+1. Named cefepime plus neurotoxicity / encephalopathy / nonconvulsive status / myoclonus / confusion — **Canine cefepime neurotoxicity. Not a seizure-alone**
+2. Fugate Crit Care 2013 PMID 24200036: cefepime can cause severe underappreciated encephalopathy. Stop the drug. EEG. △ Plumb
+3. Packet 402 owns cephalosporin-associated seizures / high CSF cefazolin. Packet 401 owns poor CSF. Packet 386 owns procaine penicillin IV CNS. Packet 409 owns false-positive Coombs. Packet 116 owns seizure without named cefepime neurotoxicity language. Cephalexin / cefazolin / cefpodoxime / cefovecin / ceftriaxone are not this loc. Bare seizure is not this loc
+4. Do not harvest a cephalosporin table. Chatellier 2002 is renal-failure neurotoxicity. Jallon 2000 is reversible encephalopathy. Bechtel 1980 is high CSF cefazolin, not this loc. 2022 Neurocrit Care is recency, not this loc
+5. Dog or cat can fire. Horse does not fire. Bare cefepime or bare seizure stays dark. Dual cefazolin plus seizure stays 402. Dual cefepime plus seizure without encephalopathy / neurotoxicity / nonconvulsive / myoclonus / confusion stays dark for this loc. Do not copy a cephalosporin table
+
+Do not: harvest a cephalosporin mg/kg table. Call this a seizure-alone. Treat leftover cefazolin as this loc. Treat 402 high-CSF cefazolin as this loc.
+Do next: Name canine cefepime neurotoxicity. Not a seizure-alone. Stop the drug. EEG. △ Plumb. Packet 402 still owns cefazolin seizures. Do not copy a cephalosporin table.
+
 ### `ddx-uti`
 
 Lower urinary — {{patient.name}}
@@ -5980,6 +5997,14 @@ Return now for worsening yellow color, sleepiness, collapse, or if {{patient.pro
 We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cephalexin, cefazolin, or ceftriaxone from home.
 
 Return now for pale gums, collapse, dark urine, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
+
+### `dc-cehfep`
+
+{{patient.name}} had confusion, twitching, or encephalopathy around cefepime. That antibiotic can irritate the brain, especially when kidneys are not clearing it, and it can look like a seizure without being simple epilepsy. Using leftover cefazolin or ceftriaxone as a seizure plan is not this problem. This is not a simple seizure-and-home plan.
+
+We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cefepime from home.
+
+Return now for another seizure, collapse, confusion, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
 
 ### `dc-ahds`
 

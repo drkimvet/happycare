@@ -6962,3 +6962,35 @@ Night rule: named cephalosporin plus Coombs / DAT / direct antiglobulin / protei
 - Attending: If the query is only “Coombs,” why does this gate stay dark?
 - Attending: Horse cephalexin plus DAT — fire or skip?
 - Attending: Cat plus ceftriaxone plus Coombs — which locs fire, and why?
+
+## 410. Canine cefepime neurotoxicity (Fugate Crit Care 2013)
+
+No dedicated Plunkett cefepime-neurotoxicity chapter in the owned SA EM splits. Fugate *Crit Care* 2013 PMID 24200036 (148 cites; loc-fit: cefepime neurotoxicity in the intensive care unit, a cause of severe, underappreciated encephalopathy; Kalimullah, Hocker, Clark, Wijdicks, Rabinstein coauthors; affiliation not in PubMed XML). Chatellier *Intensive Care Med* 2002 PMID 11907668 (82 cites, Service de Réanimation Polyvalente, Hôpital Roger Salengro, CHRU Université Lille 2; loc-fit: cefepime-induced neurotoxicity, an underestimated complication of antibiotherapy in patients with acute renal failure; Jourdain, Mangalaboyi, Ader, Chopin, Derambure coauthors). Jallon *Neurophysiol Clin* 2000 PMID 11191931 (69 cites, Epilepsy and EEG Unit, Geneva Cantonal Hospital; loc-fit: severe but reversible encephalopathy associated with cefepime; Fankhauser, Du Pasquier, Coeytaux, Picard, Hefft coauthors). Lam *Pharmacotherapy* 2006 PMID 16863493 (65 cites, St. John's University Jamaica NY) is a case report, pharmacokinetic considerations, and literature review, adjacent. Dakdouki *Int J Infect Dis* 2004 PMID 14690782 (49 cites) is cefepime-induced encephalopathy, adjacent. Durand-Maugard *J Antimicrob Chemother* 2012 PMID 22298349 (49 cites) is blood and CSF monitoring of nine cases, not a µg/mL table for the card. Bechtel *Am J Hosp Pharm* 1980 PMID 7361804 is high CSF cefazolin seizures, not this loc. 2022 *Neurocrit Care* PMID 35137352 is recency beta-lactam neurotoxicity, not this loc. PubMed weight (NIH iCite 2026-11-28; citations / journal / affiliation, not recency): loc-fit chemistry is Fugate Crit Care 2013 plus Chatellier Intensive Care Med 2002 and Jallon Neurophysiol Clin 2000. Do not overweight 2022 recency as this SA cefepime loc. Human chemistry is not canine incidence. Packet 402 still owns cephalosporin-associated seizures / high CSF cefazolin. Packet 401 still owns first-generation poor CSF penetration. Packet 386 still owns procaine penicillin IV CNS. Packet 409 still owns cephalosporin false-positive Direct Coombs. Packet 116 still owns seizure without named cefepime neurotoxicity language. Do not harvest a cephalosporin mg/kg table as lobby law. Do not fire on bare cefepime. Do not fire on bare seizure. Do not fire cephalexin / cefazolin / cefpodoxime / cefovecin / ceftriaxone. Dogs and cats. Skip horse.
+
+Agree with Fugate / Chatellier / Jallon: **named cefepime plus neurotoxicity / encephalopathy / nonconvulsive status / myoclonus / confusion is not a seizure-alone.** Stop the drug. EEG. Printed cephalosporin mg/kg stay on the page (`△ Plumb`).
+
+Night split: named cefepime plus neurotoxicity / encephalopathy / nonconvulsive status / myoclonus / confusion is canine (or feline) cefepime neurotoxicity; not a seizure-alone. Bare cefepime stays dark. Bare seizure stays dark. Dual cefazolin plus seizure stays 402. Dual cefepime plus seizure without encephalopathy / neurotoxicity / nonconvulsive / myoclonus / confusion stays dark for this loc. Dual meningitis plus cefazolin stays 401. Dual procaine penicillin IV stays 386. Dual Coombs stays 409. Horse does not fire.
+
+Book/public traps:
+
+- Do not harvest a cephalosporin mg/kg table.
+- Do not call this a seizure-alone.
+- Do not send cefepime encephalopathy home as idiopathic epilepsy.
+- Do not treat cephalosporin-associated seizures / high CSF cefazolin (402) as this loc.
+- Do not treat cephalosporin poor CSF penetration (401) as this loc.
+- Do not treat procaine penicillin IV CNS (386) as this loc.
+- Do not treat cephalosporin false-positive Direct Coombs (409) as this loc.
+- Do not treat Bechtel 1980 high CSF cefazolin as this loc.
+- Do not treat 2022 Neurocrit Care recency as this loc.
+- Do not treat seizure without named cefepime as this loc.
+
+Night rule: named cefepime plus neurotoxicity / encephalopathy / nonconvulsive status / myoclonus / confusion → **Canine cefepime neurotoxicity. Not a seizure-alone.** Stop the drug. EEG. △ Plumb.
+
+가채점 (original; not official NAVLE/board):
+- NAVLE 1: Why is cefepime plus encephalopathy not a seizure-and-home night?
+- NAVLE 2: Why does cefazolin plus seizure stay 402, not this loc?
+- NAVLE 3: Dual-named “cefepime, seizure” without encephalopathy language — which loc should fire, and why might this loc stay dark?
+- Oral: How do you tell the owner that leftover cefepime is not the seizure plan without inventing a mg/kg table?
+- Attending: If the query is only “seizure,” why does this gate stay dark?
+- Attending: Horse cefepime plus myoclonus — fire or skip?
+- Attending: Cat plus cefepime plus confusion — which locs fire, and why?

@@ -1285,6 +1285,27 @@ CEHDAT_SIGN_RE = re.compile(
 # mg/kg table. Dogs and cats. Skip horse. Molthan:
 # cephalosporins can cause a positive Direct Coombs by
 # non-immunologic protein adsorption. △ Plumb.
+CEHFEP_RE = re.compile(r"cefepime", re.I)
+CEHFEP_SIGN_RE = re.compile(
+    r"neurotox|"
+    r"encephalopath|"
+    r"nonconvulsive|"
+    r"myoclonus|"
+    r"\bconfus",
+    re.I,
+)
+# Packet 410: named cefepime plus neurotoxicity /
+# encephalopathy / nonconvulsive status / myoclonus /
+# confusion only. Do not fire cephalosporin-associated
+# seizures / high CSF cefazolin (402). Do not fire
+# cephalosporin poor CSF penetration (401). Do not fire
+# procaine penicillin IV CNS (386). Do not fire
+# cephalosporin false-positive Direct Coombs (409). Do
+# not fire cephalexin / cefazolin / cefpodoxime /
+# cefovecin / ceftriaxone. Do not harvest a
+# cephalosporin mg/kg table. Dogs and cats. Skip horse.
+# Fugate: cefepime can cause severe underappreciated
+# encephalopathy. △ Plumb.
 CPR_RE = re.compile(r"\b(cpr|cpa|arrest|asystole|pea|recover)\b", re.I)
 ANAPHYLAXIS_RE = re.compile(
     r"\banaphylax|\banaphyla|\ballergic shock\b|\bvaccine reaction\b|\bhymenoptera\b|"
@@ -8052,6 +8073,11 @@ def analyze(
         and CEHDAT_RE.search(text)
         and CEHDAT_SIGN_RE.search(text)
     )
+    steal_cehfep_dx = (
+        spec in {"dog", "cat"}
+        and CEHFEP_RE.search(text)
+        and CEHFEP_SIGN_RE.search(text)
+    )
     if fuo_named and not (
         steal_ie
         or steal_bart
@@ -8263,6 +8289,7 @@ def analyze(
         or steal_cehnl_dx
         or steal_cehbili_dx
         or steal_cehdat_dx
+        or steal_cehfep_dx
     ):
         if spec == "cat":
             fuo_loc = (
@@ -23734,6 +23761,90 @@ def analyze(
         if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
             hard_stops.append(
                 "Azotemic: still no NSAID, including for cephalosporin false-positive Direct Coombs."
+            )
+
+    cehfep_named = (
+        spec in {"dog", "cat"}
+        and CEHFEP_RE.search(text)
+        and CEHFEP_SIGN_RE.search(text)
+    )
+    if cehfep_named:
+        if spec == "cat":
+            cehfep_loc = (
+                "Feline cefepime neurotoxicity. "
+                "Not a seizure-alone."
+            )
+        else:
+            cehfep_loc = (
+                "Canine cefepime neurotoxicity. "
+                "Not a seizure-alone."
+            )
+        localization = (
+            f"{localization} Also {cehfep_loc}"
+            if localization
+            else cehfep_loc
+        )
+        hard_stops.append(
+            "Do not send cefepime encephalopathy home as "
+            "idiopathic epilepsy. "
+            "Do not harvest a cephalosporin mg/kg table. "
+            "Fugate: cefepime can cause severe underappreciated "
+            "encephalopathy. Stop the drug. EEG. △ Plumb."
+        )
+        do_not.append(
+            "Do not call this a seizure-alone. "
+            "Do not copy a cephalosporin recipe as lobby law. "
+            "Packet 402 still owns cephalosporin-associated "
+            "seizures / high CSF cefazolin. "
+            "Packet 401 still owns cephalosporin poor CSF "
+            "penetration. "
+            "Packet 386 still owns procaine penicillin IV CNS. "
+            "Packet 409 still owns cephalosporin false-positive "
+            "Direct Coombs. "
+            "Packet 116 still owns seizure without named "
+            "cefepime neurotoxicity language. "
+            "Cephalexin / cefazolin / cefpodoxime / cefovecin / "
+            "ceftriaxone are not this loc. "
+            "Bare seizure without named cefepime is not this "
+            "loc. "
+            "Bare cefepime without neurotoxicity / "
+            "encephalopathy / nonconvulsive status / myoclonus "
+            "/ confusion language is not this loc."
+        )
+        if spec == "cat":
+            do_next.append(
+                "Name feline cefepime neurotoxicity. Not a "
+                "seizure-alone. Stop the drug. EEG. △ Plumb. "
+                "Packet 402 still owns cefazolin seizures. Do "
+                "not copy a cephalosporin table."
+            )
+        else:
+            do_next.append(
+                "Name canine cefepime neurotoxicity. Not a "
+                "seizure-alone. Stop the drug. EEG. △ Plumb. "
+                "Packet 402 still owns cefazolin seizures. Do "
+                "not copy a cephalosporin table."
+            )
+        sources.append(
+            "Fugate Crit Care 2013 PMID 24200036. Chatellier "
+            "Intensive Care Med 2002 PMID 11907668. Jallon "
+            "Neurophysiol Clin 2000 PMID 11191931. Lam "
+            "Pharmacotherapy 2006 PMID 16863493 is PK review, "
+            "adjacent. Dakdouki Int J Infect Dis 2004 is "
+            "encephalopathy, adjacent. Durand-Maugard 2012 is "
+            "CSF monitoring, not a µg/mL table. Bechtel 1980 "
+            "is high CSF cefazolin, not this loc. 2022 "
+            "Neurocrit Care is recency, not this loc. Human "
+            "chemistry is not canine incidence. Do not harvest "
+            "cephalosporin mg/kg. Skip horse."
+        )
+        if DEX_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no DexSP, including for cefepime neurotoxicity."
+            )
+        if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no NSAID, including for cefepime neurotoxicity."
             )
 
     gastritis_named = spec in {"dog", "cat"} and GASTRITIS_DX_RE.search(text)
