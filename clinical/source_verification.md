@@ -6898,3 +6898,35 @@ Night rule: named ceftriaxone plus nephrolith / urolith / urinary sludge / cryst
 - Attending: If the query is only “urolith,” why does this gate stay dark?
 - Attending: Horse ceftriaxone plus nephrolithiasis — fire or skip?
 - Attending: Cat plus ceftriaxone plus crystalluria — which locs fire, and why?
+
+## 408. Canine ceftriaxone bilirubin displacement (Fink Pediatrics 1987)
+
+No dedicated Plunkett ceftriaxone-bilirubin chapter in the owned SA EM splits. Fink *Pediatrics* 1987 PMID 3684399 (43 cites, Medical College of Georgia Augusta; loc-fit: ceftriaxone effect on bilirubin-albumin binding; Karp, Robertson coauthors). Wadsworth *Antimicrob Agents Chemother* 1988 PMID 3190184 (40 cites, Temple University Health Sciences Center Philadelphia; loc-fit: in vitro displacement of bilirubin by antibiotics and 2-hydroxybenzoylglycine in newborns; Suh coauthor). Martin *Eur J Pediatr* 1993 PMID 8335024 (35 cites, University Children's Hospital Zürich; loc-fit: ceftriaxone–bilirubin–albumin interactions in the neonate, an in vivo study; Fanconi, Kälin, Zwingelstein, Crevoisier, Ruch coauthors). Gulian *J Antimicrob Chemother* 1987 PMID 3610909 (28 cites) is bilirubin displacement by ceftriaxone in neonates via free and erythrocyte-bound bilirubin, adjacent. Robertson *J Pediatr* 1988 PMID 3339510 (32 cites, Medical College of Georgia) is effect of cephalosporins on bilirubin-albumin binding, adjacent (broader cephs, not this named-drug loc). Brodersen *Mol Pharmacol* 1989 PMID 2779527 (28 cites, University of Aarhus) is ceftriaxone binding to human serum albumin competing with bilirubin, adjacent. Donnelly *Paediatr Drugs* 2017 PMID 27718120 is recency biliary and cardiopulmonary review, not this loc. 2021 *J Pediatr Pharmacol Ther* PMID 33424507 is recency ceftriaxone vs cefotaxime hyperbilirubinemia, not this loc. PubMed weight (NIH iCite 2026-11-28; citations / journal / affiliation, not recency): loc-fit chemistry is Fink Pediatrics 1987 plus Wadsworth AAC 1988 and Martin Eur J Pediatr 1993. Do not overweight Donnelly 2017 or 2021 recency as this SA displacement loc. Human chemistry is not canine incidence. Packet 405 still owns ceftriaxone biliary sludge. Packet 406 still owns ceftriaxone-calcium IV precipitation. Packet 407 still owns ceftriaxone nephrolithiasis. Packet 384 still owns tetracycline hepatotoxicity. Do not harvest a cephalosporin mg/kg table as lobby law. Do not fire on bare ceftriaxone. Do not fire on bare jaundice. Do not fire cephalexin / cefazolin / cefpodoxime / cefovecin. Dogs and cats. Skip horse.
+
+Agree with Fink / Wadsworth / Martin: **named ceftriaxone plus bilirubin / hyperbilirubin / kernicterus / albumin displacement / neonate jaundice is not a jaundice-alone.** Stop or change the drug. Printed cephalosporin mg/kg stay on the page (`△ Plumb`).
+
+Night split: named ceftriaxone plus bilirubin / hyperbilirubin / kernicterus / albumin displacement / neonate jaundice is canine (or feline) ceftriaxone bilirubin displacement; not a jaundice-alone. Bare ceftriaxone stays dark. Bare jaundice stays dark. Dual biliary sludge without bilirubin / neonate-jaundice language stays 405. Dual LRS / Y-site / neonate IV without bilirubin language stays 406. Dual nephrolith without bilirubin language stays 407. Dual tetracycline plus jaundice without ceftriaxone stays 384. Dual ceftriaxone plus jaundice without neonate / bilirubin / kernicterus stays dark. Horse does not fire.
+
+Book/public traps:
+
+- Do not harvest a cephalosporin mg/kg table.
+- Do not call this a jaundice-alone.
+- Do not send ceftriaxone home as a jaundice-first in a neonate.
+- Do not treat biliary sludge (405) as this loc.
+- Do not treat ceftriaxone-calcium IV precipitation (406) as this loc.
+- Do not treat ceftriaxone nephrolithiasis (407) as this loc.
+- Do not treat tetracycline hepatotoxicity (384) as this loc.
+- Do not treat Donnelly 2017 recency as this loc.
+- Do not treat 2021 J Pediatr Pharmacol Ther recency as this loc.
+- Do not treat jaundice without named ceftriaxone as this loc.
+
+Night rule: named ceftriaxone plus bilirubin / hyperbilirubin / kernicterus / albumin displacement / neonate jaundice → **Canine ceftriaxone bilirubin displacement. Not a jaundice-alone.** Stop or change the drug. △ Plumb.
+
+가채점 (original; not official NAVLE/board):
+- NAVLE 1: Why is ceftriaxone plus neonate jaundice not a jaundice-and-home night?
+- NAVLE 2: Why does ceftriaxone plus biliary sludge stay 405, not this loc?
+- NAVLE 3: Dual-named “ceftriaxone, neonate, jaundice, LRS” — which locs should fire, and why?
+- Oral: How do you tell the owner that leftover ceftriaxone is not the jaundice plan without inventing a mg/kg table?
+- Attending: If the query is only “jaundice,” why does this gate stay dark?
+- Attending: Horse ceftriaxone plus kernicterus — fire or skip?
+- Attending: Cat plus ceftriaxone plus bilirubin — which locs fire, and why?

@@ -1236,6 +1236,28 @@ CEHNL_SIGN_RE = re.compile(
 # cephalosporin mg/kg table. Dogs and cats. Skip horse.
 # Avci: ceftriaxone can cause reversible nephrolithiasis.
 # △ Plumb.
+CEHBILI_RE = re.compile(r"ceftriaxone", re.I)
+CEHBILI_SIGN_RE = re.compile(
+    r"hyperbilirubin|"
+    r"\bbilirubin\b|"
+    r"kernicter|"
+    r"albumin.{0,40}displac|"
+    r"displac.{0,40}(bilirubin|albumin)|"
+    r"neonat.{0,48}(jaundice|icterus|hyperbilirubin)|"
+    r"(jaundice|icterus|hyperbilirubin).{0,48}neonat",
+    re.I,
+)
+# Packet 408: named ceftriaxone plus bilirubin /
+# hyperbilirubin / kernicterus / albumin displacement /
+# neonate jaundice only. Do not fire biliary sludge
+# (405). Do not fire ceftriaxone-calcium IV
+# precipitation (406). Do not fire ceftriaxone
+# nephrolithiasis (407). Do not fire tetracycline
+# hepatotoxicity (384). Do not fire cephalexin /
+# cefazolin / cefpodoxime / cefovecin. Do not harvest a
+# cephalosporin mg/kg table. Dogs and cats. Skip horse.
+# Fink: ceftriaxone can displace bilirubin from albumin.
+# △ Plumb.
 CPR_RE = re.compile(r"\b(cpr|cpa|arrest|asystole|pea|recover)\b", re.I)
 ANAPHYLAXIS_RE = re.compile(
     r"\banaphylax|\banaphyla|\ballergic shock\b|\bvaccine reaction\b|\bhymenoptera\b|"
@@ -7993,6 +8015,11 @@ def analyze(
         and CEHNL_RE.search(text)
         and CEHNL_SIGN_RE.search(text)
     )
+    steal_cehbili_dx = (
+        spec in {"dog", "cat"}
+        and CEHBILI_RE.search(text)
+        and CEHBILI_SIGN_RE.search(text)
+    )
     if fuo_named and not (
         steal_ie
         or steal_bart
@@ -8202,6 +8229,7 @@ def analyze(
         or steal_cehctx_dx
         or steal_cehcaiv_dx
         or steal_cehnl_dx
+        or steal_cehbili_dx
     ):
         if spec == "cat":
             fuo_loc = (
@@ -23506,6 +23534,92 @@ def analyze(
         if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
             hard_stops.append(
                 "Azotemic: still no NSAID, including for ceftriaxone nephrolithiasis."
+            )
+
+    cehbili_named = (
+        spec in {"dog", "cat"}
+        and CEHBILI_RE.search(text)
+        and CEHBILI_SIGN_RE.search(text)
+    )
+    if cehbili_named:
+        if spec == "cat":
+            cehbili_loc = (
+                "Feline ceftriaxone bilirubin displacement. "
+                "Not a jaundice-alone."
+            )
+        else:
+            cehbili_loc = (
+                "Canine ceftriaxone bilirubin displacement. "
+                "Not a jaundice-alone."
+            )
+        localization = (
+            f"{localization} Also {cehbili_loc}"
+            if localization
+            else cehbili_loc
+        )
+        hard_stops.append(
+            "Do not send ceftriaxone home as a jaundice-first "
+            "in a neonate. "
+            "Do not harvest a cephalosporin mg/kg table. "
+            "Fink: ceftriaxone can displace bilirubin from "
+            "albumin. Stop or change the drug. △ Plumb."
+        )
+        do_not.append(
+            "Do not call this a jaundice-alone. "
+            "Do not copy a cephalosporin recipe as lobby law. "
+            "Packet 405 still owns ceftriaxone biliary sludge. "
+            "Packet 406 still owns ceftriaxone-calcium IV "
+            "precipitation. "
+            "Packet 407 still owns ceftriaxone nephrolithiasis. "
+            "Packet 384 still owns tetracycline hepatotoxicity. "
+            "Cephalexin / cefazolin / cefpodoxime / cefovecin "
+            "are not this loc. "
+            "Bare jaundice without named ceftriaxone is not "
+            "this loc. "
+            "Bare ceftriaxone without bilirubin / "
+            "hyperbilirubin / kernicterus / albumin "
+            "displacement / neonate jaundice language is not "
+            "this loc."
+        )
+        if spec == "cat":
+            do_next.append(
+                "Name feline ceftriaxone bilirubin "
+                "displacement. Not a jaundice-alone. Stop or "
+                "change the drug. △ Plumb. Packet 405 still "
+                "owns biliary sludge. Do not copy a "
+                "cephalosporin table."
+            )
+        else:
+            do_next.append(
+                "Name canine ceftriaxone bilirubin "
+                "displacement. Not a jaundice-alone. Stop or "
+                "change the drug. △ Plumb. Packet 405 still "
+                "owns biliary sludge. Do not copy a "
+                "cephalosporin table."
+            )
+        sources.append(
+            "Fink Pediatrics 1987 PMID 3684399. Wadsworth "
+            "Antimicrob Agents Chemother 1988 PMID 3190184. "
+            "Martin Eur J Pediatr 1993 PMID 8335024. Gulian J "
+            "Antimicrob Chemother 1987 PMID 3610909 is "
+            "neonatal free bilirubin, adjacent. Robertson J "
+            "Pediatr 1988 is broader cephalosporin binding, "
+            "adjacent. Brodersen Mol Pharmacol 1989 is HSA "
+            "competition, adjacent. Donnelly 2017 is recency "
+            "review, not this loc. 2021 J Pediatr Pharmacol "
+            "Ther PMID 33424507 is recency ceftriaxone vs "
+            "cefotaxime hyperbilirubinemia, not "
+            "this loc. Human chemistry is not canine "
+            "incidence. Do not harvest cephalosporin mg/kg. "
+            "Skip horse."
+        )
+        if DEX_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no DexSP, including for ceftriaxone bilirubin displacement."
+            )
+        if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no NSAID, including for ceftriaxone bilirubin displacement."
             )
 
     gastritis_named = spec in {"dog", "cat"} and GASTRITIS_DX_RE.search(text)

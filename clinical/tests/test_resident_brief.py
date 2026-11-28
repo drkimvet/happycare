@@ -16557,6 +16557,99 @@ class ResidentBriefTests(unittest.TestCase):
         self.assertNotIn("feline ceftriaxone nephrolithiasis", loc)
         self.assertIsNone(b["mg_per_kg"])
 
+    def test_canine_cehbili_is_not_a_jaundice_alone(self):
+        b = analyze("dog", "ceftriaxone, bilirubin")
+        loc = b["localization"].lower()
+        self.assertIn("canine ceftriaxone bilirubin displacement", loc)
+        self.assertIn("not a jaundice-alone", loc)
+        joined = " ".join(b["hard_stops"] + b["do_not"] + b["do_next"]).lower()
+        self.assertIn("do not send ceftriaxone home as a jaundice-first", joined)
+        self.assertIn("cephalosporin mg/kg", joined)
+        self.assertNotIn("canine ceftriaxone biliary sludge", loc)
+        self.assertNotIn("canine ceftriaxone nephrolithiasis", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_ceftriaxone_neonate_jaundice_fires_cehbili(self):
+        b = analyze("dog", "ceftriaxone, neonate, jaundice")
+        loc = b["localization"].lower()
+        self.assertIn("canine ceftriaxone bilirubin displacement", loc)
+        self.assertIn("not a jaundice-alone", loc)
+        self.assertNotIn("canine ceftriaxone-calcium iv precipitation", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_feline_ceftriaxone_kernicterus_fires_cehbili(self):
+        b = analyze("cat", "ceftriaxone, kernicterus")
+        loc = b["localization"].lower()
+        self.assertIn("feline ceftriaxone bilirubin displacement", loc)
+        self.assertIn("not a jaundice-alone", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_ceftriaxone_albumin_displacement_fires_cehbili(self):
+        b = analyze("dog", "ceftriaxone, albumin displacement")
+        loc = b["localization"].lower()
+        self.assertIn("canine ceftriaxone bilirubin displacement", loc)
+        self.assertIn("not a jaundice-alone", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehcaiv_concatenates_with_cehbili(self):
+        b = analyze("dog", "ceftriaxone, neonate, jaundice, LRS")
+        loc = b["localization"].lower()
+        self.assertIn("canine ceftriaxone-calcium iv precipitation", loc)
+        self.assertIn("canine ceftriaxone bilirubin displacement", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehctx_is_not_cehbili(self):
+        b = analyze("dog", "ceftriaxone, biliary sludge")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine ceftriaxone biliary sludge", loc)
+        self.assertNotIn("canine ceftriaxone bilirubin displacement", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehnl_is_not_cehbili(self):
+        b = analyze("dog", "ceftriaxone, nephrolith")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine ceftriaxone nephrolithiasis", loc)
+        self.assertNotIn("canine ceftriaxone bilirubin displacement", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_tetrahep_is_not_cehbili(self):
+        b = analyze("dog", "tetracycline, jaundice")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine tetracycline hepatotoxicity", loc)
+        self.assertNotIn("canine ceftriaxone bilirubin displacement", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephalexin_bilirubin_is_not_cehbili(self):
+        b = analyze("dog", "cephalexin, bilirubin")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine ceftriaxone bilirubin displacement", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_ceftriaxone_jaundice_without_neonate_is_not_cehbili(self):
+        b = analyze("dog", "ceftriaxone, jaundice")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine ceftriaxone bilirubin displacement", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_bare_ceftriaxone_is_not_cehbili(self):
+        b = analyze("dog", "ceftriaxone")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine ceftriaxone bilirubin displacement", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_bare_jaundice_is_not_cehbili(self):
+        b = analyze("dog", "jaundice")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine ceftriaxone bilirubin displacement", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_horse_is_not_cehbili(self):
+        b = analyze("horse", "ceftriaxone, bilirubin")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine ceftriaxone bilirubin displacement", loc)
+        self.assertNotIn("feline ceftriaxone bilirubin displacement", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
     def test_pancreatitis_jaundice_concatenates_not_mucocele(self):
         b = analyze("dog", "pancreatitis, jaundice")
         loc = (b["localization"] or "").lower()

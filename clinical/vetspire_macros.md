@@ -344,6 +344,7 @@ Suggested names are short so they show up after three letters.
 | `ddx-cehctx` | Assessment | Canine ceftriaxone biliary sludge / not a cholecystitis-alone |
 | `ddx-cehcaiv` | Assessment | Canine ceftriaxone-calcium IV precipitation / not a line-clog-alone |
 | `ddx-cehnl` | Assessment | Canine ceftriaxone nephrolithiasis / not a urolith-alone |
+| `ddx-cehbili` | Assessment | Canine ceftriaxone bilirubin displacement / not a jaundice-alone |
 | `ddx-uti` | Assessment | Sporadic cystitis |
 | `ddx-rabbit` | Assessment | Rabbit not eating |
 | `dc-master` | Discharge | Generic ER home |
@@ -441,6 +442,7 @@ Suggested names are short so they show up after three letters.
 | `dc-cehctx` | Discharge | After ceftriaxone / biliary-sludge talk |
 | `dc-cehcaiv` | Discharge | After ceftriaxone / calcium IV-incompatibility talk |
 | `dc-cehnl` | Discharge | After ceftriaxone / urinary-stone talk |
+| `dc-cehbili` | Discharge | After ceftriaxone / bilirubin-displacement talk |
 | `dc-ahds` | Discharge | AHDS / bloody diarrhea |
 | `dc-parvo` | Discharge | Parvo isolation / decline |
 | `dc-eclampsia` | Discharge | Eclampsia / nursing tetany |
@@ -5141,6 +5143,21 @@ DDX:
 Do not: harvest a cephalosporin mg/kg table. Call this a urolith-alone. Treat leftover cephalexin as this loc. Treat 405 biliary sludge as this loc.
 Do next: Name canine ceftriaxone nephrolithiasis. Not a urolith-alone. Stop or adjust the drug. Ultrasound. △ Plumb. Packet 405 still owns biliary sludge. Do not copy a cephalosporin table.
 
+### `ddx-cehbili`
+
+Ceftriaxone bilirubin displacement — {{patient.name}}
+Canine ceftriaxone bilirubin displacement [yes / not]. Not a jaundice-alone [yes / not]. Stop or change ceftriaxone [ ]. Packet 405 cehctx [ ]. Packet 406 cehcaiv [ ]. Packet 407 cehnl [ ]. Packet 384 tetrahep [ ]. Bare jaundice [ ].
+
+DDX:
+1. Named ceftriaxone plus bilirubin / hyperbilirubin / kernicterus / albumin displacement / neonate jaundice — **Canine ceftriaxone bilirubin displacement. Not a jaundice-alone**
+2. Fink Pediatrics 1987 PMID 3684399: ceftriaxone can displace bilirubin from albumin. Stop or change the drug. △ Plumb
+3. Packet 405 owns biliary sludge. Packet 406 owns ceftriaxone-calcium IV precipitation. Packet 407 owns nephrolithiasis. Packet 384 owns tetracycline hepatotoxicity. Cephalexin / cefazolin / cefpodoxime / cefovecin are not this loc. Bare jaundice is not this loc
+4. Do not harvest a cephalosporin table. Wadsworth 1988 is in vitro displacement. Martin 1993 is in vivo neonate. Donnelly 2017 is recency, not this loc. 2021 J Pediatr Pharmacol Ther is recency ceftriaxone vs cefotaxime, not this loc
+5. Dog or cat can fire. Horse does not fire. Bare ceftriaxone or bare jaundice stays dark. Dual neonate jaundice plus LRS concatenates 406 then this loc if IV-calcium language is also present. Dual ceftriaxone plus jaundice without neonate / bilirubin / kernicterus stays dark. Do not copy a cephalosporin table
+
+Do not: harvest a cephalosporin mg/kg table. Call this a jaundice-alone. Treat leftover cephalexin as this loc. Treat 405 biliary sludge as this loc.
+Do next: Name canine ceftriaxone bilirubin displacement. Not a jaundice-alone. Stop or change the drug. △ Plumb. Packet 405 still owns biliary sludge. Do not copy a cephalosporin table.
+
 ### `ddx-uti`
 
 Lower urinary — {{patient.name}}
@@ -5930,6 +5947,14 @@ Return now for collapse, breathing trouble, or if {{patient.pronoun}} is worse. 
 We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover ceftriaxone from home.
 
 Return now for straining to urinate, a blocked stream, collapse, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
+
+### `dc-cehbili`
+
+{{patient.name}} had jaundice or high bilirubin around ceftriaxone, including in a neonate. That antibiotic can push bilirubin off albumin. Using leftover ceftriaxone as a jaundice plan is not the same as treating a simple liver problem, and leftover cephalexin is not this problem. This is not a simple jaundice-and-home plan.
+
+We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover ceftriaxone from home.
+
+Return now for worsening yellow color, sleepiness, collapse, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
 
 ### `dc-ahds`
 
