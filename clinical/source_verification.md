@@ -7316,3 +7316,37 @@ Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / 
 - Attending: If the query is only “vasculitis,” why does this gate stay dark?
 - Attending: Horse ceftriaxone plus vasculitis — fire or skip?
 - Attending: Cat plus cefazolin plus leukocytoclastic — which locs fire, and why?
+
+## 421. Canine cephalosporin-associated linear IgA bullous dermatosis (Wojnarowska JAAD 1988)
+
+No dedicated Plunkett cephalosporin-LABD chapter in the owned SA EM splits. Wojnarowska/Marsden/Bhogal/Black *J Am Acad Dermatol* 1988 PMID 3056993 (253 cites, RCR 13.62, Department of Dermatology, Slade Hospital, Oxford — loc-fit: linear IgA disease of adults as a subepidermal bullous entity with linear IgA at the BMZ). Kuechle/Peters *J Am Acad Dermatol* 1994 PMID 7904616 (151 cites, RCR 8.72, Department of Dermatology, Mayo Clinic, Rochester — loc-fit: drug-induced LABD six-case series; lesions clear after the drug is stopped). Fortuna/Marinkovich *J Am Acad Dermatol* 2012 PMID 22169257 (53 cites, RCR 2.53, Stanford University School of Medicine — loc-fit: drug-induced LAD review; vancomycin 46%, not this loc). Kim *Ann Dermatol* 2015 PMID 26082590 (4 cites, Dankook University Cheonan) is ceftriaxone LABD, loc-fit. Collier/Wojnarowska *Clin Dermatol* 1993 PMID 8124643 is adjacent drug-induced linear IgA disease. Vancomycin-induced LABD (Baden 1988) is the classic agent, not this loc. LABD can imitate TEN, not the 416 loc unless SJS/TEN is named. PubMed weight (NIH iCite 2026-11-29; citations / journal / affiliation, not recency): loc-fit chemistry is Wojnarowska 1988 plus Kuechle 1994 plus Fortuna 2012 plus Kim 2015 named ceftriaxone. Do not overweight later vancomycin series. Human chemistry is not canine incidence. Packet 420 still owns cephalosporin vasculitis. Packet 419 still owns cephalosporin drug fever. Packet 418 still owns cephalosporin FDE. Packet 417 still owns cephalosporin AGEP. Packet 416 still owns cephalosporin SJS/TEN. Packet 415 still owns cephalosporin DRESS. Packet 391 still owns penicillin cross-reactivity. Do not harvest a cephalosporin mg/kg table as lobby law. Do not fire on bare cephalexin. Do not fire on bare blister. Do not fire cefotetan. Dogs and cats. Skip horse.
+
+Agree with Wojnarowska / Kuechle / Fortuna: **named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus linear IgA / LABD / linear IgA disease is not an allergy-alone.** Stop the drug. Printed cephalosporin mg/kg stay on the page (`△ Plumb`).
+
+Night split: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus linear IgA / LABD / linear IgA disease is canine (or feline) cephalosporin-associated linear IgA bullous dermatosis; not an allergy-alone. Bare cephalexin stays dark. Bare blister stays dark. Dual vasculitis plus LABD concatenates 420 then 421. Dual SJS stays 416. Dual penicillin allergy stays 391. Horse does not fire.
+
+Book/public traps:
+
+- Do not harvest a cephalosporin mg/kg table.
+- Do not call this an allergy-alone.
+- Do not send cephalosporin linear IgA home as a simple blister.
+- Do not treat cephalosporin vasculitis (420) as this loc.
+- Do not treat cephalosporin drug fever (419) as this loc.
+- Do not treat cephalosporin FDE (418) as this loc.
+- Do not treat cephalosporin AGEP (417) as this loc.
+- Do not treat cephalosporin SJS/TEN (416) as this loc.
+- Do not treat cephalosporin DRESS (415) as this loc.
+- Do not treat penicillin cross-reactivity (391) as this loc.
+- Do not treat vancomycin LABD as this loc.
+- Do not treat blister without linear IgA language as this loc.
+
+Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus linear IgA / LABD / linear IgA disease → **Canine cephalosporin-associated linear IgA bullous dermatosis. Not an allergy-alone.** Stop the drug. △ Plumb.
+
+가채점 (original; not official NAVLE/board):
+- NAVLE 1: Why is ceftriaxone plus LABD not a diphenhydramine-and-home night?
+- NAVLE 2: Why does cephalexin plus blister without linear IgA language stay dark?
+- NAVLE 3: Dual-named “cephalexin, vasculitis, LABD” — which locs should fire, and why?
+- Oral: How do you tell the owner that leftover cephalexin is not the blister plan without inventing a mg/kg table?
+- Attending: If the query is only “blister,” why does this gate stay dark?
+- Attending: Horse ceftriaxone plus linear IgA — fire or skip?
+- Attending: Cat plus cefazolin plus LABD — which locs fire, and why?

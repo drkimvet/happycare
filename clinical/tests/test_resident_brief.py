@@ -17780,6 +17780,157 @@ class ResidentBriefTests(unittest.TestCase):
         self.assertNotIn("feline cephalosporin-associated vasculitis", loc)
         self.assertIsNone(b["mg_per_kg"])
 
+    def test_canine_cehlabd_is_not_an_allergy_alone(self):
+        b = analyze("dog", "ceftriaxone, linear IgA")
+        loc = b["localization"].lower()
+        self.assertIn(
+            "canine cephalosporin-associated linear iga bullous dermatosis", loc
+        )
+        self.assertIn("not an allergy-alone", loc)
+        joined = " ".join(b["hard_stops"] + b["do_not"] + b["do_next"]).lower()
+        self.assertIn(
+            "do not send cephalosporin linear iga home as a simple blister",
+            joined,
+        )
+        self.assertIn("cephalosporin mg/kg", joined)
+        self.assertNotIn("canine cephalosporin-associated vasculitis", loc)
+        self.assertNotIn("canine cephalosporin-associated sjs/ten", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephalexin_labd_fires_cehlabd(self):
+        b = analyze("dog", "cephalexin, LABD")
+        loc = b["localization"].lower()
+        self.assertIn(
+            "canine cephalosporin-associated linear iga bullous dermatosis", loc
+        )
+        self.assertIn("not an allergy-alone", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cefazolin_linear_iga_disease_fires_cehlabd(self):
+        b = analyze("dog", "cefazolin, linear IgA disease")
+        loc = b["localization"].lower()
+        self.assertIn(
+            "canine cephalosporin-associated linear iga bullous dermatosis", loc
+        )
+        self.assertNotIn("canine cephalosporin-associated sjs/ten", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_feline_cefovecin_labd_fires_cehlabd(self):
+        b = analyze("cat", "cefovecin, LABD")
+        loc = b["localization"].lower()
+        self.assertIn(
+            "feline cephalosporin-associated linear iga bullous dermatosis", loc
+        )
+        self.assertIn("not an allergy-alone", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehvasc_concatenates_with_cehlabd(self):
+        b = analyze("dog", "cephalexin, vasculitis, LABD")
+        loc = b["localization"].lower()
+        self.assertIn("canine cephalosporin-associated vasculitis", loc)
+        self.assertIn(
+            "canine cephalosporin-associated linear iga bullous dermatosis", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehvasc_is_not_cehlabd(self):
+        b = analyze("dog", "cephalexin, vasculitis")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated vasculitis", loc)
+        self.assertNotIn(
+            "canine cephalosporin-associated linear iga bullous dermatosis", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehdfev_is_not_cehlabd(self):
+        b = analyze("dog", "cephalexin, drug fever")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated drug fever", loc)
+        self.assertNotIn(
+            "canine cephalosporin-associated linear iga bullous dermatosis", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehfde_is_not_cehlabd(self):
+        b = analyze("dog", "cephalexin, FDE")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated fixed drug eruption", loc)
+        self.assertNotIn(
+            "canine cephalosporin-associated linear iga bullous dermatosis", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehagep_is_not_cehlabd(self):
+        b = analyze("dog", "cephalexin, AGEP")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated agep", loc)
+        self.assertNotIn(
+            "canine cephalosporin-associated linear iga bullous dermatosis", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehsjs_is_not_cehlabd(self):
+        b = analyze("dog", "cephalexin, SJS")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated sjs/ten", loc)
+        self.assertNotIn(
+            "canine cephalosporin-associated linear iga bullous dermatosis", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehdress_is_not_cehlabd(self):
+        b = analyze("dog", "ceftriaxone, DRESS")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated dress", loc)
+        self.assertNotIn(
+            "canine cephalosporin-associated linear iga bullous dermatosis", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephcross_is_not_cehlabd(self):
+        b = analyze("dog", "cephalexin, penicillin allergy")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin penicillin cross-reactivity", loc)
+        self.assertNotIn(
+            "canine cephalosporin-associated linear iga bullous dermatosis", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_bare_cephalexin_is_not_cehlabd(self):
+        b = analyze("dog", "cephalexin")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn(
+            "canine cephalosporin-associated linear iga bullous dermatosis", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_bare_blister_is_not_cehlabd(self):
+        b = analyze("dog", "blister")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn(
+            "canine cephalosporin-associated linear iga bullous dermatosis", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephalexin_blister_is_not_cehlabd(self):
+        b = analyze("dog", "cephalexin, blister")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn(
+            "canine cephalosporin-associated linear iga bullous dermatosis", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_horse_is_not_cehlabd(self):
+        b = analyze("horse", "ceftriaxone, linear IgA")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn(
+            "canine cephalosporin-associated linear iga bullous dermatosis", loc
+        )
+        self.assertNotIn(
+            "feline cephalosporin-associated linear iga bullous dermatosis", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
     def test_pancreatitis_jaundice_concatenates_not_mucocele(self):
         b = analyze("dog", "pancreatitis, jaundice")
         loc = (b["localization"] or "").lower()

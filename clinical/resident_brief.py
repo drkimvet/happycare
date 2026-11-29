@@ -1566,6 +1566,35 @@ CEHVASC_SIGN_RE = re.compile(
 # cephalexin or bare vasculitis. Dogs and cats. Skip
 # horse. Carlson: LCV is small-vessel neutrophilic
 # vasculitis. △ Plumb.
+CEHLABD_RE = re.compile(
+    r"cephalexin|"
+    r"cefazolin|"
+    r"cefaclor|"
+    r"cefpodoxime|"
+    r"cefovecin|"
+    r"ceftriaxone",
+    re.I,
+)
+CEHLABD_SIGN_RE = re.compile(
+    r"linear iga|"
+    r"\blabd\b|"
+    r"linear iga disease",
+    re.I,
+)
+# Packet 421: named cephalexin / cefazolin / cefaclor /
+# cefpodoxime / cefovecin / ceftriaxone plus linear IgA /
+# LABD / linear IgA disease only. Do not fire
+# cephalosporin vasculitis (420). Do not fire
+# cephalosporin drug fever (419). Do not fire
+# cephalosporin FDE (418). Do not fire cephalosporin
+# AGEP (417). Do not fire cephalosporin SJS/TEN
+# (416). Do not fire cephalosporin DRESS (415). Do
+# not fire cephalosporin penicillin cross-reactivity
+# (391). Do not harvest a cephalosporin mg/kg table.
+# Do not fire on bare cephalexin or bare blister.
+# Dogs and cats. Skip horse. Wojnarowska: linear IgA
+# disease is a subepidermal bullous disease with
+# linear IgA at the BMZ. △ Plumb.
 CPR_RE = re.compile(r"\b(cpr|cpa|arrest|asystole|pea|recover)\b", re.I)
 ANAPHYLAXIS_RE = re.compile(
     r"\banaphylax|\banaphyla|\ballergic shock\b|\bvaccine reaction\b|\bhymenoptera\b|"
@@ -8388,6 +8417,11 @@ def analyze(
         and CEHVASC_RE.search(text)
         and CEHVASC_SIGN_RE.search(text)
     )
+    steal_cehlabd_dx = (
+        spec in {"dog", "cat"}
+        and CEHLABD_RE.search(text)
+        and CEHLABD_SIGN_RE.search(text)
+    )
     if fuo_named and not (
         steal_ie
         or steal_bart
@@ -8610,6 +8644,7 @@ def analyze(
         or steal_cehfde_dx
         or steal_cehdfev_dx
         or steal_cehvasc_dx
+        or steal_cehlabd_dx
     ):
         if spec == "cat":
             fuo_loc = (
@@ -24979,6 +25014,86 @@ def analyze(
         if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
             hard_stops.append(
                 "Azotemic: still no NSAID, including for cephalosporin vasculitis."
+            )
+
+    cehlabd_named = (
+        spec in {"dog", "cat"}
+        and CEHLABD_RE.search(text)
+        and CEHLABD_SIGN_RE.search(text)
+    )
+    if cehlabd_named:
+        if spec == "cat":
+            cehlabd_loc = (
+                "Feline cephalosporin-associated linear IgA "
+                "bullous dermatosis. Not an allergy-alone."
+            )
+        else:
+            cehlabd_loc = (
+                "Canine cephalosporin-associated linear IgA "
+                "bullous dermatosis. Not an allergy-alone."
+            )
+        localization = (
+            f"{localization} Also {cehlabd_loc}"
+            if localization
+            else cehlabd_loc
+        )
+        hard_stops.append(
+            "Do not send cephalosporin linear IgA home as a "
+            "simple blister. "
+            "Do not harvest a cephalosporin mg/kg table. "
+            "Wojnarowska: linear IgA disease is a subepidermal "
+            "bullous disease with linear IgA at the BMZ. Stop "
+            "the drug. △ Plumb."
+        )
+        do_not.append(
+            "Do not call this an allergy-alone. "
+            "Do not copy a cephalosporin recipe as lobby law. "
+            "Packet 420 still owns cephalosporin vasculitis. "
+            "Packet 419 still owns cephalosporin drug fever. "
+            "Packet 418 still owns cephalosporin FDE. "
+            "Packet 417 still owns cephalosporin AGEP. "
+            "Packet 416 still owns cephalosporin SJS/TEN. "
+            "Packet 415 still owns cephalosporin DRESS. "
+            "Packet 391 still owns cephalosporin penicillin "
+            "cross-reactivity. "
+            "Bare blister without linear IgA / LABD / linear "
+            "IgA disease language is not this loc. "
+            "Bare cephalexin without linear IgA language is not "
+            "this loc."
+        )
+        if spec == "cat":
+            do_next.append(
+                "Name feline cephalosporin-associated linear "
+                "IgA bullous dermatosis. Not an allergy-alone. "
+                "Stop the drug. △ Plumb. Packet 420 still owns "
+                "vasculitis. Do not copy a cephalosporin table."
+            )
+        else:
+            do_next.append(
+                "Name canine cephalosporin-associated linear "
+                "IgA bullous dermatosis. Not an allergy-alone. "
+                "Stop the drug. △ Plumb. Packet 420 still owns "
+                "vasculitis. Packet 416 still owns SJS/TEN. Do "
+                "not copy a cephalosporin table."
+            )
+        sources.append(
+            "Wojnarowska J Am Acad Dermatol 1988 PMID 3056993. "
+            "Kuechle J Am Acad Dermatol 1994 PMID 7904616. "
+            "Fortuna J Am Acad Dermatol 2012 PMID 22169257. "
+            "Kim Ann Dermatol 2015 PMID 26082590 is ceftriaxone "
+            "LABD, loc-fit. Vancomycin is the classic "
+            "drug-induced LABD agent, not this loc. Collier "
+            "1993 is adjacent. Human chemistry is not canine "
+            "incidence. Do not harvest cephalosporin mg/kg. "
+            "Skip horse."
+        )
+        if DEX_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no DexSP, including for cephalosporin linear IgA."
+            )
+        if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no NSAID, including for cephalosporin linear IgA."
             )
 
     gastritis_named = spec in {"dog", "cat"} and GASTRITIS_DX_RE.search(text)
