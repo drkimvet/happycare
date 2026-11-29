@@ -7350,3 +7350,38 @@ Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / 
 - Attending: If the query is only “blister,” why does this gate stay dark?
 - Attending: Horse ceftriaxone plus linear IgA — fire or skip?
 - Attending: Cat plus cefazolin plus LABD — which locs fire, and why?
+
+## 422. Canine cephalosporin-associated bullous pemphigoid (Jordon JAMA 1967)
+
+No dedicated Plunkett cephalosporin-BP chapter in the owned SA EM splits. Jordon/Beutner/Witebsky/Blumenthal/Hale/Lever *JAMA* 1967 PMID 4164640 (437 cites, Tufts University — loc-fit: basement-zone antibodies in bullous pemphigoid; indirect IF sera contain antibodies specific for the basement zone). Stavropoulos/Soura/Antoniou *J Eur Acad Dermatol Venereol* 2014 PMID 24404939 (184 cites, RCR 8.52, 1st Department of Dermatology, Andreas Sygros Hospital, Athens — loc-fit: drug-induced pemphigoid review; after withdrawal of the suspect medication most patients respond rapidly). Bastuji-Garin/Joly/Roujeau *Arch Dermatol* 1996 PMID 8607630 (122 cites, RCR 5.43, Université Paris-Est Créteil — loc-fit: multicenter case-control drugs associated with BP; neuroleptics and diuretics, not cephalosporin-primary). Vassileva *Clin Dermatol* 1998 PMID 9642531 (95 cites, RCR 3.84, Alexandrovska Hospital — loc-fit: drug-induced pemphigoid bullous and cicatricial). Czechowicz *Australas J Dermatol* 2001 PMID 11309039 (12 cites) is cephalexin BP, loc-fit. Ganapathineedi *Am J Case Rep* 2019 PMID 30773528 is cephalexin BP plus AIN, recency not this loc. Verheyden *Acta Derm Venereol* 2020 PMID 32176310 is a recency systematic review, not this loc. Lloyd-Lavery *JAMA Dermatol* 2013 PMID 23324757 is loop-diuretic BP, not this loc. PubMed weight (NIH iCite 2026-11-29; citations / journal / affiliation, not recency): loc-fit chemistry is Jordon 1967 plus Stavropoulos 2014 plus Bastuji-Garin 1996 plus Vassileva 1998 plus Czechowicz 2001 named cephalexin. Do not overweight 2019/2020 recency. Human chemistry is not canine incidence. Packet 421 still owns cephalosporin linear IgA. Packet 420 still owns cephalosporin vasculitis. Packet 419 still owns cephalosporin drug fever. Packet 418 still owns cephalosporin FDE. Packet 417 still owns cephalosporin AGEP. Packet 416 still owns cephalosporin SJS/TEN. Packet 391 still owns penicillin cross-reactivity. Do not harvest a cephalosporin mg/kg table as lobby law. Do not fire on bare cephalexin. Do not fire on bare blister. Do not fire on bare BP (blood pressure). Do not fire cefotetan. Dogs and cats. Skip horse.
+
+Agree with Jordon / Stavropoulos / Bastuji-Garin: **named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus bullous pemphigoid / pemphigoid is not an allergy-alone.** Stop the drug. Printed cephalosporin mg/kg stay on the page (`△ Plumb`).
+
+Night split: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus bullous pemphigoid / pemphigoid is canine (or feline) cephalosporin-associated bullous pemphigoid; not an allergy-alone. Bare cephalexin stays dark. Bare blister stays dark. Bare BP stays dark. Dual linear IgA plus pemphigoid concatenates 421 then 422. Dual SJS stays 416. Dual penicillin allergy stays 391. Horse does not fire.
+
+Book/public traps:
+
+- Do not harvest a cephalosporin mg/kg table.
+- Do not call this an allergy-alone.
+- Do not send cephalosporin bullous pemphigoid home as a simple blister.
+- Do not treat cephalosporin linear IgA (421) as this loc.
+- Do not treat cephalosporin vasculitis (420) as this loc.
+- Do not treat cephalosporin drug fever (419) as this loc.
+- Do not treat cephalosporin FDE (418) as this loc.
+- Do not treat cephalosporin AGEP (417) as this loc.
+- Do not treat cephalosporin SJS/TEN (416) as this loc.
+- Do not treat penicillin cross-reactivity (391) as this loc.
+- Do not treat pemphigus as this loc.
+- Do not treat blister without pemphigoid language as this loc.
+- Do not treat bare BP (blood pressure) as this loc.
+
+Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus bullous pemphigoid / pemphigoid → **Canine cephalosporin-associated bullous pemphigoid. Not an allergy-alone.** Stop the drug. △ Plumb.
+
+가채점 (original; not official NAVLE/board):
+- NAVLE 1: Why is ceftriaxone plus bullous pemphigoid not a diphenhydramine-and-home night?
+- NAVLE 2: Why does cephalexin plus blister without pemphigoid language stay dark?
+- NAVLE 3: Dual-named “cephalexin, LABD, pemphigoid” — which locs should fire, and why?
+- Oral: How do you tell the owner that leftover cephalexin is not the blister plan without inventing a mg/kg table?
+- Attending: If the query is only “BP,” why does this gate stay dark?
+- Attending: Horse ceftriaxone plus bullous pemphigoid — fire or skip?
+- Attending: Cat plus cefazolin plus pemphigoid — which locs fire, and why?

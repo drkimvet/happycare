@@ -1595,6 +1595,35 @@ CEHLABD_SIGN_RE = re.compile(
 # Dogs and cats. Skip horse. Wojnarowska: linear IgA
 # disease is a subepidermal bullous disease with
 # linear IgA at the BMZ. △ Plumb.
+CEHBPEM_RE = re.compile(
+    r"cephalexin|"
+    r"cefazolin|"
+    r"cefaclor|"
+    r"cefpodoxime|"
+    r"cefovecin|"
+    r"ceftriaxone",
+    re.I,
+)
+CEHBPEM_SIGN_RE = re.compile(
+    r"bullous pemphigoid|"
+    r"\bpemphigoid\b",
+    re.I,
+)
+# Packet 422: named cephalexin / cefazolin / cefaclor /
+# cefpodoxime / cefovecin / ceftriaxone plus bullous
+# pemphigoid / pemphigoid only. Do not fire
+# cephalosporin linear IgA (421). Do not fire
+# cephalosporin vasculitis (420). Do not fire
+# cephalosporin drug fever (419). Do not fire
+# cephalosporin FDE (418). Do not fire cephalosporin
+# AGEP (417). Do not fire cephalosporin SJS/TEN
+# (416). Do not fire cephalosporin penicillin
+# cross-reactivity (391). Do not harvest a
+# cephalosporin mg/kg table. Do not fire on bare
+# cephalexin or bare blister. Do not fire on bare
+# BP (blood pressure). Dogs and cats. Skip horse.
+# Jordon: BP sera contain antibodies specific for
+# the basement zone. △ Plumb.
 CPR_RE = re.compile(r"\b(cpr|cpa|arrest|asystole|pea|recover)\b", re.I)
 ANAPHYLAXIS_RE = re.compile(
     r"\banaphylax|\banaphyla|\ballergic shock\b|\bvaccine reaction\b|\bhymenoptera\b|"
@@ -8422,6 +8451,11 @@ def analyze(
         and CEHLABD_RE.search(text)
         and CEHLABD_SIGN_RE.search(text)
     )
+    steal_cehbpem_dx = (
+        spec in {"dog", "cat"}
+        and CEHBPEM_RE.search(text)
+        and CEHBPEM_SIGN_RE.search(text)
+    )
     if fuo_named and not (
         steal_ie
         or steal_bart
@@ -8645,6 +8679,7 @@ def analyze(
         or steal_cehdfev_dx
         or steal_cehvasc_dx
         or steal_cehlabd_dx
+        or steal_cehbpem_dx
     ):
         if spec == "cat":
             fuo_loc = (
@@ -25094,6 +25129,90 @@ def analyze(
         if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
             hard_stops.append(
                 "Azotemic: still no NSAID, including for cephalosporin linear IgA."
+            )
+
+    cehbpem_named = (
+        spec in {"dog", "cat"}
+        and CEHBPEM_RE.search(text)
+        and CEHBPEM_SIGN_RE.search(text)
+    )
+    if cehbpem_named:
+        if spec == "cat":
+            cehbpem_loc = (
+                "Feline cephalosporin-associated bullous "
+                "pemphigoid. Not an allergy-alone."
+            )
+        else:
+            cehbpem_loc = (
+                "Canine cephalosporin-associated bullous "
+                "pemphigoid. Not an allergy-alone."
+            )
+        localization = (
+            f"{localization} Also {cehbpem_loc}"
+            if localization
+            else cehbpem_loc
+        )
+        hard_stops.append(
+            "Do not send cephalosporin bullous pemphigoid home "
+            "as a simple blister. "
+            "Do not harvest a cephalosporin mg/kg table. "
+            "Jordon: BP sera contain antibodies specific for "
+            "the basement zone. Stop the drug. △ Plumb."
+        )
+        do_not.append(
+            "Do not call this an allergy-alone. "
+            "Do not copy a cephalosporin recipe as lobby law. "
+            "Packet 421 still owns cephalosporin linear IgA. "
+            "Packet 420 still owns cephalosporin vasculitis. "
+            "Packet 419 still owns cephalosporin drug fever. "
+            "Packet 418 still owns cephalosporin FDE. "
+            "Packet 417 still owns cephalosporin AGEP. "
+            "Packet 416 still owns cephalosporin SJS/TEN. "
+            "Packet 391 still owns cephalosporin penicillin "
+            "cross-reactivity. "
+            "Bare blister without bullous pemphigoid / "
+            "pemphigoid language is not this loc. "
+            "Bare cephalexin without pemphigoid language is "
+            "not this loc. "
+            "Bare BP without pemphigoid language is not this "
+            "loc."
+        )
+        if spec == "cat":
+            do_next.append(
+                "Name feline cephalosporin-associated bullous "
+                "pemphigoid. Not an allergy-alone. Stop the "
+                "drug. △ Plumb. Packet 421 still owns linear "
+                "IgA. Do not copy a cephalosporin table."
+            )
+        else:
+            do_next.append(
+                "Name canine cephalosporin-associated bullous "
+                "pemphigoid. Not an allergy-alone. Stop the "
+                "drug. △ Plumb. Packet 421 still owns linear "
+                "IgA. Packet 416 still owns SJS/TEN. Do not "
+                "copy a cephalosporin table."
+            )
+        sources.append(
+            "Jordon JAMA 1967 PMID 4164640. Stavropoulos J Eur "
+            "Acad Dermatol Venereol 2014 PMID 24404939. "
+            "Bastuji-Garin Arch Dermatol 1996 PMID 8607630. "
+            "Vassileva Clin Dermatol 1998 PMID 9642531. "
+            "Czechowicz Australas J Dermatol 2001 PMID "
+            "11309039 is cephalexin BP, loc-fit. "
+            "Ganapathineedi 2019 is recency, not this loc. "
+            "Verheyden 2020 is a recency systematic review, "
+            "not this loc. Diuretics and neuroleptics are the "
+            "classic associated classes, not this loc. Human "
+            "chemistry is not canine incidence. Do not harvest "
+            "cephalosporin mg/kg. Skip horse."
+        )
+        if DEX_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no DexSP, including for cephalosporin bullous pemphigoid."
+            )
+        if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no NSAID, including for cephalosporin bullous pemphigoid."
             )
 
     gastritis_named = spec in {"dog", "cat"} and GASTRITIS_DX_RE.search(text)
