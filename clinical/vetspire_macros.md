@@ -356,6 +356,7 @@ Suggested names are short so they show up after three letters.
 | `ddx-cehagep` | Assessment | Canine cephalosporin-associated AGEP / not an allergy-alone |
 | `ddx-cehfde` | Assessment | Canine cephalosporin-associated FDE / not an allergy-alone |
 | `ddx-cehdfev` | Assessment | Canine cephalosporin-associated drug fever / not an FUO-alone |
+| `ddx-cehvasc` | Assessment | Canine cephalosporin-associated vasculitis / not an allergy-alone |
 | `ddx-uti` | Assessment | Sporadic cystitis |
 | `ddx-rabbit` | Assessment | Rabbit not eating |
 | `dc-master` | Discharge | Generic ER home |
@@ -465,6 +466,7 @@ Suggested names are short so they show up after three letters.
 | `dc-cehagep` | Discharge | After cephalosporin / AGEP talk |
 | `dc-cehfde` | Discharge | After cephalosporin / FDE talk |
 | `dc-cehdfev` | Discharge | After cephalosporin / drug-fever talk |
+| `dc-cehvasc` | Discharge | After cephalosporin / vasculitis talk |
 | `dc-ahds` | Discharge | AHDS / bloody diarrhea |
 | `dc-parvo` | Discharge | Parvo isolation / decline |
 | `dc-eclampsia` | Discharge | Eclampsia / nursing tetany |
@@ -5345,6 +5347,21 @@ DDX:
 Do not: harvest a cephalosporin mg/kg table. Call this an FUO-alone. Treat leftover cephalexin plus a fever as this loc. Treat 418 FDE as this loc.
 Do next: Name canine cephalosporin-associated drug fever. Not an FUO-alone. Stop the drug. △ Plumb. Packet 418 still owns FDE. Do not copy a cephalosporin table.
 
+### `ddx-cehvasc`
+
+Cephalosporin-associated vasculitis — {{patient.name}}
+Canine cephalosporin-associated vasculitis [yes / not]. Not an allergy-alone [yes / not]. Stop the drug [ ]. Packet 419 cehdfev [ ]. Packet 418 cehfde [ ]. Packet 415 cehdress [ ]. Bare vasculitis [ ]. Bare cephalexin [ ].
+
+DDX:
+1. Named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus vasculitis / leukocytoclastic / hypersensitivity vasculitis — **Canine cephalosporin-associated vasculitis. Not an allergy-alone**
+2. Carlson Histopathology 2010 PMID 20055902: LCV is small-vessel neutrophilic vasculitis. Stop the drug. △ Plumb
+3. Packet 419 owns cephalosporin drug fever. Packet 418 owns cephalosporin FDE. Packet 417 owns cephalosporin AGEP. Packet 416 owns cephalosporin SJS/TEN. Packet 415 owns cephalosporin DRESS. Packet 391 owns penicillin cross-reactivity. Bare vasculitis is not this loc
+4. Do not harvest a cephalosporin table. Mullick 1979 is drug-related vasculitis. ten Holder 2002 names cefaclor. Ali 2017 is cefazolin LCV. Almasoud 2022 is recency, not this loc
+5. Dog or cat can fire. Horse does not fire. Bare cephalexin or bare vasculitis stays dark. Dual drug fever plus vasculitis concatenates 419 then this loc. Dual FDE stays 418. Do not copy a cephalosporin table
+
+Do not: harvest a cephalosporin mg/kg table. Call this an allergy-alone. Treat leftover cephalexin plus a rash as this loc. Treat 419 drug fever as this loc.
+Do next: Name canine cephalosporin-associated vasculitis. Not an allergy-alone. Stop the drug. △ Plumb. Packet 419 still owns drug fever. Do not copy a cephalosporin table.
+
 ### `ddx-uti`
 
 Lower urinary — {{patient.name}}
@@ -6230,6 +6247,14 @@ Return now for spreading patches, blistering, fever, collapse, or if {{patient.p
 We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cephalexin, cefazolin, or ceftriaxone from home.
 
 Return now for return of fever, rash, collapse, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
+
+### `dc-cehvasc`
+
+{{patient.name}} had a vessel-wall drug reaction around a cephalosporin antibiotic, in the vasculitis / leukocytoclastic family. That is not a simple allergy night and leftover cephalexin is not the treatment.
+
+We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cephalexin, cefazolin, or ceftriaxone from home.
+
+Return now for spreading purpura, blistering, fever, collapse, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
 
 ### `dc-ahds`
 

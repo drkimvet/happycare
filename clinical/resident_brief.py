@@ -1538,6 +1538,34 @@ CEHDFEV_SIGN_RE = re.compile(
 # cephalexin or bare fever. Dogs and cats. Skip
 # horse. Mackowiak: rash and eosinophilia are not
 # required. △ Plumb.
+CEHVASC_RE = re.compile(
+    r"cephalexin|"
+    r"cefazolin|"
+    r"cefaclor|"
+    r"cefpodoxime|"
+    r"cefovecin|"
+    r"ceftriaxone",
+    re.I,
+)
+CEHVASC_SIGN_RE = re.compile(
+    r"leukocytoclastic|"
+    r"hypersensitivity vasculitis|"
+    r"\bvasculitis\b",
+    re.I,
+)
+# Packet 420: named cephalexin / cefazolin / cefaclor /
+# cefpodoxime / cefovecin / ceftriaxone plus vasculitis /
+# leukocytoclastic / hypersensitivity vasculitis only.
+# Do not fire cephalosporin drug fever (419). Do not
+# fire cephalosporin FDE (418). Do not fire
+# cephalosporin AGEP (417). Do not fire cephalosporin
+# SJS/TEN (416). Do not fire cephalosporin DRESS
+# (415). Do not fire cephalosporin penicillin
+# cross-reactivity (391). Do not harvest a
+# cephalosporin mg/kg table. Do not fire on bare
+# cephalexin or bare vasculitis. Dogs and cats. Skip
+# horse. Carlson: LCV is small-vessel neutrophilic
+# vasculitis. △ Plumb.
 CPR_RE = re.compile(r"\b(cpr|cpa|arrest|asystole|pea|recover)\b", re.I)
 ANAPHYLAXIS_RE = re.compile(
     r"\banaphylax|\banaphyla|\ballergic shock\b|\bvaccine reaction\b|\bhymenoptera\b|"
@@ -8355,6 +8383,11 @@ def analyze(
         and CEHDFEV_RE.search(text)
         and CEHDFEV_SIGN_RE.search(text)
     )
+    steal_cehvasc_dx = (
+        spec in {"dog", "cat"}
+        and CEHVASC_RE.search(text)
+        and CEHVASC_SIGN_RE.search(text)
+    )
     if fuo_named and not (
         steal_ie
         or steal_bart
@@ -8576,6 +8609,7 @@ def analyze(
         or steal_cehagep_dx
         or steal_cehfde_dx
         or steal_cehdfev_dx
+        or steal_cehvasc_dx
     ):
         if spec == "cat":
             fuo_loc = (
@@ -24865,6 +24899,86 @@ def analyze(
         if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
             hard_stops.append(
                 "Azotemic: still no NSAID, including for cephalosporin drug fever."
+            )
+
+    cehvasc_named = (
+        spec in {"dog", "cat"}
+        and CEHVASC_RE.search(text)
+        and CEHVASC_SIGN_RE.search(text)
+    )
+    if cehvasc_named:
+        if spec == "cat":
+            cehvasc_loc = (
+                "Feline cephalosporin-associated vasculitis. "
+                "Not an allergy-alone."
+            )
+        else:
+            cehvasc_loc = (
+                "Canine cephalosporin-associated vasculitis. "
+                "Not an allergy-alone."
+            )
+        localization = (
+            f"{localization} Also {cehvasc_loc}"
+            if localization
+            else cehvasc_loc
+        )
+        hard_stops.append(
+            "Do not send cephalosporin vasculitis home as an "
+            "allergy-alone. "
+            "Do not harvest a cephalosporin mg/kg table. "
+            "Carlson: LCV is small-vessel neutrophilic "
+            "vasculitis. Stop the drug. △ Plumb."
+        )
+        do_not.append(
+            "Do not call this an allergy-alone. "
+            "Do not copy a cephalosporin recipe as lobby law. "
+            "Packet 419 still owns cephalosporin drug fever. "
+            "Packet 418 still owns cephalosporin FDE. "
+            "Packet 417 still owns cephalosporin AGEP. "
+            "Packet 416 still owns cephalosporin SJS/TEN. "
+            "Packet 415 still owns cephalosporin DRESS. "
+            "Packet 391 still owns cephalosporin penicillin "
+            "cross-reactivity. "
+            "Bare vasculitis without a named cephalosporin is "
+            "not this loc. "
+            "Bare cephalexin without vasculitis / "
+            "leukocytoclastic / hypersensitivity vasculitis "
+            "language is not this loc."
+        )
+        if spec == "cat":
+            do_next.append(
+                "Name feline cephalosporin-associated "
+                "vasculitis. Not an allergy-alone. Stop the "
+                "drug. △ Plumb. Packet 419 still owns drug "
+                "fever. Do not copy a cephalosporin table."
+            )
+        else:
+            do_next.append(
+                "Name canine cephalosporin-associated "
+                "vasculitis. Not an allergy-alone. Stop the "
+                "drug. △ Plumb. Packet 419 still owns drug "
+                "fever. Packet 418 still owns FDE. Do not copy "
+                "a cephalosporin table."
+            )
+        sources.append(
+            "Carlson Histopathology 2010 PMID 20055902. Mullick "
+            "Hum Pathol 1979 PMID 468217. ten Holder Ann "
+            "Pharmacother 2002 PMID 11816242. Carlson Am J "
+            "Dermatopathol 2006 PMID 17122493. Sais Arch "
+            "Dermatol 1998 PMID 9521029 is a 160-patient LCV "
+            "series, loc-fit. Ali 2017 is cefazolin LCV, "
+            "loc-fit. Almasoud 2022 is ceftriaxone LCV, "
+            "recency not this loc. Human chemistry is not "
+            "canine incidence. Do not harvest cephalosporin "
+            "mg/kg. Skip horse."
+        )
+        if DEX_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no DexSP, including for cephalosporin vasculitis."
+            )
+        if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no NSAID, including for cephalosporin vasculitis."
             )
 
     gastritis_named = spec in {"dog", "cat"} and GASTRITIS_DX_RE.search(text)

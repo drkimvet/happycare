@@ -7283,3 +7283,36 @@ Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / 
 - Attending: If the query is only “fever,” why does this gate stay dark?
 - Attending: Horse ceftriaxone plus drug fever — fire or skip?
 - Attending: Cat plus cefazolin plus antibiotic fever — which locs fire, and why?
+
+## 420. Canine cephalosporin-associated vasculitis (Carlson Histopathology 2010)
+
+No dedicated Plunkett cephalosporin-vasculitis chapter in the owned SA EM splits. Carlson *Histopathology* 2010 PMID 20055902 (198 cites, RCR 7.76, Department of Pathology, Albany Medical College — loc-fit: histological assessment of cutaneous vasculitis; LCV is small-vessel neutrophilic vasculitis). Mullick/McAllister *Hum Pathol* 1979 PMID 468217 (143 cites, RCR 8.17 — loc-fit: 30-patient drug-related vasculitis clinicopathologic series; affiliation not in PubMed XML). ten Holder/Joy/Falk *Ann Pharmacother* 2002 PMID 11816242 (127 cites, RCR 4.19, Division of Nephrology and Hypertension, University of North Carolina Chapel Hill — loc-fit: drug-induced vasculitis review naming cefaclor). Carlson/Chen *Am J Dermatopathol* 2006 PMID 17122493 (119 cites, Albany Medical College — loc-fit: small-vessel neutrophilic vasculitis syndromes including drug-secondary LCV). Sais *Arch Dermatol* 1998 PMID 9521029 (108 cites, Hospital Princeps d'Espanya / Universitat de Barcelona — loc-fit: 160-patient LCV clinicopathologic series). Ali *Clin Case Rep* 2017 PMID 28588872 is cefazolin LCV, loc-fit. Almasoud *J Int Med Res* 2022 PMID 35587703 is ceftriaxone LCV, recency not this loc. PMID 25422573 is ceftriaxone LCV plus AIN, not the 413 loc. Jennette 2012 Chapel Hill nomenclature is classification, not this loc. PubMed weight (NIH iCite 2026-11-29; citations / journal / affiliation, not recency): loc-fit chemistry is Carlson 2010 plus Mullick 1979 plus ten Holder 2002 plus Carlson 2006. Do not overweight 2022 case recency. Human chemistry is not canine incidence. Packet 419 still owns cephalosporin drug fever. Packet 418 still owns cephalosporin FDE. Packet 417 still owns cephalosporin AGEP. Packet 416 still owns cephalosporin SJS/TEN. Packet 415 still owns cephalosporin DRESS. Packet 391 still owns penicillin cross-reactivity. Packet 182 still owns RMSF vasculitis without named cephalosporin. Do not harvest a cephalosporin mg/kg table as lobby law. Do not fire on bare cephalexin. Do not fire on bare vasculitis. Do not fire cefotetan. Dogs and cats. Skip horse.
+
+Agree with Carlson / Mullick / ten Holder: **named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus vasculitis / leukocytoclastic / hypersensitivity vasculitis is not an allergy-alone.** Stop the drug. Printed cephalosporin mg/kg stay on the page (`△ Plumb`).
+
+Night split: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus vasculitis / leukocytoclastic / hypersensitivity vasculitis is canine (or feline) cephalosporin-associated vasculitis; not an allergy-alone. Bare cephalexin stays dark. Bare vasculitis stays dark. Dual drug fever plus vasculitis concatenates 419 then 420. Dual FDE stays 418. Dual penicillin allergy stays 391. Horse does not fire.
+
+Book/public traps:
+
+- Do not harvest a cephalosporin mg/kg table.
+- Do not call this an allergy-alone.
+- Do not send cephalosporin vasculitis home as an allergy-alone.
+- Do not treat cephalosporin drug fever (419) as this loc.
+- Do not treat cephalosporin FDE (418) as this loc.
+- Do not treat cephalosporin AGEP (417) as this loc.
+- Do not treat cephalosporin SJS/TEN (416) as this loc.
+- Do not treat cephalosporin DRESS (415) as this loc.
+- Do not treat penicillin cross-reactivity (391) as this loc.
+- Do not treat RMSF vasculitis without named cephalosporin as this loc.
+- Do not treat vasculitis without a named cephalosporin as this loc.
+
+Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus vasculitis / leukocytoclastic / hypersensitivity vasculitis → **Canine cephalosporin-associated vasculitis. Not an allergy-alone.** Stop the drug. △ Plumb.
+
+가채점 (original; not official NAVLE/board):
+- NAVLE 1: Why is ceftriaxone plus leukocytoclastic vasculitis not a diphenhydramine-and-home night?
+- NAVLE 2: Why does cephalexin plus rash without vasculitis language stay dark?
+- NAVLE 3: Dual-named “cephalexin, drug fever, vasculitis” — which locs should fire, and why?
+- Oral: How do you tell the owner that leftover cephalexin is not the purpura plan without inventing a mg/kg table?
+- Attending: If the query is only “vasculitis,” why does this gate stay dark?
+- Attending: Horse ceftriaxone plus vasculitis — fire or skip?
+- Attending: Cat plus cefazolin plus leukocytoclastic — which locs fire, and why?
