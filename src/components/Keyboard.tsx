@@ -33,6 +33,13 @@ export function normalizePc(n: string): string {
   return ALIASES[u] || u
 }
 
+export function spellingFor(pc: string, highlight: string[]): string {
+  const n = normalizePc(pc)
+  const fromHighlight = highlight.find((h) => normalizePc(h) === n)
+  const raw = fromHighlight || pc
+  return raw.replace('♯', '#').replace('♭', 'b')
+}
+
 export function Keyboard({
   highlight,
   label,
@@ -87,7 +94,7 @@ export function Keyboard({
               />
               {on ? (
                 <text x={w.x + whiteW / 2} y={whiteH - 6} fontSize="8" textAnchor="middle" fill="#faf7f0">
-                  {w.name}
+                  {spellingFor(w.name, highlight)}
                 </text>
               ) : null}
             </g>
@@ -108,7 +115,7 @@ export function Keyboard({
               />
               {on ? (
                 <text x={b.x + blackW / 2} y={18} fontSize="7" textAnchor="middle" fill="#faf7f0">
-                  {b.name.replace('♯', '#')}
+                  {spellingFor(b.name, highlight)}
                 </text>
               ) : null}
             </g>
