@@ -354,6 +354,7 @@ Suggested names are short so they show up after three letters.
 | `ddx-cehdress` | Assessment | Canine cephalosporin-associated DRESS / not an allergy-alone |
 | `ddx-cehsjs` | Assessment | Canine cephalosporin-associated SJS/TEN / not an allergy-alone |
 | `ddx-cehagep` | Assessment | Canine cephalosporin-associated AGEP / not an allergy-alone |
+| `ddx-cehfde` | Assessment | Canine cephalosporin-associated FDE / not an allergy-alone |
 | `ddx-uti` | Assessment | Sporadic cystitis |
 | `ddx-rabbit` | Assessment | Rabbit not eating |
 | `dc-master` | Discharge | Generic ER home |
@@ -461,6 +462,7 @@ Suggested names are short so they show up after three letters.
 | `dc-cehdress` | Discharge | After cephalosporin / DRESS talk |
 | `dc-cehsjs` | Discharge | After cephalosporin / SJS-TEN talk |
 | `dc-cehagep` | Discharge | After cephalosporin / AGEP talk |
+| `dc-cehfde` | Discharge | After cephalosporin / FDE talk |
 | `dc-ahds` | Discharge | AHDS / bloody diarrhea |
 | `dc-parvo` | Discharge | Parvo isolation / decline |
 | `dc-eclampsia` | Discharge | Eclampsia / nursing tetany |
@@ -5311,6 +5313,21 @@ DDX:
 Do not: harvest a cephalosporin mg/kg table. Call this an allergy-alone. Treat leftover cephalexin plus a pustule as this loc. Treat 416 SJS/TEN as this loc.
 Do next: Name canine cephalosporin-associated AGEP. Not an allergy-alone. Stop the drug. △ Plumb. Packet 416 still owns SJS/TEN. Do not copy a cephalosporin table.
 
+### `ddx-cehfde`
+
+Cephalosporin-associated FDE — {{patient.name}}
+Canine cephalosporin-associated fixed drug eruption [yes / not]. Not an allergy-alone [yes / not]. Stop the drug [ ]. Packet 417 cehagep [ ]. Packet 416 cehsjs [ ]. Packet 415 cehdress [ ]. Bare rash [ ]. Bare cephalexin [ ].
+
+DDX:
+1. Named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus FDE / fixed drug eruption / fixed eruption — **Canine cephalosporin-associated fixed drug eruption. Not an allergy-alone**
+2. Shiohara Curr Opin Allergy Clin Immunol 2009 PMID 19474709: FDE is a CD8+ intraepidermal memory reaction. Stop the drug. △ Plumb
+3. Packet 417 owns cephalosporin AGEP. Packet 416 owns cephalosporin SJS/TEN. Packet 415 owns cephalosporin DRESS. Packet 414 owns cephalosporin SSLR. Packet 391 owns penicillin cross-reactivity. Bare rash is not this loc
+4. Do not harvest a cephalosporin table. Mahboob 1998 is a 450-case FDE drug series. Ozkaya 2008 is ceftriaxone FDE. Kim 2015 is cefaclor generalized FDE, adjacent. Generalized bullous FDE can imitate TEN, not the 416 loc
+5. Dog or cat can fire. Horse does not fire. Bare cephalexin or bare rash stays dark. Dual AGEP plus FDE concatenates 417 then this loc. Dual SJS stays 416. Do not copy a cephalosporin table
+
+Do not: harvest a cephalosporin mg/kg table. Call this an allergy-alone. Treat leftover cephalexin plus a rash as this loc. Treat 417 AGEP as this loc.
+Do next: Name canine cephalosporin-associated fixed drug eruption. Not an allergy-alone. Stop the drug. △ Plumb. Packet 417 still owns AGEP. Do not copy a cephalosporin table.
+
 ### `ddx-uti`
 
 Lower urinary — {{patient.name}}
@@ -6180,6 +6197,14 @@ Return now for peeling skin, mouth sores, eye pain, fever, collapse, or if {{pat
 We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cephalexin, cefazolin, or ceftriaxone from home.
 
 Return now for spreading pustules, fever, peeling skin, collapse, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
+
+### `dc-cehfde`
+
+{{patient.name}} had a patch-like drug reaction around a cephalosporin antibiotic, in the fixed-drug-eruption family. That is not a simple rash night and leftover cephalexin is not the treatment. The same patch can come back if the same drug is given again.
+
+We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cephalexin, cefazolin, or ceftriaxone from home.
+
+Return now for spreading patches, blistering, fever, collapse, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
 
 ### `dc-ahds`
 

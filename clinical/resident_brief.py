@@ -1484,6 +1484,33 @@ CEHAGEP_SIGN_RE = re.compile(
 # cephalexin or bare pustule. Dogs and cats. Skip
 # horse. Sidoroff/Roujeau: AGEP is a drug-induced
 # pustular reaction pattern. △ Plumb.
+CEHFDE_RE = re.compile(
+    r"cephalexin|"
+    r"cefazolin|"
+    r"cefaclor|"
+    r"cefpodoxime|"
+    r"cefovecin|"
+    r"ceftriaxone",
+    re.I,
+)
+CEHFDE_SIGN_RE = re.compile(
+    r"\bfde\b|"
+    r"fixed drug eruption|"
+    r"fixed eruption",
+    re.I,
+)
+# Packet 418: named cephalexin / cefazolin / cefaclor /
+# cefpodoxime / cefovecin / ceftriaxone plus FDE /
+# fixed drug eruption / fixed eruption only. Do not
+# fire cephalosporin AGEP (417). Do not fire
+# cephalosporin SJS/TEN (416). Do not fire
+# cephalosporin DRESS (415). Do not fire cephalosporin
+# SSLR (414). Do not fire cephalosporin penicillin
+# cross-reactivity (391). Do not harvest a
+# cephalosporin mg/kg table. Do not fire on bare
+# cephalexin or bare rash. Dogs and cats. Skip horse.
+# Shiohara: FDE is a CD8+ intraepidermal memory
+# reaction. △ Plumb.
 CPR_RE = re.compile(r"\b(cpr|cpa|arrest|asystole|pea|recover)\b", re.I)
 ANAPHYLAXIS_RE = re.compile(
     r"\banaphylax|\banaphyla|\ballergic shock\b|\bvaccine reaction\b|\bhymenoptera\b|"
@@ -8291,6 +8318,11 @@ def analyze(
         and CEHAGEP_RE.search(text)
         and CEHAGEP_SIGN_RE.search(text)
     )
+    steal_cehfde_dx = (
+        spec in {"dog", "cat"}
+        and CEHFDE_RE.search(text)
+        and CEHFDE_SIGN_RE.search(text)
+    )
     if fuo_named and not (
         steal_ie
         or steal_bart
@@ -8510,6 +8542,7 @@ def analyze(
         or steal_cehdress_dx
         or steal_cehsjs_dx
         or steal_cehagep_dx
+        or steal_cehfde_dx
     ):
         if spec == "cat":
             fuo_loc = (
@@ -24643,6 +24676,86 @@ def analyze(
         if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
             hard_stops.append(
                 "Azotemic: still no NSAID, including for cephalosporin AGEP."
+            )
+
+    cehfde_named = (
+        spec in {"dog", "cat"}
+        and CEHFDE_RE.search(text)
+        and CEHFDE_SIGN_RE.search(text)
+    )
+    if cehfde_named:
+        if spec == "cat":
+            cehfde_loc = (
+                "Feline cephalosporin-associated fixed drug "
+                "eruption. Not an allergy-alone."
+            )
+        else:
+            cehfde_loc = (
+                "Canine cephalosporin-associated fixed drug "
+                "eruption. Not an allergy-alone."
+            )
+        localization = (
+            f"{localization} Also {cehfde_loc}"
+            if localization
+            else cehfde_loc
+        )
+        hard_stops.append(
+            "Do not send cephalosporin FDE home as a simple "
+            "rash. "
+            "Do not harvest a cephalosporin mg/kg table. "
+            "Shiohara: FDE is a CD8+ intraepidermal memory "
+            "reaction. Stop the drug. △ Plumb."
+        )
+        do_not.append(
+            "Do not call this an allergy-alone. "
+            "Do not copy a cephalosporin recipe as lobby law. "
+            "Packet 417 still owns cephalosporin AGEP. "
+            "Packet 416 still owns cephalosporin SJS/TEN. "
+            "Packet 415 still owns cephalosporin DRESS. "
+            "Packet 414 still owns cephalosporin serum "
+            "sickness-like reaction. "
+            "Packet 391 still owns cephalosporin penicillin "
+            "cross-reactivity. "
+            "Bare rash without FDE / fixed drug eruption / "
+            "fixed eruption language is not this loc. "
+            "Bare cephalexin without FDE language is not this "
+            "loc."
+        )
+        if spec == "cat":
+            do_next.append(
+                "Name feline cephalosporin-associated fixed drug "
+                "eruption. Not an allergy-alone. Stop the drug. "
+                "△ Plumb. Packet 417 still owns AGEP. Do not "
+                "copy a cephalosporin table."
+            )
+        else:
+            do_next.append(
+                "Name canine cephalosporin-associated fixed drug "
+                "eruption. Not an allergy-alone. Stop the drug. "
+                "△ Plumb. Packet 417 still owns AGEP. Packet "
+                "416 still owns SJS/TEN. Do not copy a "
+                "cephalosporin table."
+            )
+        sources.append(
+            "Shiohara Curr Opin Allergy Clin Immunol 2009 PMID "
+            "19474709. Mahboob Int J Dermatol 1998 PMID "
+            "9865869. Korkij Arch Dermatol 1984 PMID 6231004. "
+            "Ozkaya Am J Clin Dermatol 2008 PMID 18717612 is "
+            "ceftriaxone FDE, loc-fit. Kim Ann Dermatol 2015 "
+            "is cefaclor generalized FDE, adjacent. 2024 "
+            "ceftriaxone case reports are recency, not this "
+            "loc. Generalized bullous FDE can imitate TEN, not "
+            "the 416 loc. Human chemistry is not canine "
+            "incidence. Do not harvest cephalosporin mg/kg. "
+            "Skip horse."
+        )
+        if DEX_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no DexSP, including for cephalosporin FDE."
+            )
+        if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no NSAID, including for cephalosporin FDE."
             )
 
     gastritis_named = spec in {"dog", "cat"} and GASTRITIS_DX_RE.search(text)

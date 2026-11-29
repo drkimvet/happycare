@@ -7219,3 +7219,35 @@ Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / 
 - Attending: If the query is only “pustule,” why does this gate stay dark?
 - Attending: Horse ceftriaxone plus AGEP — fire or skip?
 - Attending: Cat plus cefazolin plus generalized pustulosis — which locs fire, and why?
+
+## 418. Canine cephalosporin-associated fixed drug eruption (Shiohara Curr Opin Allergy Clin Immunol 2009)
+
+No dedicated Plunkett cephalosporin-FDE chapter in the owned SA EM splits. Mahboob/Haroon *Int J Dermatol* 1998 PMID 9865869 (167 cites, RCR 8.57, Department of Dermatology, King Edward Medical College/Mayo Hospital, Lahore — loc-fit: 450-case series of drugs causing fixed eruptions). Korkij/Soltani *Arch Dermatol* 1984 PMID 6231004 (160 cites, RCR 7.82 — loc-fit: FDE brief review; affiliation not in PubMed XML). Shiohara *Curr Opin Allergy Clin Immunol* 2009 PMID 19474709 (149 cites, Department of Dermatology, Kyorin University School of Medicine, Tokyo — loc-fit: FDE pathogenesis and diagnostic tests). Ozkaya *Am J Clin Dermatol* 2008 PMID 18717612 (11 cites, Istanbul University Medical Faculty — loc-fit: ceftriaxone-induced FDE, first report). Kim *Ann Dermatol* 2015 PMID 26273172 (0 cites, Hanyang University Seoul) is cefaclor-induced generalized FDE, adjacent. Shiohara *Chem Immunol Allergy* 2012 PMID 22613857 is intraepidermal CD8+ T-cell mechanism, adjacent. 2024 ceftriaxone FDE case reports are recency, not this loc. Generalized bullous FDE can imitate TEN (PMID 29469697), not the 416 loc. PubMed weight (NIH iCite 2026-11-29; citations / journal / affiliation, not recency): loc-fit chemistry is Mahboob 1998 plus Korkij 1984 plus Shiohara 2009 plus Ozkaya 2008 named ceftriaxone. Do not overweight 2024 case recency. Human chemistry is not canine incidence. Packet 417 still owns cephalosporin AGEP. Packet 416 still owns cephalosporin SJS/TEN. Packet 415 still owns cephalosporin DRESS. Packet 414 still owns cephalosporin SSLR. Packet 391 still owns penicillin cross-reactivity. Do not harvest a cephalosporin mg/kg table as lobby law. Do not fire on bare cephalexin. Do not fire on bare rash. Do not fire cefotetan. Dogs and cats. Skip horse.
+
+Agree with Shiohara / Mahboob / Ozkaya: **named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus FDE / fixed drug eruption / fixed eruption is not an allergy-alone.** Stop the drug. Printed cephalosporin mg/kg stay on the page (`△ Plumb`).
+
+Night split: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus FDE / fixed drug eruption / fixed eruption is canine (or feline) cephalosporin-associated fixed drug eruption; not an allergy-alone. Bare cephalexin stays dark. Bare rash stays dark. Dual AGEP plus FDE concatenates 417 then 418. Dual SJS stays 416. Dual penicillin allergy stays 391. Horse does not fire.
+
+Book/public traps:
+
+- Do not harvest a cephalosporin mg/kg table.
+- Do not call this an allergy-alone.
+- Do not send cephalosporin FDE home as a simple rash.
+- Do not treat cephalosporin AGEP (417) as this loc.
+- Do not treat cephalosporin SJS/TEN (416) as this loc.
+- Do not treat cephalosporin DRESS (415) as this loc.
+- Do not treat cephalosporin SSLR (414) as this loc.
+- Do not treat penicillin cross-reactivity (391) as this loc.
+- Do not treat generalized bullous FDE imitating TEN as the 416 loc.
+- Do not treat rash without FDE language as this loc.
+
+Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus FDE / fixed drug eruption / fixed eruption → **Canine cephalosporin-associated fixed drug eruption. Not an allergy-alone.** Stop the drug. △ Plumb.
+
+가채점 (original; not official NAVLE/board):
+- NAVLE 1: Why is ceftriaxone plus FDE not a diphenhydramine-and-home night?
+- NAVLE 2: Why does cephalexin plus rash without FDE language stay dark?
+- NAVLE 3: Dual-named “cephalexin, AGEP, FDE” — which locs should fire, and why?
+- Oral: How do you tell the owner that leftover cephalexin is not the patch plan without inventing a mg/kg table?
+- Attending: If the query is only “rash,” why does this gate stay dark?
+- Attending: Horse ceftriaxone plus FDE — fire or skip?
+- Attending: Cat plus cefazolin plus fixed eruption — which locs fire, and why?
