@@ -1,5 +1,6 @@
 import { ARTISTS } from '../data/jazzArtists.ts'
 import { GRAMMAR } from '../data/jazzGrammar.ts'
+import { KINDS, STRETTO_MAPS } from '../data/breathAscent.ts'
 import { BOTTLENECKS, CORY_WEEK, PILLARS, QUESTIONS } from '../data/boulanger.ts'
 import {
   CORY_META,
@@ -41,4 +42,7 @@ if (PILLARS.length !== 4) throw new Error(`pillars ${PILLARS.length}`)
 if (BOTTLENECKS.length !== 3) throw new Error(`bottlenecks ${BOTTLENECKS.length}`)
 if (CORY_WEEK.length !== 3) throw new Error(`cory week ${CORY_WEEK.length}`)
 if (QUESTIONS.length !== 4) throw new Error(`questions ${QUESTIONS.length}`)
+if (KINDS.length !== 4) throw new Error(`kinds ${KINDS.length}`)
+if (STRETTO_MAPS.length !== 4) throw new Error(`stretto ${STRETTO_MAPS.length}`)
+if (STRETTO_MAPS.some((m) => m.rows.some((r) => r.cells.length !== 16))) throw new Error('stretto cols')
 console.log('notes.check ok')

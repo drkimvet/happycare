@@ -187,7 +187,7 @@ export const OTHER_DESKS: { who: string; apply: string }[] = [
   {
     who: 'Piano (Wolpe → Friedman desk)',
     apply:
-      'Keyboard harmony is not a theory elective. It is the same contact as a pinky angle: either the inner voice is a person or it is furniture. Fixed-do at the bench. Bach chorales as motion, not as stickers.',
+      'Keyboard harmony is not a theory elective. It is the same contact as a pinky angle: either the inner voice is a person or it is furniture. Fixed-do at the bench. Bach chorales as motion, not as stickers. The rising scale that steals breath is stretto, not crescendo.',
   },
   {
     who: 'Artist Harmony (the book)',

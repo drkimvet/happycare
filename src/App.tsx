@@ -10,6 +10,7 @@ import { JazzCompose } from './pages/JazzCompose'
 import { JazzGrammar } from './pages/JazzGrammar'
 import { JazzCory } from './pages/JazzCory'
 import { JazzHome } from './pages/JazzHome'
+import { PianoBreath } from './pages/PianoBreath'
 import { PianoPage } from './pages/PianoPage'
 import { Practice } from './pages/Practice'
 import { StudioHome } from './pages/StudioHome'
@@ -45,6 +46,7 @@ export default function App() {
   else if (path === '/path') page = <PathPage />
   else if (path === '/nyssma') page = <NyssmaPage />
   else if (path === '/piano') page = <PianoPage />
+  else if (path === '/piano/breath') page = <PianoBreath />
   else if (path === '/jazz') page = <JazzHome />
   else if (path === '/jazz/cory/print') page = <JazzCory mode="print" />
   else if (path === '/jazz/cory') page = <JazzCory />

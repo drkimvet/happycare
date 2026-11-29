@@ -156,3 +156,34 @@ export function ChordBars({
     </div>
   )
 }
+
+export function StrettoMap({
+  title,
+  caption,
+  rows,
+}: {
+  title?: string
+  caption?: string
+  rows: { name: string; cells: (string | null)[] }[]
+}) {
+  return (
+    <figure className="stretto">
+      {title ? <figcaption className="kicker">{title}</figcaption> : null}
+      <div className="stretto-grid" role="table" aria-label={title || 'Stretto map'}>
+        {rows.map((r) => (
+          <div className="stretto-row" key={r.name}>
+            <span className="stretto-name">{r.name}</span>
+            <div className="stretto-cells">
+              {r.cells.map((c, i) => (
+                <span key={i} className={c ? 'on' : 'off'}>
+                  {c || ''}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+      {caption ? <p className="note">{caption}</p> : null}
+    </figure>
+  )
+}

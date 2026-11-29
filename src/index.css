@@ -493,6 +493,59 @@ svg.diagram {
   margin: 0 0 1.4rem;
 }
 
+.stretto {
+  margin: 0 0 1rem;
+}
+
+.stretto-row {
+  display: grid;
+  grid-template-columns: 2.4rem 1fr;
+  gap: 0.35rem;
+  align-items: center;
+  margin-bottom: 0.2rem;
+}
+
+.stretto-name {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.stretto-cells {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: 1px;
+}
+
+.stretto-cells span {
+  text-align: center;
+  font-size: 0.62rem;
+  font-weight: 600;
+  min-height: 1.55rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.stretto-cells span.on {
+  background: var(--rule);
+  color: var(--paper);
+}
+
+.stretto-cells span.off {
+  background: var(--paper-2);
+}
+
+@media (max-width: 560px) {
+  .stretto-cells span {
+    font-size: 0.5rem;
+    min-height: 1.35rem;
+  }
+}
+
 @media print {
   .nav,
   .a4,

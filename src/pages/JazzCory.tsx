@@ -181,7 +181,7 @@ export function JazzCory({ mode }: { mode?: 'print' }) {
       <Keyboard
         highlight={['D♯', 'F♯', 'A', 'C']}
         label="D♯°7 — vii°7/ii (m. 1)"
-        caption="Points at Em7. The root line D–D♯–E is the climb. Tension is the staircase, not the crash."
+        caption="Points at Em7. The root line D–D♯–E is the climb. Tension is the staircase, not the crash. If the climb feels like escape, read The climb that steals the breath."
       />
       <Keyboard
         highlight={['E', 'A', 'D', 'F♯', 'B']}
@@ -387,6 +387,10 @@ export function JazzCory({ mode }: { mode?: 'print' }) {
           <li>On the repeated pre-chorus and chorus, change only touch and register — not the changes.</li>
           <li>Bridge: new melody or old melody an octave away. No extra alterations.</li>
           <li>Coda: play F♯m7–F°7–Em7–A7–D6/9 until the descent is a sentence, not a trick.</li>
+          <li>
+            The climb only: stretto the D–D♯–E–F♯–G rise so it steals air — then let the rest of the ballad breathe.{' '}
+            <a href="#/piano/breath">The climb that steals the breath</a>.
+          </li>
         </ol>
       </div>
 
@@ -407,6 +411,9 @@ export function JazzCory({ mode }: { mode?: 'print' }) {
         </a>
         <a className="btn ghost" href="#/method">
           Method
+        </a>
+        <a className="btn ghost" href="#/piano/breath">
+          Climb
         </a>
       </div>
     </article>

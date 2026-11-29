@@ -41,7 +41,8 @@ export function StudioHome() {
             student score (Cory’s 72-bar ballad in D). After the book, the student writes in one language.
           </li>
           <li>
-            <a href="#/piano">Piano</a> — Irma Wolpe → Lily Friedman desk, fixed-do, the same seriousness.
+            <a href="#/piano">Piano</a> — Irma Wolpe → Lily Friedman desk, fixed-do, and the climb that steals the
+            breath (stretto, not crescendo).
           </li>
         </ol>
       </div>

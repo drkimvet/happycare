@@ -17,7 +17,8 @@ export function Nav({ path }: { path: string }) {
           path === id ||
           (item.href === '#/' && path === '/method') ||
           (item.href === '#/path' && path.startsWith('/chapter/')) ||
-          (item.href === '#/jazz' && path.startsWith('/jazz'))
+          (item.href === '#/jazz' && path.startsWith('/jazz')) ||
+          (item.href === '#/piano' && path.startsWith('/piano'))
         return (
           <a key={item.href} href={item.href} className={on ? 'on' : ''}>
             {item.label}
