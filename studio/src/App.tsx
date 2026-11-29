@@ -1,0 +1,66 @@
+import { useEffect, useState } from 'react'
+import { Nav } from './components/Nav'
+import { loadA4, saveA4 } from './lib/audio'
+import { BowingsPage } from './pages/BowingsPage'
+import { ChapterPage } from './pages/ChapterPage'
+import { NyssmaPage } from './pages/NyssmaPage'
+import { PathPage } from './pages/PathPage'
+import { PianoPage } from './pages/PianoPage'
+import { Practice } from './pages/Practice'
+import { StudioHome } from './pages/StudioHome'
+
+function readPath(): string {
+  const h = window.location.hash.replace(/^#/, '')
+  return h || '/'
+}
+
+export default function App() {
+  const [path, setPath] = useState(readPath)
+  const [a4, setA4] = useState(loadA4)
+
+  useEffect(() => {
+    const onHash = () => {
+      setPath(readPath())
+      window.scrollTo(0, 0)
+    }
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+
+  const chapterMatch = path.match(/^\/chapter\/(\d+)$/)
+  const chapterN = chapterMatch ? Number(chapterMatch[1]) : null
+
+  let page = <StudioHome />
+  if (path === '/practice') page = <Practice a4={a4} />
+  else if (path === '/bowings') page = <BowingsPage />
+  else if (path === '/path') page = <PathPage />
+  else if (path === '/nyssma') page = <NyssmaPage />
+  else if (path === '/piano') page = <PianoPage />
+  else if (chapterN) page = <ChapterPage n={chapterN} />
+
+  function pickA4(hz: number) {
+    saveA4(hz)
+    setA4(hz)
+  }
+
+  return (
+    <div className="app">
+      <header className="top">
+        <a className="brand" href="#/">
+          Studio Kim
+          <small>Violin · piano · Long Island</small>
+        </a>
+        <div className="a4" role="group" aria-label="A4 reference">
+          <button type="button" className={a4 === 440 ? 'on' : ''} onClick={() => pickA4(440)}>
+            A440
+          </button>
+          <button type="button" className={a4 === 442 ? 'on' : ''} onClick={() => pickA4(442)}>
+            A442
+          </button>
+        </div>
+      </header>
+      {page}
+      <Nav path={path} />
+    </div>
+  )
+}
