@@ -1455,6 +1455,35 @@ CEHSJS_SIGN_RE = re.compile(
 # SCORTEN. Do not fire on bare cephalexin or bare rash.
 # Dogs and cats. Skip horse. Roujeau: drugs including
 # antibiotics can cause SJS/TEN. △ Plumb.
+CEHAGEP_RE = re.compile(
+    r"cephalexin|"
+    r"cefazolin|"
+    r"cefaclor|"
+    r"cefpodoxime|"
+    r"cefovecin|"
+    r"ceftriaxone",
+    re.I,
+)
+CEHAGEP_SIGN_RE = re.compile(
+    r"\bagep\b|"
+    r"acute generali[sz]ed exanthematous pustul|"
+    r"generalized pustulosis|"
+    r"generalised pustulosis",
+    re.I,
+)
+# Packet 417: named cephalexin / cefazolin / cefaclor /
+# cefpodoxime / cefovecin / ceftriaxone plus AGEP /
+# acute generalized exanthematous pustulosis /
+# generalized pustulosis only. Do not fire
+# cephalosporin SJS/TEN (416). Do not fire
+# cephalosporin DRESS (415). Do not fire cephalosporin
+# SSLR (414). Do not fire cephalosporin penicillin
+# cross-reactivity (391). Do not fire penicillin
+# hypersensitivity (385). Do not harvest a
+# cephalosporin mg/kg table. Do not fire on bare
+# cephalexin or bare pustule. Dogs and cats. Skip
+# horse. Sidoroff/Roujeau: AGEP is a drug-induced
+# pustular reaction pattern. △ Plumb.
 CPR_RE = re.compile(r"\b(cpr|cpa|arrest|asystole|pea|recover)\b", re.I)
 ANAPHYLAXIS_RE = re.compile(
     r"\banaphylax|\banaphyla|\ballergic shock\b|\bvaccine reaction\b|\bhymenoptera\b|"
@@ -8257,6 +8286,11 @@ def analyze(
         and CEHSJS_RE.search(text)
         and CEHSJS_SIGN_RE.search(text)
     )
+    steal_cehagep_dx = (
+        spec in {"dog", "cat"}
+        and CEHAGEP_RE.search(text)
+        and CEHAGEP_SIGN_RE.search(text)
+    )
     if fuo_named and not (
         steal_ie
         or steal_bart
@@ -8475,6 +8509,7 @@ def analyze(
         or steal_cehssl_dx
         or steal_cehdress_dx
         or steal_cehsjs_dx
+        or steal_cehagep_dx
     ):
         if spec == "cat":
             fuo_loc = (
@@ -24527,6 +24562,87 @@ def analyze(
         if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
             hard_stops.append(
                 "Azotemic: still no NSAID, including for cephalosporin SJS/TEN."
+            )
+
+    cehagep_named = (
+        spec in {"dog", "cat"}
+        and CEHAGEP_RE.search(text)
+        and CEHAGEP_SIGN_RE.search(text)
+    )
+    if cehagep_named:
+        if spec == "cat":
+            cehagep_loc = (
+                "Feline cephalosporin-associated AGEP. "
+                "Not an allergy-alone."
+            )
+        else:
+            cehagep_loc = (
+                "Canine cephalosporin-associated AGEP. "
+                "Not an allergy-alone."
+            )
+        localization = (
+            f"{localization} Also {cehagep_loc}"
+            if localization
+            else cehagep_loc
+        )
+        hard_stops.append(
+            "Do not send cephalosporin AGEP home as a simple "
+            "pustular rash. "
+            "Do not harvest a cephalosporin mg/kg table. "
+            "Sidoroff: AGEP is a drug-induced pustular "
+            "reaction pattern. Stop the drug. △ Plumb."
+        )
+        do_not.append(
+            "Do not call this an allergy-alone. "
+            "Do not copy a cephalosporin recipe as lobby law. "
+            "Packet 416 still owns cephalosporin SJS/TEN. "
+            "Packet 415 still owns cephalosporin DRESS. "
+            "Packet 414 still owns cephalosporin serum "
+            "sickness-like reaction. "
+            "Packet 391 still owns cephalosporin penicillin "
+            "cross-reactivity. "
+            "Packet 385 still owns penicillin hypersensitivity. "
+            "Bare pustule without AGEP / acute generalized "
+            "exanthematous pustulosis / generalized pustulosis "
+            "language is not this loc. "
+            "Bare cephalexin without AGEP language is not this "
+            "loc."
+        )
+        if spec == "cat":
+            do_next.append(
+                "Name feline cephalosporin-associated AGEP. Not "
+                "an allergy-alone. Stop the drug. △ Plumb. "
+                "Packet 416 still owns SJS/TEN. Do not copy a "
+                "cephalosporin table."
+            )
+        else:
+            do_next.append(
+                "Name canine cephalosporin-associated AGEP. Not "
+                "an allergy-alone. Stop the drug. △ Plumb. "
+                "Packet 416 still owns SJS/TEN. Packet 415 "
+                "still owns DRESS. Do not copy a cephalosporin "
+                "table."
+            )
+        sources.append(
+            "Sidoroff J Cutan Pathol 2001 PMID 11168761. "
+            "Roujeau Arch Dermatol 1991 PMID 1832534. Sidoroff "
+            "Br J Dermatol 2007 PMID 17854366. DaCunha Dermatol "
+            "Reports 2018 PMID 30464809 is cephalexin AGEP, "
+            "loc-fit. Kaya J Infect Chemother 2012 PMID "
+            "21912916 is ceftriaxone AGEP, loc-fit. Lei 2022 is "
+            "a cephalosporin AGEP series, adjacent recency. "
+            "Spider-bite AGEP is not this loc. Packet 416 still "
+            "owns SJS/TEN. Human chemistry is not canine "
+            "incidence. Do not harvest cephalosporin mg/kg. "
+            "Skip horse."
+        )
+        if DEX_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no DexSP, including for cephalosporin AGEP."
+            )
+        if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no NSAID, including for cephalosporin AGEP."
             )
 
     gastritis_named = spec in {"dog", "cat"} and GASTRITIS_DX_RE.search(text)

@@ -7187,3 +7187,35 @@ Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / 
 - Attending: If the query is only “rash,” why does this gate stay dark?
 - Attending: Horse ceftriaxone plus TEN — fire or skip?
 - Attending: Cat plus cefazolin plus Stevens-Johnson — which locs fire, and why?
+
+## 417. Canine cephalosporin-associated AGEP (Sidoroff J Cutan Pathol 2001)
+
+No dedicated Plunkett cephalosporin-AGEP chapter in the owned SA EM splits. Sidoroff *J Cutan Pathol* 2001 PMID 11168761 (590 cites, RCR 19.92, Department of Dermatology and Venereology, University of Innsbruck — loc-fit: AGEP as a clinical reaction pattern; Halevy, Bavinck, Vaillant, Roujeau coauthors). Roujeau *Arch Dermatol* 1991 PMID 1832534 (462 cites, RCR 23.82, Department of Dermatology, University of Créteil — loc-fit: AGEP analysis of 63 cases). Sidoroff *Br J Dermatol* 2007 PMID 17854366 (377 cites, RCR 13.69, Medical University of Innsbruck / EuroSCAR — loc-fit: AGEP risk factors in a multinational case-control study). DaCunha *Dermatol Reports* 2018 PMID 30464809 (7 cites, University of Kansas — loc-fit: cephalexin-induced AGEP). Kaya *J Infect Chemother* 2012 PMID 21912916 (9 cites, Istanbul University Cerrahpasa — loc-fit: AGEP after ceftriaxone resembling sepsis). Lei *J Clin Pharm Ther* 2022 PMID 35909299 (5 cites) is a cephalosporin AGEP series, adjacent recency. Holscher *Ann Emerg Med* 2011 PMID 22098993 is a cephalexin AGEP image case, adjacent. Spider-bite AGEP PMID 19307779 is not this loc. PubMed weight (NIH iCite 2026-11-29; citations / journal / affiliation, not recency): loc-fit chemistry is Sidoroff 2001 plus Roujeau 1991 plus named cephalexin/ceftriaxone cases. Do not overweight 2022/2023 case recency. Human chemistry is not canine incidence. Packet 416 still owns cephalosporin SJS/TEN. Packet 415 still owns cephalosporin DRESS. Packet 414 still owns cephalosporin SSLR. Packet 391 still owns penicillin cross-reactivity. Packet 385 still owns penicillin hypersensitivity. Do not harvest a cephalosporin mg/kg table as lobby law. Do not fire on bare cephalexin. Do not fire on bare pustule. Do not fire cefotetan. Dogs and cats. Skip horse.
+
+Agree with Sidoroff / Roujeau: **named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus AGEP / acute generalized exanthematous pustulosis / generalized pustulosis is not an allergy-alone.** Stop the drug. Printed cephalosporin mg/kg stay on the page (`△ Plumb`).
+
+Night split: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus AGEP / acute generalized exanthematous pustulosis / generalized pustulosis is canine (or feline) cephalosporin-associated AGEP; not an allergy-alone. Bare cephalexin stays dark. Bare pustule stays dark. Dual SJS plus AGEP concatenates 416 then 417. Dual DRESS stays 415. Dual penicillin allergy stays 391. Horse does not fire.
+
+Book/public traps:
+
+- Do not harvest a cephalosporin mg/kg table.
+- Do not call this an allergy-alone.
+- Do not send cephalosporin AGEP home as a simple pustular rash.
+- Do not treat cephalosporin SJS/TEN (416) as this loc.
+- Do not treat cephalosporin DRESS (415) as this loc.
+- Do not treat cephalosporin SSLR (414) as this loc.
+- Do not treat penicillin cross-reactivity (391) as this loc.
+- Do not treat penicillin hypersensitivity (385) as this loc.
+- Do not treat spider-bite AGEP as this loc.
+- Do not treat pustule without AGEP language as this loc.
+
+Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus AGEP / acute generalized exanthematous pustulosis / generalized pustulosis → **Canine cephalosporin-associated AGEP. Not an allergy-alone.** Stop the drug. △ Plumb.
+
+가채점 (original; not official NAVLE/board):
+- NAVLE 1: Why is cephalexin plus AGEP not a diphenhydramine-and-home night?
+- NAVLE 2: Why does cephalexin plus a pustule without AGEP language stay dark?
+- NAVLE 3: Dual-named “cephalexin, SJS, AGEP” — which locs should fire, and why?
+- Oral: How do you tell the owner that leftover cephalexin is not the pustule plan without inventing a mg/kg table?
+- Attending: If the query is only “pustule,” why does this gate stay dark?
+- Attending: Horse ceftriaxone plus AGEP — fire or skip?
+- Attending: Cat plus cefazolin plus generalized pustulosis — which locs fire, and why?

@@ -353,6 +353,7 @@ Suggested names are short so they show up after three letters.
 | `ddx-cehssl` | Assessment | Canine cephalosporin serum sickness-like reaction / not an allergy-alone |
 | `ddx-cehdress` | Assessment | Canine cephalosporin-associated DRESS / not an allergy-alone |
 | `ddx-cehsjs` | Assessment | Canine cephalosporin-associated SJS/TEN / not an allergy-alone |
+| `ddx-cehagep` | Assessment | Canine cephalosporin-associated AGEP / not an allergy-alone |
 | `ddx-uti` | Assessment | Sporadic cystitis |
 | `ddx-rabbit` | Assessment | Rabbit not eating |
 | `dc-master` | Discharge | Generic ER home |
@@ -459,6 +460,7 @@ Suggested names are short so they show up after three letters.
 | `dc-cehssl` | Discharge | After cephalosporin / serum-sickness talk |
 | `dc-cehdress` | Discharge | After cephalosporin / DRESS talk |
 | `dc-cehsjs` | Discharge | After cephalosporin / SJS-TEN talk |
+| `dc-cehagep` | Discharge | After cephalosporin / AGEP talk |
 | `dc-ahds` | Discharge | AHDS / bloody diarrhea |
 | `dc-parvo` | Discharge | Parvo isolation / decline |
 | `dc-eclampsia` | Discharge | Eclampsia / nursing tetany |
@@ -5294,6 +5296,21 @@ DDX:
 Do not: harvest a cephalosporin mg/kg table. Call this an allergy-alone. Treat leftover cephalexin plus a rash as this loc. Treat 415 DRESS as this loc.
 Do next: Name canine cephalosporin-associated SJS/TEN. Not an allergy-alone. Stop the drug. △ Plumb. Packet 415 still owns DRESS. Do not copy a cephalosporin table.
 
+### `ddx-cehagep`
+
+Cephalosporin-associated AGEP — {{patient.name}}
+Canine cephalosporin-associated AGEP [yes / not]. Not an allergy-alone [yes / not]. Stop the drug [ ]. Packet 416 cehsjs [ ]. Packet 415 cehdress [ ]. Packet 414 cehssl [ ]. Bare pustule [ ]. Bare cephalexin [ ].
+
+DDX:
+1. Named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus AGEP / acute generalized exanthematous pustulosis / generalized pustulosis — **Canine cephalosporin-associated AGEP. Not an allergy-alone**
+2. Sidoroff J Cutan Pathol 2001 PMID 11168761 / Roujeau Arch Dermatol 1991 PMID 1832534: AGEP is a drug-induced pustular reaction pattern. Stop the drug. △ Plumb
+3. Packet 416 owns cephalosporin SJS/TEN. Packet 415 owns cephalosporin DRESS. Packet 414 owns cephalosporin SSLR. Packet 391 owns penicillin cross-reactivity. Packet 385 owns penicillin hypersensitivity. Bare pustule is not this loc
+4. Do not harvest a cephalosporin table. DaCunha 2018 is cephalexin AGEP. Kaya 2012 is ceftriaxone AGEP. Lei 2022 is a cephalosporin AGEP series, adjacent recency. Spider-bite AGEP is not this loc
+5. Dog or cat can fire. Horse does not fire. Bare cephalexin or bare pustule stays dark. Dual SJS plus AGEP concatenates 416 then this loc. Dual DRESS stays 415. Do not copy a cephalosporin table
+
+Do not: harvest a cephalosporin mg/kg table. Call this an allergy-alone. Treat leftover cephalexin plus a pustule as this loc. Treat 416 SJS/TEN as this loc.
+Do next: Name canine cephalosporin-associated AGEP. Not an allergy-alone. Stop the drug. △ Plumb. Packet 416 still owns SJS/TEN. Do not copy a cephalosporin table.
+
 ### `ddx-uti`
 
 Lower urinary — {{patient.name}}
@@ -6155,6 +6172,14 @@ Return now for spreading rash, fever, facial swelling, yellow gums, collapse, or
 We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cephalexin, cefazolin, or ceftriaxone from home.
 
 Return now for peeling skin, mouth sores, eye pain, fever, collapse, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
+
+### `dc-cehagep`
+
+{{patient.name}} had a pustular drug reaction around a cephalosporin antibiotic, in the AGEP family. That is not a simple pimple night and leftover cephalexin is not the treatment.
+
+We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cephalexin, cefazolin, or ceftriaxone from home.
+
+Return now for spreading pustules, fever, peeling skin, collapse, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
 
 ### `dc-ahds`
 
