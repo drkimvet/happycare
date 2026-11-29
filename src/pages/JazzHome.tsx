@@ -7,9 +7,9 @@ export function JazzHome() {
       <p className="kicker">Artist Harmony · student book</p>
       <h1>The languages. One keyboard.</h1>
       <p className="lede">
-        Berklee already teaches the grammar (Harmony 2–4, chord-scale voicings, jazz composition). This book is the missing
-        studio: after you can name a ii–V, you learn how the gods — and Miles’s famous students — each speak it. Then you
-        write.
+        Berklee already teaches the grammar. Fake books teach other people’s songs. This is the missing studio: how Gryce,
+        Waller, Johnson — and the rest — build a song, so a student can write one that is theirs. Not a mutation of
+        everybody.
       </p>
       <div className="card">
         <h2>The desk behind the book</h2>
@@ -33,8 +33,8 @@ export function JazzHome() {
             charts or transcribe. The playable charts here are studio etudes — original, in the language.
           </li>
           <li>
-            Pass test: you can arrange a blues and write eight bars of original tune that a teacher can identify as Monk,
-            Evans, Gryce, Waller, or Jobim without you announcing it.
+            Pass test, craft: the teacher can name one maker from your 16 bars. Pass test, voice: the teacher says your
+            name. If they say “that’s everybody,” you failed.
           </li>
         </ol>
       </div>
@@ -101,7 +101,7 @@ export function JazzHome() {
           Open Cory’s lesson
         </a>
         <a className="btn ghost" href="#/jazz/compose">
-          Compose lab
+          Write a song
         </a>
       </div>
     </article>

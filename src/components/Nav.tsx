@@ -1,7 +1,7 @@
 const JAZZ_ITEMS = [
   { href: '#/jazz', label: 'Book' },
   { href: '#/jazz/cory', label: 'Cory' },
-  { href: '#/jazz/compose', label: 'Lab' },
+  { href: '#/jazz/compose', label: 'Song' },
   { href: '#/method', label: 'Method' },
   { href: '#/piano/breath', label: 'Climb' },
   { href: '#/practice', label: 'Practice' },

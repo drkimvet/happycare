@@ -1,6 +1,7 @@
 import { ARTISTS } from '../data/jazzArtists.ts'
 import { GRAMMAR } from '../data/jazzGrammar.ts'
 import { KINDS, STRETTO_MAPS } from '../data/breathAscent.ts'
+import { FAIL, HOW_THEY_BUILD, HOW_YOU } from '../data/songCraft.ts'
 import { BOTTLENECKS, CORY_WEEK, PILLARS, QUESTIONS } from '../data/boulanger.ts'
 import {
   CORY_META,
@@ -56,4 +57,7 @@ if (!isViolinChrome('/nyssma') || !isViolinChrome('/path') || !isViolinChrome('/
   throw new Error('violin chrome')
 }
 if (isViolinChrome('/practice')) throw new Error('jazz practice')
+if (HOW_THEY_BUILD.length !== 3) throw new Error(`builders ${HOW_THEY_BUILD.length}`)
+if (HOW_YOU.length !== 5) throw new Error(`how you ${HOW_YOU.length}`)
+if (FAIL.length < 4) throw new Error('fail list')
 console.log('notes.check ok')

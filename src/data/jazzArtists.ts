@@ -629,7 +629,7 @@ export const ARTISTS: Artist[] = [
       label: 'Cm6 — tonic i(add6), not Cory’s borrowed iv',
       caption: 'C–E♭–G–A. Same shape as Em7♭5/C. In Quincy’s language this is home. In Cory’s D-major ballad, Gm6 is the borrowed door. Name the job before you play the keys.',
     },
-    compose: 'Write 16 bars Latin in C minor. Must use i6, one half-step-high ii–V, and G7♯5. New ostinato. If it could be sung to Quincy’s Room, throw it out.',
+    compose: 'Write YOUR song, not a Quincy costume. Feeling first. Take i6-as-home, the half-step-high ii–V, the dance floor. Leave his riff and his title. If it could be sung to Quincy’s Room, throw it out. Then open the Song lab.',
     arrange: 'Take “Quincy’s Neighbor.” Leave the changes. Replace the ostinato with shells. If the tune dies, the tune was the ostinato — write a real melody.',
   },
   {
@@ -679,7 +679,7 @@ export const ARTISTS: Artist[] = [
       label: 'Fmaj7 shell — what the stride chord is saying',
       caption: 'On the and of the beat the left hand often grabs 1–3–7 or 3–5–7 in the middle of the piano. If that grab is late every time, it is a limp. If it is early, it is panic.',
     },
-    compose: 'Write 16 bars in F that a dancer could count. Left hand fully written. I–vi–ii–V at least twice. One chromatic bass approach. No quotation of Functionizin’.',
+    compose: 'Write YOUR song a dancer could count. Left hand fully written. Take function and one joke. Leave the 1935 circus. No quotation of Functionizin’. Then open the Song lab.',
     arrange: 'Play “Function Class” as: (1) left hand alone, (2) right-hand octaves, (3) both. If (3) is worse than (1), the right hand is stealing the beat. Soften it.',
   },
   {
@@ -728,7 +728,7 @@ export const ARTISTS: Artist[] = [
       label: 'C7 with a blue 3rd — E and E♭ in the same sentence',
       caption: 'The blues third is a neighbor, not a wrong note. In octaves it is a choir. If both 3rds are equally loud all the time, it is a smear, not speech.',
     },
-    compose: 'Write an original slow 12-bar in C. Stride left hand fully notated. Melody that works in octaves. Title it. If it quotes Blues For Fats or Carolina Shout, start over.',
+    compose: 'Write YOUR slow song. Stride left hand fully notated. Orate in octaves. Title it for someone in the room — not for Fats. If it quotes Blues For Fats or Carolina Shout, start over. Then open the Song lab.',
     arrange: 'Chorus 1: left hand only. Chorus 2: add octaves. Chorus 3: one run, bars 11–12 only. Stop.',
   },
 ]

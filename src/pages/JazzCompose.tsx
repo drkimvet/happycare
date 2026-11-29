@@ -1,40 +1,87 @@
 import { ARTISTS } from '../data/jazzArtists'
+import { FAIL, FINALS, HOW_THEY_BUILD, HOW_YOU, SONG } from '../data/songCraft'
 
 export function JazzCompose() {
   return (
     <article>
-      <p className="kicker">Lab</p>
-      <h1>Write it so a teacher can name the language</h1>
-      <p className="lede">
-        The exam is not a quiz. It is an original 32 bars. If the teacher cannot tell Monk from Jobim from Waller, you mixed
-        costumes.
-      </p>
+      <p className="kicker">{SONG.kicker}</p>
+      <h1>{SONG.title}</h1>
+      <p className="lede">{SONG.thesis}</p>
+      <p>{SONG.boulanger}</p>
+
       <div className="card">
-        <h2>Rules of the lab</h2>
+        <h2>Debussy, Piazzolla, Cory</h2>
+        <p>
+          A teacher who is actually a teacher does not say “sound like Debussy.” They make you fluent enough that if you
+          are Debussy, the color survives. Boulanger did not turn Piazzolla into a European homework. She heard the tango
+          and kept it. This studio does not turn Cory into Gryce because Gryce is on the stand this week.
+        </p>
+        <p className="quote">Take how they build a song. Leave the song. Write the one you would keep.</p>
+      </div>
+
+      <h2>How they build a song — tools, not costumes</h2>
+      {HOW_THEY_BUILD.map((h) => (
+        <div className="card" id={h.id} key={h.id}>
+          <p className="kicker">{h.paper}</p>
+          <h3>
+            <a href={`#/jazz/artist/${h.id}`}>{h.who}</a>
+          </h3>
+          <p>
+            <strong>Feeling.</strong> {h.feeling}
+          </p>
+          <ol className="steps">
+            {h.steps.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ol>
+          <p>
+            <strong>Take.</strong> {h.take}
+          </p>
+          <p>
+            <strong>Leave.</strong> {h.leave}
+          </p>
+        </div>
+      ))}
+
+      <div className="card">
+        <h2>How you build a song</h2>
         <ol className="steps">
-          <li>Pick one artist. Steal three devices, not the tune.</li>
-          <li>Write the changes first (8 or 12 or 16 bars). Play them with no melody.</li>
-          <li>Write a melody cell of 5–9 notes. Repeat it. Then break it once.</li>
-          <li>Arrange: leave space. Miles’s classroom is still in session.</li>
-          <li>Sing fixed-do on the melody before you add a single tension. Boulanger: hear it before you decorate it.</li>
+          {HOW_YOU.map((s) => (
+            <li key={s.n}>
+              <strong>
+                {s.n}. {s.title}.
+              </strong>{' '}
+              {s.do}
+            </li>
+          ))}
         </ol>
       </div>
+
       <div className="card">
-        <h2>Three studio finals</h2>
-        <p>
-          <strong>Final A — Blues in three languages.</strong> Same 12 bars of rhythm (write your own head once). Chorus 1
-          Powell. Chorus 2 Monk. Chorus 3 Tyner or Hancock. Label the devices in the margin.
-        </p>
-        <p>
-          <strong>Final B — Ballad door.</strong> 16 bars Evans or Jobim. Inner voice must be writable on its own staff.
-        </p>
-        <p>
-          <strong>Final C — Student of Miles.</strong> 16 bars that could be mistaken for Shorter or Corea, then 8 bars
-          that prove you knew which one. No unaltered V7 unless Corea’s Spanish cadence asks.
+        <h2>This fails</h2>
+        <ul className="plain">
+          {FAIL.map((f) => (
+            <li key={f}>{f}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="card">
+        <h2>Two finals — craft, then voice</h2>
+        {FINALS.map((f) => (
+          <p key={f.id}>
+            <strong>{f.name}.</strong> {f.what}
+          </p>
+        ))}
+        <p className="note">
+          Final T is how we know you studied. Final V is the book. Most jazz courses stop at T and call the mutation a
+          style.
         </p>
       </div>
+
       <div className="card">
-        <h2>Device checklist</h2>
+        <h2>Device shelf — one maker at a time</h2>
+        <p className="note">A shelf, not a smoothie. Open one chapter. Take two devices. Close it.</p>
         <ul className="plain">
           {ARTISTS.map((a) => (
             <li key={a.id}>
@@ -45,22 +92,34 @@ export function JazzCompose() {
           ))}
         </ul>
       </div>
+
       <div className="card">
         <h2>Live case</h2>
         <p>
-          <a href="#/jazz/cory">Cory — Ballad in D</a> is the 72-bar studio score. Grammar is already on the page. The
-          lab now is melody, voicing, and the four questions — not a denser chart. How to teach it:{' '}
-          <a href="#/method">the Boulanger desk</a>.
+          <a href="#/jazz/cory">Cory — Ballad in D</a> already passed Final V: a song that is his. Gryce on the stand
+          this week does not rewrite it. <a href="#/method">The desk</a>.
         </p>
       </div>
-      <p className="note">
-        Print this page for the lesson bag. The etudes are original. Famous recordings stay on the records you buy.
-      </p>
+
       <p className="no-print">
         <button className="btn" type="button" onClick={() => window.print()}>
-          Print the lab
+          Print the song lab
         </button>
       </p>
+      <div className="row">
+        <a className="btn ghost" href="#/">
+          Book
+        </a>
+        <a className="btn ghost" href="#/jazz/artist/gryce">
+          Gryce
+        </a>
+        <a className="btn ghost" href="#/jazz/artist/waller">
+          Waller
+        </a>
+        <a className="btn ghost" href="#/jazz/artist/johnson">
+          Johnson
+        </a>
+      </div>
     </article>
   )
 }

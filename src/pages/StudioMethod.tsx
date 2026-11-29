@@ -150,7 +150,7 @@ export function StudioMethod() {
           Cory
         </a>
         <a className="btn ghost" href="#/jazz/compose">
-          Lab
+          Song
         </a>
       </div>
     </article>

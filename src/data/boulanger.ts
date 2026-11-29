@@ -14,7 +14,7 @@ export const BOULANGER = {
   thesis:
     'Boulanger did not sell a house style. She made students so fluent in the mechanics that they could stop imitating her and start sounding like themselves. Talent she would not claim to give. Tools she would not withhold.',
   piazzolla:
-    'When Piazzolla arrived as a “serious” composer, she heard the tango he was hiding. She did not upgrade him out of it. Cory’s ballad is that tango: jazz-pop form, romantic color, Gm6 as a thesis — not a costume he should abandon for a fugue.',
+    'When Piazzolla arrived as a “serious” composer, she heard the tango he was hiding. She did not upgrade him out of it. A Debussy is not improved by becoming a German homework. Cory’s ballad is that tango: jazz-pop form, romantic color, Gm6 as a thesis — not a costume he should abandon for Quincy’s Room.',
   address: '36 rue Ballu, Paris — Wednesday afternoons. Performers, composers, and thinkers in one room. Scores open. No autopilot.',
 }
 
