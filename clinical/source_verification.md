@@ -7251,3 +7251,35 @@ Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / 
 - Attending: If the query is only “rash,” why does this gate stay dark?
 - Attending: Horse ceftriaxone plus FDE — fire or skip?
 - Attending: Cat plus cefazolin plus fixed eruption — which locs fire, and why?
+
+## 419. Canine cephalosporin-associated drug fever (Mackowiak Ann Intern Med 1987)
+
+No dedicated Plunkett cephalosporin-drug-fever chapter in the owned SA EM splits. Mackowiak/LeMaistre *Ann Intern Med* 1987 PMID 3565971 (136 cites, RCR 6.01, two Dallas hospitals — loc-fit: 51-episode plus 97-literature drug-fever appraisal; rash and eosinophilia are not required; affiliation not in PubMed XML). Patel/Gallagher *Pharmacotherapy* 2010 PMID 20030474 (123 cites, RCR 4.03, Department of Pharmacy, Hackensack University Medical Center — loc-fit: drug-fever review with special attention to antimicrobials). Tabor *Drug Intell Clin Pharm* 1986 PMID 3522163 (55 cites, RCR 2.23 — loc-fit: names penicillins and cephalosporins among fever-associated agents; affiliation not in PubMed XML). Oizumi *Tohoku J Exp Med* 1989 PMID 2815075 (29 cites, RCR 0.88, Department of Internal Medicine, Tohoku University, Sendai — loc-fit: parenteral beta-lactam/cephalosporin drug-fever series). 2020 *Ann Allergy Asthma Immunol* beta-lactam challenge reports are recency, not this loc. PubMed weight (NIH iCite 2026-11-29; citations / journal / affiliation, not recency): loc-fit chemistry is Mackowiak 1987 plus Patel 2010 plus Tabor 1986 plus Oizumi 1989 named cephalosporin. Do not overweight 2020 case recency. Human chemistry is not canine incidence. Packet 418 still owns cephalosporin FDE. Packet 417 still owns cephalosporin AGEP. Packet 416 still owns cephalosporin SJS/TEN. Packet 415 still owns cephalosporin DRESS. Packet 391 still owns penicillin cross-reactivity. Packet 203 still owns FUO without drug-fever language. Do not harvest a cephalosporin mg/kg table as lobby law. Do not fire on bare cephalexin. Do not fire on bare fever. Do not fire cefotetan. Dogs and cats. Skip horse.
+
+Agree with Mackowiak / Patel / Tabor: **named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus drug fever / antibiotic fever / fever of the drug is not an FUO-alone.** Stop the drug. Printed cephalosporin mg/kg stay on the page (`△ Plumb`).
+
+Night split: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus drug fever / antibiotic fever / fever of the drug is canine (or feline) cephalosporin-associated drug fever; not an FUO-alone. Bare cephalexin stays dark. Bare fever stays dark. Dual FDE plus drug fever concatenates 418 then 419. Dual FUO without drug-fever language stays 203. Dual penicillin allergy stays 391. Horse does not fire.
+
+Book/public traps:
+
+- Do not harvest a cephalosporin mg/kg table.
+- Do not call this an FUO-alone.
+- Do not send cephalosporin drug fever home as an FUO-alone.
+- Do not treat cephalosporin FDE (418) as this loc.
+- Do not treat cephalosporin AGEP (417) as this loc.
+- Do not treat cephalosporin SJS/TEN (416) as this loc.
+- Do not treat cephalosporin DRESS (415) as this loc.
+- Do not treat penicillin cross-reactivity (391) as this loc.
+- Do not treat FUO without drug-fever language as this loc.
+- Do not treat fever without drug fever language as this loc.
+
+Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus drug fever / antibiotic fever / fever of the drug → **Canine cephalosporin-associated drug fever. Not an FUO-alone.** Stop the drug. △ Plumb.
+
+가채점 (original; not official NAVLE/board):
+- NAVLE 1: Why is ceftriaxone plus drug fever not a culture-and-pred FUO night?
+- NAVLE 2: Why does cephalexin plus fever without drug-fever language stay dark?
+- NAVLE 3: Dual-named “cephalexin, FDE, drug fever” — which locs should fire, and why?
+- Oral: How do you tell the owner that leftover cephalexin is not the fever plan without inventing a mg/kg table?
+- Attending: If the query is only “fever,” why does this gate stay dark?
+- Attending: Horse ceftriaxone plus drug fever — fire or skip?
+- Attending: Cat plus cefazolin plus antibiotic fever — which locs fire, and why?

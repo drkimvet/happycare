@@ -17554,6 +17554,122 @@ class ResidentBriefTests(unittest.TestCase):
         self.assertNotIn("feline cephalosporin-associated fixed drug eruption", loc)
         self.assertIsNone(b["mg_per_kg"])
 
+    def test_canine_cehdfev_is_not_an_fuo_alone(self):
+        b = analyze("dog", "ceftriaxone, drug fever")
+        loc = b["localization"].lower()
+        self.assertIn("canine cephalosporin-associated drug fever", loc)
+        self.assertIn("not an fuo-alone", loc)
+        joined = " ".join(b["hard_stops"] + b["do_not"] + b["do_next"]).lower()
+        self.assertIn(
+            "do not send cephalosporin drug fever home as an fuo-alone", joined
+        )
+        self.assertIn("cephalosporin mg/kg", joined)
+        self.assertNotIn("canine cephalosporin-associated fixed drug eruption", loc)
+        self.assertNotIn("fever of unknown origin", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephalexin_antibiotic_fever_fires_cehdfev(self):
+        b = analyze("dog", "cephalexin, antibiotic fever")
+        loc = b["localization"].lower()
+        self.assertIn("canine cephalosporin-associated drug fever", loc)
+        self.assertIn("not an fuo-alone", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cefazolin_fever_of_the_drug_fires_cehdfev(self):
+        b = analyze("dog", "cefazolin, fever of the drug")
+        loc = b["localization"].lower()
+        self.assertIn("canine cephalosporin-associated drug fever", loc)
+        self.assertNotIn("fever of unknown origin", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_feline_cefovecin_drug_fever_fires_cehdfev(self):
+        b = analyze("cat", "cefovecin, drug fever")
+        loc = b["localization"].lower()
+        self.assertIn("feline cephalosporin-associated drug fever", loc)
+        self.assertIn("not an fuo-alone", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehfde_concatenates_with_cehdfev(self):
+        b = analyze("dog", "cephalexin, FDE, drug fever")
+        loc = b["localization"].lower()
+        self.assertIn("canine cephalosporin-associated fixed drug eruption", loc)
+        self.assertIn("canine cephalosporin-associated drug fever", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehfde_is_not_cehdfev(self):
+        b = analyze("dog", "cephalexin, FDE")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated fixed drug eruption", loc)
+        self.assertNotIn("canine cephalosporin-associated drug fever", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehagep_is_not_cehdfev(self):
+        b = analyze("dog", "cephalexin, AGEP")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated agep", loc)
+        self.assertNotIn("canine cephalosporin-associated drug fever", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehsjs_is_not_cehdfev(self):
+        b = analyze("dog", "cephalexin, SJS")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated sjs/ten", loc)
+        self.assertNotIn("canine cephalosporin-associated drug fever", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehdress_is_not_cehdfev(self):
+        b = analyze("dog", "ceftriaxone, DRESS")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated dress", loc)
+        self.assertNotIn("canine cephalosporin-associated drug fever", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephcross_is_not_cehdfev(self):
+        b = analyze("dog", "cephalexin, penicillin allergy")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin penicillin cross-reactivity", loc)
+        self.assertNotIn("canine cephalosporin-associated drug fever", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephalexin_fuo_is_not_cehdfev(self):
+        b = analyze("dog", "cephalexin, FUO")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("fever of unknown origin", loc)
+        self.assertNotIn("canine cephalosporin-associated drug fever", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehdfev_steals_fuo(self):
+        b = analyze("dog", "cephalexin, drug fever, FUO")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated drug fever", loc)
+        self.assertNotIn("fever of unknown origin", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_bare_cephalexin_is_not_cehdfev(self):
+        b = analyze("dog", "cephalexin")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin-associated drug fever", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_bare_fever_is_not_cehdfev(self):
+        b = analyze("dog", "fever")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin-associated drug fever", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephalexin_fever_is_not_cehdfev(self):
+        b = analyze("dog", "cephalexin, fever")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin-associated drug fever", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_horse_is_not_cehdfev(self):
+        b = analyze("horse", "ceftriaxone, drug fever")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin-associated drug fever", loc)
+        self.assertNotIn("feline cephalosporin-associated drug fever", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
     def test_pancreatitis_jaundice_concatenates_not_mucocele(self):
         b = analyze("dog", "pancreatitis, jaundice")
         loc = (b["localization"] or "").lower()

@@ -1511,6 +1511,33 @@ CEHFDE_SIGN_RE = re.compile(
 # cephalexin or bare rash. Dogs and cats. Skip horse.
 # Shiohara: FDE is a CD8+ intraepidermal memory
 # reaction. △ Plumb.
+CEHDFEV_RE = re.compile(
+    r"cephalexin|"
+    r"cefazolin|"
+    r"cefaclor|"
+    r"cefpodoxime|"
+    r"cefovecin|"
+    r"ceftriaxone",
+    re.I,
+)
+CEHDFEV_SIGN_RE = re.compile(
+    r"drug fever|"
+    r"antibiotic fever|"
+    r"fever of the drug",
+    re.I,
+)
+# Packet 419: named cephalexin / cefazolin / cefaclor /
+# cefpodoxime / cefovecin / ceftriaxone plus drug fever /
+# antibiotic fever / fever of the drug only. Do not
+# fire cephalosporin FDE (418). Do not fire
+# cephalosporin AGEP (417). Do not fire cephalosporin
+# SJS/TEN (416). Do not fire cephalosporin DRESS
+# (415). Do not fire cephalosporin penicillin
+# cross-reactivity (391). Do not harvest a
+# cephalosporin mg/kg table. Do not fire on bare
+# cephalexin or bare fever. Dogs and cats. Skip
+# horse. Mackowiak: rash and eosinophilia are not
+# required. △ Plumb.
 CPR_RE = re.compile(r"\b(cpr|cpa|arrest|asystole|pea|recover)\b", re.I)
 ANAPHYLAXIS_RE = re.compile(
     r"\banaphylax|\banaphyla|\ballergic shock\b|\bvaccine reaction\b|\bhymenoptera\b|"
@@ -8323,6 +8350,11 @@ def analyze(
         and CEHFDE_RE.search(text)
         and CEHFDE_SIGN_RE.search(text)
     )
+    steal_cehdfev_dx = (
+        spec in {"dog", "cat"}
+        and CEHDFEV_RE.search(text)
+        and CEHDFEV_SIGN_RE.search(text)
+    )
     if fuo_named and not (
         steal_ie
         or steal_bart
@@ -8543,6 +8575,7 @@ def analyze(
         or steal_cehsjs_dx
         or steal_cehagep_dx
         or steal_cehfde_dx
+        or steal_cehdfev_dx
     ):
         if spec == "cat":
             fuo_loc = (
@@ -24756,6 +24789,82 @@ def analyze(
         if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
             hard_stops.append(
                 "Azotemic: still no NSAID, including for cephalosporin FDE."
+            )
+
+    cehdfev_named = (
+        spec in {"dog", "cat"}
+        and CEHDFEV_RE.search(text)
+        and CEHDFEV_SIGN_RE.search(text)
+    )
+    if cehdfev_named:
+        if spec == "cat":
+            cehdfev_loc = (
+                "Feline cephalosporin-associated drug fever. "
+                "Not an FUO-alone."
+            )
+        else:
+            cehdfev_loc = (
+                "Canine cephalosporin-associated drug fever. "
+                "Not an FUO-alone."
+            )
+        localization = (
+            f"{localization} Also {cehdfev_loc}"
+            if localization
+            else cehdfev_loc
+        )
+        hard_stops.append(
+            "Do not send cephalosporin drug fever home as an "
+            "FUO-alone. "
+            "Do not harvest a cephalosporin mg/kg table. "
+            "Mackowiak: rash and eosinophilia are not required. "
+            "Stop the drug. △ Plumb."
+        )
+        do_not.append(
+            "Do not call this an FUO-alone. "
+            "Do not copy a cephalosporin recipe as lobby law. "
+            "Packet 418 still owns cephalosporin FDE. "
+            "Packet 417 still owns cephalosporin AGEP. "
+            "Packet 416 still owns cephalosporin SJS/TEN. "
+            "Packet 415 still owns cephalosporin DRESS. "
+            "Packet 391 still owns cephalosporin penicillin "
+            "cross-reactivity. "
+            "Bare fever without drug fever / antibiotic fever / "
+            "fever of the drug language is not this loc. "
+            "Bare cephalexin without drug fever language is not "
+            "this loc."
+        )
+        if spec == "cat":
+            do_next.append(
+                "Name feline cephalosporin-associated drug "
+                "fever. Not an FUO-alone. Stop the drug. "
+                "△ Plumb. Packet 418 still owns FDE. Do not "
+                "copy a cephalosporin table."
+            )
+        else:
+            do_next.append(
+                "Name canine cephalosporin-associated drug "
+                "fever. Not an FUO-alone. Stop the drug. "
+                "△ Plumb. Packet 418 still owns FDE. Packet "
+                "417 still owns AGEP. Do not copy a "
+                "cephalosporin table."
+            )
+        sources.append(
+            "Mackowiak Ann Intern Med 1987 PMID 3565971. Patel "
+            "Pharmacotherapy 2010 PMID 20030474. Tabor Drug "
+            "Intell Clin Pharm 1986 PMID 3522163. Oizumi Tohoku "
+            "J Exp Med 1989 PMID 2815075 is parenteral "
+            "cephalosporin drug fever, loc-fit. 2020 beta-lactam "
+            "challenge reports are recency, not this loc. Human "
+            "chemistry is not canine incidence. Do not harvest "
+            "cephalosporin mg/kg. Skip horse."
+        )
+        if DEX_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no DexSP, including for cephalosporin drug fever."
+            )
+        if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no NSAID, including for cephalosporin drug fever."
             )
 
     gastritis_named = spec in {"dog", "cat"} and GASTRITIS_DX_RE.search(text)

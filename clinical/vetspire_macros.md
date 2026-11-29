@@ -355,6 +355,7 @@ Suggested names are short so they show up after three letters.
 | `ddx-cehsjs` | Assessment | Canine cephalosporin-associated SJS/TEN / not an allergy-alone |
 | `ddx-cehagep` | Assessment | Canine cephalosporin-associated AGEP / not an allergy-alone |
 | `ddx-cehfde` | Assessment | Canine cephalosporin-associated FDE / not an allergy-alone |
+| `ddx-cehdfev` | Assessment | Canine cephalosporin-associated drug fever / not an FUO-alone |
 | `ddx-uti` | Assessment | Sporadic cystitis |
 | `ddx-rabbit` | Assessment | Rabbit not eating |
 | `dc-master` | Discharge | Generic ER home |
@@ -463,6 +464,7 @@ Suggested names are short so they show up after three letters.
 | `dc-cehsjs` | Discharge | After cephalosporin / SJS-TEN talk |
 | `dc-cehagep` | Discharge | After cephalosporin / AGEP talk |
 | `dc-cehfde` | Discharge | After cephalosporin / FDE talk |
+| `dc-cehdfev` | Discharge | After cephalosporin / drug-fever talk |
 | `dc-ahds` | Discharge | AHDS / bloody diarrhea |
 | `dc-parvo` | Discharge | Parvo isolation / decline |
 | `dc-eclampsia` | Discharge | Eclampsia / nursing tetany |
@@ -5328,6 +5330,21 @@ DDX:
 Do not: harvest a cephalosporin mg/kg table. Call this an allergy-alone. Treat leftover cephalexin plus a rash as this loc. Treat 417 AGEP as this loc.
 Do next: Name canine cephalosporin-associated fixed drug eruption. Not an allergy-alone. Stop the drug. △ Plumb. Packet 417 still owns AGEP. Do not copy a cephalosporin table.
 
+### `ddx-cehdfev`
+
+Cephalosporin-associated drug fever — {{patient.name}}
+Canine cephalosporin-associated drug fever [yes / not]. Not an FUO-alone [yes / not]. Stop the drug [ ]. Packet 418 cehfde [ ]. Packet 417 cehagep [ ]. Packet 203 FUO [ ]. Bare fever [ ]. Bare cephalexin [ ].
+
+DDX:
+1. Named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus drug fever / antibiotic fever / fever of the drug — **Canine cephalosporin-associated drug fever. Not an FUO-alone**
+2. Mackowiak Ann Intern Med 1987 PMID 3565971: rash and eosinophilia are not required. Stop the drug. △ Plumb
+3. Packet 418 owns cephalosporin FDE. Packet 417 owns cephalosporin AGEP. Packet 416 owns cephalosporin SJS/TEN. Packet 415 owns cephalosporin DRESS. Packet 391 owns penicillin cross-reactivity. Packet 203 owns FUO without drug-fever language. Bare fever is not this loc
+4. Do not harvest a cephalosporin table. Patel 2010 is a drug-fever review with antimicrobials. Tabor 1986 names cephalosporins. Oizumi 1989 is parenteral cephalosporin drug fever. 2020 beta-lactam challenges are recency, not this loc
+5. Dog or cat can fire. Horse does not fire. Bare cephalexin or bare fever stays dark. Dual FDE plus drug fever concatenates 418 then this loc. Dual FUO without drug-fever language stays 203. Do not copy a cephalosporin table
+
+Do not: harvest a cephalosporin mg/kg table. Call this an FUO-alone. Treat leftover cephalexin plus a fever as this loc. Treat 418 FDE as this loc.
+Do next: Name canine cephalosporin-associated drug fever. Not an FUO-alone. Stop the drug. △ Plumb. Packet 418 still owns FDE. Do not copy a cephalosporin table.
+
 ### `ddx-uti`
 
 Lower urinary — {{patient.name}}
@@ -6205,6 +6222,14 @@ Return now for spreading pustules, fever, peeling skin, collapse, or if {{patien
 We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cephalexin, cefazolin, or ceftriaxone from home.
 
 Return now for spreading patches, blistering, fever, collapse, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
+
+### `dc-cehdfev`
+
+{{patient.name}} had a drug-fever reaction around a cephalosporin antibiotic. That is not an unexplained-fever night and leftover cephalexin is not the treatment. The fever can stop when the drug is stopped.
+
+We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cephalexin, cefazolin, or ceftriaxone from home.
+
+Return now for return of fever, rash, collapse, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
 
 ### `dc-ahds`
 
