@@ -79,7 +79,7 @@ export function JazzHome() {
         <a className="list-link" href="#/jazz/cory">
           <strong>Cory — Ballad in D</strong>
           <br />
-          <span className="note">72 bars · three pages · Gm6 seven times · D major</span>
+          <span className="note">72 bars · three-page chart · studio voicings · melody lab · Gm6 seven times</span>
         </a>
       </div>
       <div className="row">

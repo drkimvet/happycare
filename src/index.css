@@ -489,6 +489,10 @@ svg.diagram {
   }
 }
 
+.score-page {
+  margin: 0 0 1.4rem;
+}
+
 @media print {
   .nav,
   .a4,
@@ -508,6 +512,15 @@ svg.diagram {
   .card {
     break-inside: avoid;
     border-color: #ddd;
+  }
+
+  .score-page {
+    break-after: page;
+    margin: 0;
+  }
+
+  .score-print .score-page:last-of-type {
+    break-after: auto;
   }
 
   a {

@@ -275,3 +275,81 @@ export function coryGm6Count(): number {
     0,
   )
 }
+
+export const CORY_PAGES = [
+  { n: 1, label: 'Page 1 — Verse, pre-chorus, chorus', start: 1, end: 24 },
+  { n: 2, label: 'Page 2 — Verse 2, pre-chorus, chorus (same changes, new texture)', start: 25, end: 48 },
+  { n: 3, label: 'Page 3 — Bridge, final chorus, coda', start: 49, end: 72 },
+] as const
+
+export type VoicingCol = { mm: string; chord: string; lh: string; rh: string; move: string }
+
+export const CORY_VOICINGS: {
+  id: string
+  title: string
+  why: string
+  cols: VoicingCol[]
+}[] = [
+  {
+    id: 'ascent',
+    title: 'Studio voicing — mm. 1–4 (the climb)',
+    why: 'The bass is the lesson: D–D♯–E–F♯–G. Hold common tones in the right hand. This is a studio sketch, not Cory’s unpublished voicing.',
+    cols: [
+      { mm: '1a', chord: 'Dmaj7', lh: 'D', rh: 'A · C♯ · F♯', move: 'Imaj7. 5–7–3.' },
+      { mm: '1b', chord: 'D♯°7', lh: 'D♯', rh: 'A · C · F♯', move: 'C♯ falls to C. A and F♯ stay. vii°7/ii.' },
+      { mm: '2', chord: 'Em7', lh: 'E', rh: 'G · B · D', move: 'Resolve the climb. ii7.' },
+      { mm: '3', chord: 'F♯m7', lh: 'F♯', rh: 'A · C♯ · E', move: 'Root still rising. iii7.' },
+      { mm: '4', chord: 'Gm6', lh: 'G', rh: 'B♭ · D · E', move: 'Borrowed iv. B♭ is the new color. E is the sixth (and the root of Eø7).' },
+    ],
+  },
+  {
+    id: 'sentence',
+    title: 'Studio voicing — mm. 20–22 (the sentence)',
+    why: 'Two inner voices fall by half step. D is the common tone. Do not arpeggiate. Play it as three people walking downstairs together.',
+    cols: [
+      { mm: '20', chord: 'E9', lh: 'E', rh: 'D · G♯ · B', move: 'V9/V. G♯ and B are the teeth. D is already the common tone.' },
+      { mm: '21', chord: 'Gm6', lh: 'G', rh: 'D · G · B♭', move: 'G♯→G, B→B♭, D stays. Add E in an inner voice if the sixth must speak.' },
+      { mm: '22', chord: 'D/F♯', lh: 'F♯', rh: 'D · F♯ · A', move: 'G→F♯, B♭→A, D stays. Tonic, first inversion — the third in the bass sings.' },
+    ],
+  },
+  {
+    id: 'coda',
+    title: 'Studio voicing — mm. 69–72 (chromatic close)',
+    why: 'Roots F♯–F–E, then the ii–V, then D6/9 without C♯. Warm close. Not a locked maj7.',
+    cols: [
+      { mm: '69a', chord: 'F♯m7', lh: 'F♯', rh: 'A · C♯ · E', move: 'iii7.' },
+      { mm: '69b', chord: 'F°7', lh: 'F', rh: 'A♭ · B · D', move: 'C♭=B, E𝄫=D. Passing °7. Keep D.' },
+      { mm: '70a', chord: 'Em7', lh: 'E', rh: 'G · B · D', move: 'ii7. Bass arrived by half step.' },
+      { mm: '70b', chord: 'A7', lh: 'A', rh: 'G · C♯ · E', move: 'V7. 7–3–5.' },
+      { mm: '71–72', chord: 'D6/9', lh: 'D', rh: 'E · F♯ · A · B', move: 'No C♯. 9–3–5–6. Fermata on 72. Leave the door open.' },
+    ],
+  },
+]
+
+export const CORY_D69_TONES: { tone: string; role: string }[] = [
+  { tone: 'D', role: 'Root' },
+  { tone: 'F♯', role: '3rd' },
+  { tone: 'A', role: '5th' },
+  { tone: 'B', role: '6th (instead of C♯)' },
+  { tone: 'E', role: '9th' },
+]
+
+export const CORY_MELODY = {
+  claim:
+    'The chart is complete as harmony. The piece is not complete until a melody, a real voicing, a rhythm, and a motive exist. Do not add chords. Write the line.',
+  rules: [
+    'Sing fixed-do first. D major: Re Mi Fi Sol La Ti Di Re. On Gm6, B♭ is Te.',
+    'Chord tone on beat 1 of each bar. Approach tones may sit on the ands.',
+    'Write one cell of 4–8 notes for Verse 1. Repeat it on the pre-chorus. Break it once — not every bar.',
+    'The color note of the piece is B♭. Save it for Gm6. If B♭ appears on Gmaj7 you have mixed costumes.',
+    'Chorus mm. 20–22: let the inner voices fall; the melody may hold D or follow G♯–G–F♯. Pick one. Do both and you have written an exercise, not a song.',
+    'Bridge: new register or a new cell. No extra alterations.',
+    'Coda: the line should descend with the bass F♯–F–E, or stay on D while the bass moves. One of those two sentences.',
+    'Range for a sung verse: about D4 to B4. If you need C♯6, you are avoiding the song.',
+  ],
+}
+
+export const CORY_CHORUS_DOOR = [
+  { where: 'Choruses C and F (mm. 24, 48)', chord: 'Gmaj7 → G♯°7', roman: 'IVmaj7 → vii°7/V', next: 'Points at A. The loop can return.' },
+  { where: 'Final chorus H (m. 64)', chord: 'B7 → Em7', roman: 'V7/ii → ii7', next: 'D♯ resolves to E. The coda begins without a new tune.' },
+]

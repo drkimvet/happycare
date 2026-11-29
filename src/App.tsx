@@ -46,6 +46,7 @@ export default function App() {
   else if (path === '/nyssma') page = <NyssmaPage />
   else if (path === '/piano') page = <PianoPage />
   else if (path === '/jazz') page = <JazzHome />
+  else if (path === '/jazz/cory/print') page = <JazzCory mode="print" />
   else if (path === '/jazz/cory') page = <JazzCory />
   else if (path === '/jazz/compose') page = <JazzCompose />
   else if (grammarMatch) page = <JazzGrammar id={grammarMatch[1]} />

@@ -1,17 +1,45 @@
 import { ChordBars, Keyboard } from '../components/Keyboard'
 import {
+  CORY_CHORUS_DOOR,
+  CORY_D69_TONES,
   CORY_DEVICES,
   CORY_LEXICON,
+  CORY_MELODY,
   CORY_META,
+  CORY_PAGES,
   CORY_QUESTIONS,
   CORY_SECTIONS,
+  CORY_VOICINGS,
 } from '../data/coryBallad'
 
 function jump(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 
-export function JazzCory() {
+export function JazzCory({ mode }: { mode?: 'print' }) {
+  if (mode === 'print') {
+    return (
+      <article className="score-print">
+        <p className="kicker">
+          {CORY_META.student} · {CORY_META.title} · {CORY_META.key} · {CORY_META.meter} · 72 bars
+        </p>
+        <h1>Three-page chart</h1>
+        <p className="note">Original student changes. Studio analysis lives on the lesson page. Do not add chords.</p>
+        {CORY_PAGES.map((p) => (
+          <ScorePage key={p.n} n={p.n} label={p.label} />
+        ))}
+        <div className="row no-print">
+          <button className="btn" type="button" onClick={() => window.print()}>
+            Print three pages
+          </button>
+          <a className="btn ghost" href="#/jazz/cory">
+            Back to the lesson
+          </a>
+        </div>
+      </article>
+    )
+  }
+
   return (
     <article>
       <p className="kicker">Part IV · student case study · age 17</p>
@@ -26,6 +54,20 @@ export function JazzCory() {
         Key {CORY_META.key}. {CORY_META.meter}. {CORY_META.pages} pages. Form {CORY_META.form}. Language:{' '}
         {CORY_META.language.toLowerCase()}.
       </p>
+      <div className="row no-print">
+        <a className="btn" href="#/jazz/cory/print">
+          Three-page chart
+        </a>
+        <button className="btn ghost" type="button" onClick={() => jump('score')}>
+          Score
+        </button>
+        <button className="btn ghost" type="button" onClick={() => jump('voicings')}>
+          Voicings
+        </button>
+        <button className="btn ghost" type="button" onClick={() => jump('melody')}>
+          Melody
+        </button>
+      </div>
 
       <div className="card">
         <h2>Form</h2>
@@ -43,6 +85,17 @@ export function JazzCory() {
             </button>
           ))}
         </div>
+      </div>
+
+      <div id="score">
+        <h2>The three-page chart</h2>
+        <p className="note">
+          72 bars, eight per system. Print this as a bag copy:{' '}
+          <a href="#/jazz/cory/print">three-page chart</a>.
+        </p>
+        {CORY_PAGES.map((p) => (
+          <ScorePage key={p.n} n={p.n} label={p.label} />
+        ))}
       </div>
 
       <div id="gm6">
@@ -121,6 +174,11 @@ export function JazzCory() {
       ))}
 
       <Keyboard
+        highlight={['E', 'G', 'B', 'C♯', 'F♯']}
+        label="Em6/9 — all five tones live in D major (m. 12)"
+        caption="E G B C♯ F♯. A dense symbol is not a foreign chord. Complexity is not the same as chromaticism."
+      />
+      <Keyboard
         highlight={['D♯', 'F♯', 'A', 'C']}
         label="D♯°7 — vii°7/ii (m. 1)"
         caption="Points at Em7. The root line D–D♯–E is the climb. Tension is the staircase, not the crash."
@@ -194,6 +252,29 @@ export function JazzCory() {
         <SectionBlock key={s.id} s={s} />
       ))}
 
+      <div className="card">
+        <h3>The last chord of the chorus is the door</h3>
+        <table className="table">
+          <thead>
+            <tr>
+              <th>Where</th>
+              <th>Chord</th>
+              <th>Function</th>
+              <th>What it does</th>
+            </tr>
+          </thead>
+          <tbody>
+            {CORY_CHORUS_DOOR.map((r) => (
+              <tr key={r.where}>
+                <td>{r.where}</td>
+                <td>{r.chord}</td>
+                <td>{r.roman}</td>
+                <td>{r.next}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       <Keyboard
         highlight={['B', 'D♯', 'F♯', 'A']}
         label="m. 64  B7 — V7/ii"
@@ -214,6 +295,49 @@ export function JazzCory() {
         label="mm. 71–72  D6/9, fermata"
         caption="No C♯. 6 and 9 (B, E) leave the door open. A maj7 would click shut."
       />
+      <div className="card">
+        <h3>Why D6/9, not Dmaj7</h3>
+        <table className="table">
+          <thead>
+            <tr>
+              <th>Tone</th>
+              <th>Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            {CORY_D69_TONES.map((t) => (
+              <tr key={t.tone}>
+                <td>
+                  <strong>{t.tone}</strong>
+                </td>
+                <td>{t.role}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div id="voicings">
+        <h2>Studio voicings — connect what you wrote</h2>
+        <p>
+          The student chart does not specify voicings. These are studio sketches so Cory can hear the inner voices. They
+          are not his unpublished arrangement. Play them. Then write his own. Same letters, other costume.
+        </p>
+        {CORY_VOICINGS.map((v) => (
+          <VoicingBlock key={v.id} v={v} />
+        ))}
+      </div>
+
+      <div id="melody" className="card">
+        <h2>Melody lab — the piece is not finished</h2>
+        <p>{CORY_MELODY.claim}</p>
+        <ol className="steps">
+          {CORY_MELODY.rules.map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ol>
+        <p className="quote">B♭ belongs to Gm6. If it shows up on Gmaj7, you mixed costumes.</p>
+      </div>
 
       <div className="card">
         <h2>What the chart already contains</h2>
@@ -286,6 +410,52 @@ export function JazzCory() {
         </a>
       </div>
     </article>
+  )
+}
+
+function ScorePage({ n, label }: { n: number; label: string }) {
+  return (
+    <div className="score-page">
+      <p className="kicker">
+        Page {n} of 3 · mm.{' '}
+        {CORY_PAGES[n - 1].start}–{CORY_PAGES[n - 1].end}
+      </p>
+      <h2>{label}</h2>
+      {CORY_SECTIONS.filter((s) => s.page === n).map((s) => (
+        <ChordBars key={s.id} title={`${s.letter} · ${s.name}`} bars={s.bars} start={s.start} />
+      ))}
+    </div>
+  )
+}
+
+function VoicingBlock({ v }: { v: (typeof CORY_VOICINGS)[number] }) {
+  return (
+    <div className="card">
+      <h3>{v.title}</h3>
+      <p>{v.why}</p>
+      <table className="table voice-lead">
+        <thead>
+          <tr>
+            <th>mm.</th>
+            <th>Chord</th>
+            <th>LH</th>
+            <th>RH</th>
+            <th>What moves</th>
+          </tr>
+        </thead>
+        <tbody>
+          {v.cols.map((c) => (
+            <tr key={c.mm}>
+              <td>{c.mm}</td>
+              <td>{c.chord}</td>
+              <td>{c.lh}</td>
+              <td>{c.rh}</td>
+              <td className="note">{c.move}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   )
 }
 
