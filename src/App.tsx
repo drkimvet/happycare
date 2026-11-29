@@ -13,6 +13,7 @@ import { JazzHome } from './pages/JazzHome'
 import { PianoPage } from './pages/PianoPage'
 import { Practice } from './pages/Practice'
 import { StudioHome } from './pages/StudioHome'
+import { StudioMethod } from './pages/StudioMethod'
 
 function readPath(): string {
   const h = window.location.hash.replace(/^#/, '')
@@ -38,7 +39,8 @@ export default function App() {
   const artistMatch = path.match(/^\/jazz\/artist\/([a-z0-9-]+)$/)
 
   let page = <StudioHome />
-  if (path === '/practice') page = <Practice a4={a4} />
+  if (path === '/method') page = <StudioMethod />
+  else if (path === '/practice') page = <Practice a4={a4} />
   else if (path === '/bowings') page = <BowingsPage />
   else if (path === '/path') page = <PathPage />
   else if (path === '/nyssma') page = <NyssmaPage />

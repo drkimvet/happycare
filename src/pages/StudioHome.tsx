@@ -5,8 +5,20 @@ export function StudioHome() {
       <h1>One path. One studio. No flipping ten books.</h1>
       <p className="lede">
         A 36-chapter violin path you can practice with, and Artist Harmony: keyboard maps, original etudes, and twelve
-        jazz languages so a student can arrange and compose in one artist’s speech — not a mash of all of them.
+        jazz languages so a student can arrange and compose in one artist’s speech — not a mash of all of them. The desk
+        is Boulanger’s: rigor so the voice can be itself.
       </p>
+      <div className="card">
+        <h2>The desk</h2>
+        <p>
+          Nadia Boulanger did not clone students. She made the craft instinctive so Piazzolla could keep the tango —
+          and so Cory can keep the ballad. Fixed-do, keyboard harmony, Bach from the score, blunt care, a Wednesday
+          salon. Not a house style.
+        </p>
+        <a className="btn" href="#/method">
+          Open the method
+        </a>
+      </div>
       <div className="card">
         <h2>How to use this</h2>
         <ol className="steps">
@@ -42,9 +54,10 @@ export function StudioHome() {
           bet that ease is the condition of vibration — not a mood.
         </p>
         <p>
-          This is original studio writing. It names the books you should buy (Hrimaly, Schradieck, Kayser, Ševčík, Dont,
-          Kreutzer, Flesch, Bach urtext). It does not reprint them. Photocopies fail NYSSMA. Pirated PDFs fail this
-          studio.
+          Harmony and composition sit in Boulanger’s line: total command of fundamentals, then the student’s actual
+          music — not a more respectable homework. This is original studio writing. It names the books you should buy
+          (Hrimaly, Schradieck, Kayser, Ševčík, Dont, Kreutzer, Flesch, Bach urtext and Riemenschneider 371). It does
+          not reprint them. Photocopies fail NYSSMA. Pirated PDFs fail this studio.
         </p>
       </div>
       <div className="card">

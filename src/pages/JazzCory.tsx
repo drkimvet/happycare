@@ -239,7 +239,10 @@ export function JazzCory() {
 
       <div className="card">
         <h2>Cory — four questions, every chord</h2>
-        <p>Do not memorize the symbols. Answer these out loud at the piano.</p>
+        <p>
+          Boulanger’s active attention: a beginner’s exercise gets the same seriousness as a symphony.{' '}
+          <a href="#/method">The desk</a>. Do not memorize the symbols. Answer these out loud at the piano.
+        </p>
         <ol className="steps">
           {CORY_QUESTIONS.map((q) => (
             <li key={q}>{q}</li>
@@ -277,6 +280,9 @@ export function JazzCory() {
         </a>
         <a className="btn ghost" href="#/jazz/grammar/modal-interchange">
           Grammar 5
+        </a>
+        <a className="btn ghost" href="#/method">
+          Method
         </a>
       </div>
     </article>

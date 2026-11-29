@@ -12,6 +12,18 @@ export function JazzHome() {
         write.
       </p>
       <div className="card">
+        <h2>The desk behind the book</h2>
+        <p className="note">
+          Boulanger: fluency first, then the voice that is actually there. Artist Harmony is the grammar and the
+          languages. Cory’s ballad is the Piazzolla test — do not upgrade him out of the song.
+        </p>
+        <a className="list-link" href="#/method">
+          <strong>Studio method — Nadia Boulanger</strong>
+          <br />
+          <span className="note">Four pillars · bottleneck diagnosis · Wednesday salon · Cory’s three hours</span>
+        </a>
+      </div>
+      <div className="card">
         <h2>How this book is used</h2>
         <ol className="steps">
           <li>Grammar first. If you skip to Hancock, you will steal shapes and call them thoughts.</li>

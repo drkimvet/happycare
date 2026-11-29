@@ -8,6 +8,10 @@ export function PianoPage() {
       <p className="lede">{PIANO_LINEAGE.lineage}</p>
       <p>{PIANO_LINEAGE.names}</p>
       <p className="quote">{PIANO_LINEAGE.delay}</p>
+      <p>
+        Keyboard harmony and chorales live on <a href="#/method">the Boulanger desk</a> — same bench, another law:
+        sing it, then play it.
+      </p>
       {PIANO_PATH.map((b) => (
         <section className="card" key={b.n}>
           <p className="kicker">Block {b.n}</p>

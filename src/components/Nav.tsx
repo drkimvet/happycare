@@ -15,6 +15,7 @@ export function Nav({ path }: { path: string }) {
         const id = item.href.slice(1) || '/'
         const on =
           path === id ||
+          (item.href === '#/' && path === '/method') ||
           (item.href === '#/path' && path.startsWith('/chapter/')) ||
           (item.href === '#/jazz' && path.startsWith('/jazz'))
         return (

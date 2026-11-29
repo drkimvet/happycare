@@ -1,5 +1,6 @@
 import { ARTISTS } from '../data/jazzArtists.ts'
 import { GRAMMAR } from '../data/jazzGrammar.ts'
+import { BOTTLENECKS, CORY_WEEK, PILLARS, QUESTIONS } from '../data/boulanger.ts'
 import { CORY_META, CORY_SECTIONS, coryGm6Count, coryMeasureCount } from '../data/coryBallad.ts'
 import { normalizePc, spellingFor } from '../components/Keyboard.tsx'
 import { describePitch, freqToMidi, midiToFreq } from './notes.ts'
@@ -26,4 +27,8 @@ if (coryMeasureCount() !== 72) throw new Error(`cory bars ${coryMeasureCount()}`
 if (CORY_SECTIONS.length !== 9) throw new Error(`cory sections ${CORY_SECTIONS.length}`)
 if (coryGm6Count() !== CORY_META.gm6.length) throw new Error(`gm6 ${coryGm6Count()}`)
 if (CORY_SECTIONS.some((s) => s.bars.flat().length !== 8)) throw new Error('section not 8 bars')
+if (PILLARS.length !== 4) throw new Error(`pillars ${PILLARS.length}`)
+if (BOTTLENECKS.length !== 3) throw new Error(`bottlenecks ${BOTTLENECKS.length}`)
+if (CORY_WEEK.length !== 3) throw new Error(`cory week ${CORY_WEEK.length}`)
+if (QUESTIONS.length !== 4) throw new Error(`questions ${QUESTIONS.length}`)
 console.log('notes.check ok')

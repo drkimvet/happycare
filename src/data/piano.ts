@@ -82,4 +82,5 @@ export const PIANO_BUY = [
   { title: 'A licensed edition of the current piece (Henle, Wiener Urtext, or the publisher named in the NYSSMA Manual)', why: 'No random PDFs. Festival rules and musical text both matter.' },
   { title: 'A scale book that matches the Manual’s octave counts', why: 'The Manual is the exam. The book is the gym.' },
   { title: 'Czerny as assigned — not the entire ocean', why: 'One study, a job, like Kreutzer. Not “do Czerny.”' },
+  { title: 'Bach — Riemenschneider 371 Harmonized Chorales (licensed)', why: 'Boulanger’s keyboard: four voices, open score, transpose. We name the book. We do not reprint it.' },
 ]

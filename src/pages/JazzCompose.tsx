@@ -15,7 +15,7 @@ export function JazzCompose() {
           <li>Write the changes first (8 or 12 or 16 bars). Play them with no melody.</li>
           <li>Write a melody cell of 5–9 notes. Repeat it. Then break it once.</li>
           <li>Arrange: leave space. Miles’s classroom is still in session.</li>
-          <li>Sing fixed-do on the melody before you add a single tension.</li>
+          <li>Sing fixed-do on the melody before you add a single tension. Boulanger: hear it before you decorate it.</li>
         </ol>
       </div>
       <div className="card">
@@ -48,7 +48,8 @@ export function JazzCompose() {
         <h2>Live case</h2>
         <p>
           <a href="#/jazz/cory">Cory — Ballad in D</a> is the 72-bar studio score. Grammar is already on the page. The
-          lab now is melody, voicing, and the four questions — not a denser chart.
+          lab now is melody, voicing, and the four questions — not a denser chart. How to teach it:{' '}
+          <a href="#/method">the Boulanger desk</a>.
         </p>
       </div>
       <p className="note">
