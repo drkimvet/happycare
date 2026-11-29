@@ -1399,6 +1399,35 @@ CEHSSL_SIGN_RE = re.compile(
 # bare cephalexin or bare urticaria. Dogs and cats.
 # Skip horse. Stricker/Kearns: cefaclor can cause
 # serum sickness-like reactions. △ Plumb.
+CEHDRESS_RE = re.compile(
+    r"cephalexin|"
+    r"cefazolin|"
+    r"cefaclor|"
+    r"cefpodoxime|"
+    r"cefovecin|"
+    r"ceftriaxone",
+    re.I,
+)
+CEHDRESS_SIGN_RE = re.compile(
+    r"\bdress\b|"
+    r"dress syndrome|"
+    r"drug reaction with eosinophil|"
+    r"drug-induced hypersensitivity syndrome|"
+    r"\bdihs\b",
+    re.I,
+)
+# Packet 415: named cephalexin / cefazolin / cefaclor /
+# cefpodoxime / cefovecin / ceftriaxone plus DRESS /
+# drug reaction with eosinophilia / DRESS syndrome /
+# drug-induced hypersensitivity syndrome only. Do not
+# fire cephalosporin SSLR (414). Do not fire
+# cephalosporin AIN (413). Do not fire cephalosporin
+# penicillin cross-reactivity (391). Do not fire
+# penicillin hypersensitivity (385). Do not harvest a
+# cephalosporin mg/kg table. Do not fire on bare
+# cephalexin or bare eosinophilia. Dogs and cats.
+# Skip horse. Kardaun: DRESS is a multisystem adverse
+# drug reaction. △ Plumb.
 CPR_RE = re.compile(r"\b(cpr|cpa|arrest|asystole|pea|recover)\b", re.I)
 ANAPHYLAXIS_RE = re.compile(
     r"\banaphylax|\banaphyla|\ballergic shock\b|\bvaccine reaction\b|\bhymenoptera\b|"
@@ -8191,6 +8220,11 @@ def analyze(
         and CEHSSL_RE.search(text)
         and CEHSSL_SIGN_RE.search(text)
     )
+    steal_cehdress_dx = (
+        spec in {"dog", "cat"}
+        and CEHDRESS_RE.search(text)
+        and CEHDRESS_SIGN_RE.search(text)
+    )
     if fuo_named and not (
         steal_ie
         or steal_bart
@@ -8407,6 +8441,7 @@ def analyze(
         or steal_cehctan_dx
         or steal_cehain_dx
         or steal_cehssl_dx
+        or steal_cehdress_dx
     ):
         if spec == "cat":
             fuo_loc = (
@@ -24299,6 +24334,86 @@ def analyze(
         if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
             hard_stops.append(
                 "Azotemic: still no NSAID, including for cephalosporin serum sickness."
+            )
+
+    cehdress_named = (
+        spec in {"dog", "cat"}
+        and CEHDRESS_RE.search(text)
+        and CEHDRESS_SIGN_RE.search(text)
+    )
+    if cehdress_named:
+        if spec == "cat":
+            cehdress_loc = (
+                "Feline cephalosporin-associated DRESS. "
+                "Not an allergy-alone."
+            )
+        else:
+            cehdress_loc = (
+                "Canine cephalosporin-associated DRESS. "
+                "Not an allergy-alone."
+            )
+        localization = (
+            f"{localization} Also {cehdress_loc}"
+            if localization
+            else cehdress_loc
+        )
+        hard_stops.append(
+            "Do not send cephalosporin DRESS home as a simple "
+            "allergy. "
+            "Do not harvest a cephalosporin mg/kg table. "
+            "Kardaun: DRESS is a multisystem adverse drug "
+            "reaction. Stop the drug. △ Plumb."
+        )
+        do_not.append(
+            "Do not call this an allergy-alone. "
+            "Do not copy a cephalosporin recipe as lobby law. "
+            "Packet 414 still owns cephalosporin serum "
+            "sickness-like reaction. "
+            "Packet 413 still owns cephalosporin AIN. "
+            "Packet 391 still owns cephalosporin penicillin "
+            "cross-reactivity. "
+            "Packet 385 still owns penicillin hypersensitivity. "
+            "Bare eosinophilia without DRESS / drug reaction "
+            "with eosinophilia / drug-induced hypersensitivity "
+            "syndrome language is not this loc. "
+            "Bare cephalexin without DRESS language is not this "
+            "loc."
+        )
+        if spec == "cat":
+            do_next.append(
+                "Name feline cephalosporin-associated DRESS. Not "
+                "an allergy-alone. Stop the drug. △ Plumb. "
+                "Packet 414 still owns SSLR. Do not copy a "
+                "cephalosporin table."
+            )
+        else:
+            do_next.append(
+                "Name canine cephalosporin-associated DRESS. Not "
+                "an allergy-alone. Stop the drug. △ Plumb. "
+                "Packet 414 still owns SSLR. Packet 413 still "
+                "owns AIN. Do not copy a cephalosporin table."
+            )
+        sources.append(
+            "Kardaun Br J Dermatol 2013 PMID 23855313. Cacoub "
+            "Am J Med 2011 PMID 21592453. Bocquet Semin Cutan "
+            "Med Surg 1996 PMID 9069593. Hansel J Allergy Clin "
+            "Immunol Pract 2017 PMID 27923648 is ceftriaxone "
+            "DRESS confirmed by patch test, loc-fit. Husain "
+            "J Am Acad Dermatol 2013 is DRESS clinical "
+            "perspectives, adjacent. Guleria 2014 is a "
+            "ceftriaxone case, adjacent. Hernanto 2007 is "
+            "cefadroxil, not this loc. 2023 JAMA Dermatol is "
+            "SJS/TEN prevalence, not this loc. Human chemistry "
+            "is not canine incidence. Do not harvest "
+            "cephalosporin mg/kg. Skip horse."
+        )
+        if DEX_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no DexSP, including for cephalosporin DRESS."
+            )
+        if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no NSAID, including for cephalosporin DRESS."
             )
 
     gastritis_named = spec in {"dog", "cat"} and GASTRITIS_DX_RE.search(text)

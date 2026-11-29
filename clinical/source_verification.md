@@ -7123,3 +7123,35 @@ Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin pl
 - Attending: If the query is only “urticaria,” why does this gate stay dark?
 - Attending: Horse cefaclor plus serum sickness — fire or skip?
 - Attending: Cat plus cefovecin plus arthralgia — which locs fire, and why?
+
+## 415. Canine cephalosporin-associated DRESS (Kardaun Br J Dermatol 2013)
+
+No dedicated Plunkett cephalosporin-DRESS chapter in the owned SA EM splits. Kardaun *Br J Dermatol* 2013 PMID 23855313 (732 cites, RCR 29.03, Department of Dermatology, Reference Center for Cutaneous Adverse Reactions, University Medical Center Groningen / RegiSCAR — loc-fit: DRESS as an original multisystem adverse drug reaction). Cacoub *Am J Med* 2011 PMID 21592453 (688 cites, RCR 26.40, Department of Internal Medicine, Pitié-Salpêtrière Hospital, Paris — loc-fit-adjacent DRESS literature review). Bocquet/Bagot/Roujeau *Semin Cutan Med Surg* 1996 PMID 9069593 (683 cites, RCR 26.34, Hôpital Henri Mondor, Université Paris XII, Créteil — loc-fit: coined Drug Rash with Eosinophilia and Systemic Symptoms: DRESS). Husain *J Am Acad Dermatol* 2013 PMID 23602182 (356 cites, Georgetown University — loc-fit-adjacent DRESS clinical perspectives). Hansel *J Allergy Clin Immunol Pract* 2017 PMID 27923648 (24 cites, University of Perugia — loc-fit: DRESS from ceftriaxone confirmed by positive patch test). Guleria *J Res Pharm Pract* 2014 PMID 25114941 (8 cites, Armed Forces Medical College Pune — loc-fit-adjacent ceftriaxone DRESS case). Hernanto *Allergy* 2007 PMID 17578496 is cefadroxil DRESS, not this named list. 2023 *JAMA Dermatol* PMID 36790777 is antibiotic-associated SJS/TEN prevalence, not this loc. PubMed weight (NIH iCite 2026-11-29; citations / journal / affiliation, not recency): loc-fit chemistry is Kardaun 2013 plus Bocquet 1996 plus Hansel 2017 named ceftriaxone. Do not overweight 2023 SJS/TEN recency. Human chemistry is not canine incidence. Packet 414 still owns cephalosporin SSLR. Packet 413 still owns cephalosporin AIN. Packet 391 still owns penicillin cross-reactivity. Packet 385 still owns penicillin hypersensitivity. Do not harvest a cephalosporin mg/kg table as lobby law. Do not fire on bare cephalexin. Do not fire on bare eosinophilia. Do not fire cefotetan. Dogs and cats. Skip horse.
+
+Agree with Kardaun / Bocquet / Hansel: **named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus DRESS / drug reaction with eosinophilia / DRESS syndrome / drug-induced hypersensitivity syndrome is not an allergy-alone.** Stop the drug. Printed cephalosporin mg/kg stay on the page (`△ Plumb`).
+
+Night split: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus DRESS / drug reaction with eosinophilia / DRESS syndrome / drug-induced hypersensitivity syndrome is canine (or feline) cephalosporin-associated DRESS; not an allergy-alone. Bare cephalexin stays dark. Bare eosinophilia stays dark. Dual SSLR plus DRESS concatenates 414 then 415. Dual cephalexin plus AIN stays 413. Dual penicillin allergy stays 391. Horse does not fire.
+
+Book/public traps:
+
+- Do not harvest a cephalosporin mg/kg table.
+- Do not call this an allergy-alone.
+- Do not send cephalosporin DRESS home as a simple allergy.
+- Do not treat cephalosporin SSLR (414) as this loc.
+- Do not treat cephalosporin AIN (413) as this loc.
+- Do not treat penicillin cross-reactivity (391) as this loc.
+- Do not treat penicillin hypersensitivity (385) as this loc.
+- Do not treat Hernanto 2007 cefadroxil as this loc.
+- Do not treat 2023 JAMA Dermatol SJS/TEN as this loc.
+- Do not treat eosinophilia without DRESS language as this loc.
+
+Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus DRESS / drug reaction with eosinophilia / DRESS syndrome / drug-induced hypersensitivity syndrome → **Canine cephalosporin-associated DRESS. Not an allergy-alone.** Stop the drug. △ Plumb.
+
+가채점 (original; not official NAVLE/board):
+- NAVLE 1: Why is ceftriaxone plus DRESS not a diphenhydramine-and-home night?
+- NAVLE 2: Why does cephalexin plus eosinophilia without DRESS language stay dark?
+- NAVLE 3: Dual-named “cephalexin, serum sickness, DRESS” — which locs should fire, and why?
+- Oral: How do you tell the owner that leftover cephalexin is not the rash plan without inventing a mg/kg table?
+- Attending: If the query is only “eosinophilia,” why does this gate stay dark?
+- Attending: Horse ceftriaxone plus DRESS — fire or skip?
+- Attending: Cat plus cefazolin plus DRESS — which locs fire, and why?

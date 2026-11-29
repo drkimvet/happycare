@@ -17163,6 +17163,98 @@ class ResidentBriefTests(unittest.TestCase):
         self.assertNotIn("feline cephalosporin serum sickness-like reaction", loc)
         self.assertIsNone(b["mg_per_kg"])
 
+    def test_canine_cehdress_is_not_an_allergy_alone(self):
+        b = analyze("dog", "ceftriaxone, DRESS")
+        loc = b["localization"].lower()
+        self.assertIn("canine cephalosporin-associated dress", loc)
+        self.assertIn("not an allergy-alone", loc)
+        joined = " ".join(b["hard_stops"] + b["do_not"] + b["do_next"]).lower()
+        self.assertIn("do not send cephalosporin dress home as a simple allergy", joined)
+        self.assertIn("cephalosporin mg/kg", joined)
+        self.assertNotIn("canine cephalosporin serum sickness-like reaction", loc)
+        self.assertNotIn("canine ceftriaxone-associated imha", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephalexin_dress_syndrome_fires_cehdress(self):
+        b = analyze("dog", "cephalexin, DRESS syndrome")
+        loc = b["localization"].lower()
+        self.assertIn("canine cephalosporin-associated dress", loc)
+        self.assertIn("not an allergy-alone", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cefazolin_drug_reaction_with_eosinophilia_fires_cehdress(self):
+        b = analyze("dog", "cefazolin, drug reaction with eosinophilia")
+        loc = b["localization"].lower()
+        self.assertIn("canine cephalosporin-associated dress", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_feline_cefovecin_dihs_fires_cehdress(self):
+        b = analyze("cat", "cefovecin, DIHS")
+        loc = b["localization"].lower()
+        self.assertIn("feline cephalosporin-associated dress", loc)
+        self.assertIn("not an allergy-alone", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehssl_concatenates_with_cehdress(self):
+        b = analyze("dog", "cephalexin, serum sickness, DRESS")
+        loc = b["localization"].lower()
+        self.assertIn("canine cephalosporin serum sickness-like reaction", loc)
+        self.assertIn("canine cephalosporin-associated dress", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehssl_is_not_cehdress(self):
+        b = analyze("dog", "cefaclor, serum sickness")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin serum sickness-like reaction", loc)
+        self.assertNotIn("canine cephalosporin-associated dress", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehain_is_not_cehdress(self):
+        b = analyze("dog", "cephalexin, AIN")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated acute interstitial nephritis", loc)
+        self.assertNotIn("canine cephalosporin-associated dress", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephcross_is_not_cehdress(self):
+        b = analyze("dog", "cephalexin, penicillin allergy")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin penicillin cross-reactivity", loc)
+        self.assertNotIn("canine cephalosporin-associated dress", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_penhyper_is_not_cehdress(self):
+        b = analyze("dog", "penicillin, hypersensitivity")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine penicillin hypersensitivity", loc)
+        self.assertNotIn("canine cephalosporin-associated dress", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_bare_cephalexin_is_not_cehdress(self):
+        b = analyze("dog", "cephalexin")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin-associated dress", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_bare_eosinophilia_is_not_cehdress(self):
+        b = analyze("dog", "eosinophilia")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin-associated dress", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephalexin_eosinophilia_is_not_cehdress(self):
+        b = analyze("dog", "cephalexin, eosinophilia")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin-associated dress", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_horse_is_not_cehdress(self):
+        b = analyze("horse", "ceftriaxone, DRESS")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin-associated dress", loc)
+        self.assertNotIn("feline cephalosporin-associated dress", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
     def test_pancreatitis_jaundice_concatenates_not_mucocele(self):
         b = analyze("dog", "pancreatitis, jaundice")
         loc = (b["localization"] or "").lower()

@@ -351,6 +351,7 @@ Suggested names are short so they show up after three letters.
 | `ddx-cehctan` | Assessment | Canine cefotetan-associated IMHA / not an IMHA-alone |
 | `ddx-cehain` | Assessment | Canine cephalosporin-associated AIN / not an AKI-alone |
 | `ddx-cehssl` | Assessment | Canine cephalosporin serum sickness-like reaction / not an allergy-alone |
+| `ddx-cehdress` | Assessment | Canine cephalosporin-associated DRESS / not an allergy-alone |
 | `ddx-uti` | Assessment | Sporadic cystitis |
 | `ddx-rabbit` | Assessment | Rabbit not eating |
 | `dc-master` | Discharge | Generic ER home |
@@ -455,6 +456,7 @@ Suggested names are short so they show up after three letters.
 | `dc-cehctan` | Discharge | After cefotetan / hemolysis talk |
 | `dc-cehain` | Discharge | After cephalosporin / AIN talk |
 | `dc-cehssl` | Discharge | After cephalosporin / serum-sickness talk |
+| `dc-cehdress` | Discharge | After cephalosporin / DRESS talk |
 | `dc-ahds` | Discharge | AHDS / bloody diarrhea |
 | `dc-parvo` | Discharge | Parvo isolation / decline |
 | `dc-eclampsia` | Discharge | Eclampsia / nursing tetany |
@@ -5260,6 +5262,21 @@ DDX:
 Do not: harvest a cephalosporin mg/kg table. Call this an allergy-alone. Treat leftover cephalexin plus hives as this loc. Treat 391 penicillin cross-reactivity as this loc.
 Do next: Name canine cephalosporin serum sickness-like reaction. Not an allergy-alone. Stop the drug. △ Plumb. Packet 391 still owns penicillin cross-reactivity. Do not copy a cephalosporin table.
 
+### `ddx-cehdress`
+
+Cephalosporin-associated DRESS — {{patient.name}}
+Canine cephalosporin-associated DRESS [yes / not]. Not an allergy-alone [yes / not]. Stop the drug [ ]. Packet 414 cehssl [ ]. Packet 413 cehain [ ]. Packet 391 cephcross [ ]. Bare eosinophilia [ ]. Bare cephalexin [ ].
+
+DDX:
+1. Named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus DRESS / drug reaction with eosinophilia / DRESS syndrome / drug-induced hypersensitivity syndrome — **Canine cephalosporin-associated DRESS. Not an allergy-alone**
+2. Kardaun Br J Dermatol 2013 PMID 23855313: DRESS is a multisystem adverse drug reaction. Stop the drug. △ Plumb
+3. Packet 414 owns cephalosporin serum sickness-like reaction. Packet 413 owns cephalosporin AIN. Packet 391 owns penicillin cross-reactivity. Packet 385 owns penicillin hypersensitivity. Bare eosinophilia is not this loc
+4. Do not harvest a cephalosporin table. Cacoub 2011 is the DRESS literature review. Bocquet 1996 coined DRESS. Hansel 2017 is ceftriaxone DRESS confirmed by patch test. Hernanto 2007 is cefadroxil, not this loc. 2023 JAMA Dermatol is SJS/TEN, not this loc
+5. Dog or cat can fire. Horse does not fire. Bare cephalexin or bare eosinophilia stays dark. Dual SSLR plus DRESS concatenates 414 then this loc. Dual AIN stays 413. Do not copy a cephalosporin table
+
+Do not: harvest a cephalosporin mg/kg table. Call this an allergy-alone. Treat leftover cephalexin plus a high eosinophil count as this loc. Treat 414 SSLR as this loc.
+Do next: Name canine cephalosporin-associated DRESS. Not an allergy-alone. Stop the drug. △ Plumb. Packet 414 still owns SSLR. Do not copy a cephalosporin table.
+
 ### `ddx-uti`
 
 Lower urinary — {{patient.name}}
@@ -6105,6 +6122,14 @@ Return now for no urine, vomiting, collapse, or if {{patient.pronoun}} is worse.
 We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cephalexin, cefazolin, or cefaclor from home.
 
 Return now for spreading rash, joint pain, facial swelling, collapse, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
+
+### `dc-cehdress`
+
+{{patient.name}} had a serious delayed drug reaction around a cephalosporin antibiotic, in the DRESS family. That is not a simple hives night and leftover cephalexin is not the treatment.
+
+We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cephalexin, cefazolin, or ceftriaxone from home.
+
+Return now for spreading rash, fever, facial swelling, yellow gums, collapse, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
 
 ### `dc-ahds`
 
