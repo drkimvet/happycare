@@ -347,6 +347,7 @@ Suggested names are short so they show up after three letters.
 | `ddx-cehbili` | Assessment | Canine ceftriaxone bilirubin displacement / not a jaundice-alone |
 | `ddx-cehdat` | Assessment | Canine cephalosporin false-positive Direct Coombs / not an IMHA-alone |
 | `ddx-cehfep` | Assessment | Canine cefepime neurotoxicity / not a seizure-alone |
+| `ddx-cehctxha` | Assessment | Canine ceftriaxone-associated IMHA / not an IMHA-alone |
 | `ddx-uti` | Assessment | Sporadic cystitis |
 | `ddx-rabbit` | Assessment | Rabbit not eating |
 | `dc-master` | Discharge | Generic ER home |
@@ -447,6 +448,7 @@ Suggested names are short so they show up after three letters.
 | `dc-cehbili` | Discharge | After ceftriaxone / bilirubin-displacement talk |
 | `dc-cehdat` | Discharge | After cephalosporin / false-positive Coombs talk |
 | `dc-cehfep` | Discharge | After cefepime / encephalopathy talk |
+| `dc-cehctxha` | Discharge | After ceftriaxone / hemolysis talk |
 | `dc-ahds` | Discharge | AHDS / bloody diarrhea |
 | `dc-parvo` | Discharge | Parvo isolation / decline |
 | `dc-eclampsia` | Discharge | Eclampsia / nursing tetany |
@@ -5192,6 +5194,21 @@ DDX:
 Do not: harvest a cephalosporin mg/kg table. Call this a seizure-alone. Treat leftover cefazolin as this loc. Treat 402 high-CSF cefazolin as this loc.
 Do next: Name canine cefepime neurotoxicity. Not a seizure-alone. Stop the drug. EEG. △ Plumb. Packet 402 still owns cefazolin seizures. Do not copy a cephalosporin table.
 
+### `ddx-cehctxha`
+
+Ceftriaxone-associated IMHA — {{patient.name}}
+Canine ceftriaxone-associated IMHA [yes / not]. Not an IMHA-alone [yes / not]. Stop ceftriaxone [ ]. Packet 392 cehimha [ ]. Packet 409 cehdat [ ]. Packet 126 IMHA [ ]. Bare IMHA [ ].
+
+DDX:
+1. Named ceftriaxone plus IMHA / hemolysis / spherocyte / intravascular hemolysis — **Canine ceftriaxone-associated IMHA. Not an IMHA-alone**
+2. Garratty Hematology 2009 PMID 20008184: ceftriaxone can cause drug-induced immune hemolytic anemia. Stop the drug. △ Plumb
+3. Packet 392 owns cephalexin / cefazolin / cefpodoxime / cefovecin IMHA. Packet 409 owns false-positive Direct Coombs without hemolysis. Packet 410 owns cefepime neurotoxicity. Packet 408 owns bilirubin displacement. Packet 126 owns IMHA without named ceftriaxone. Bare IMHA is not this loc
+4. Do not harvest a cephalosporin table. Arndt 1999 is second- and third-generation cephalosporin serology. Seltsam 2000 is ceftriaxone immune haemolysis. Molthan 1967 is false-positive DAT, not this loc. Bloom 1988 is cephalexin-class cytopenia, not this loc
+5. Dog or cat can fire. Horse does not fire. Bare ceftriaxone or bare IMHA stays dark. Dual Coombs plus IMHA concatenates 409 then this loc. Dual cephalexin plus IMHA stays 392. Do not copy a cephalosporin table
+
+Do not: harvest a cephalosporin mg/kg table. Call this an IMHA-alone. Treat leftover cephalexin as this loc. Treat 409 Coombs-without-hemolysis as this loc.
+Do next: Name canine ceftriaxone-associated IMHA. Not an IMHA-alone. Stop the drug. △ Plumb. Packet 392 still owns cephalexin IMHA. Do not copy a cephalosporin table.
+
 ### `ddx-uti`
 
 Lower urinary — {{patient.name}}
@@ -6005,6 +6022,14 @@ Return now for pale gums, collapse, dark urine, or if {{patient.pronoun}} is wor
 We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cefepime from home.
 
 Return now for another seizure, collapse, confusion, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
+
+### `dc-cehctxha`
+
+{{patient.name}} had immune hemolysis around ceftriaxone. That antibiotic can make the immune system break down red cells. Using leftover ceftriaxone as an anemia plan is not the same as treating primary IMHA, and leftover cephalexin is a different drug loc. This is not a simple pred-and-home plan.
+
+We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover ceftriaxone from home.
+
+Return now for pale gums, collapse, dark urine, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
 
 ### `dc-ahds`
 
