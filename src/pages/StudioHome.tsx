@@ -1,11 +1,11 @@
 export function StudioHome() {
   return (
     <article>
-      <p className="kicker">Violin and piano</p>
+      <p className="kicker">Violin, piano, and jazz harmony</p>
       <h1>One path. One studio. No flipping ten books.</h1>
       <p className="lede">
-        A 36-chapter violin technique book you can actually practice with: tuner, metronome, drone, and a bowing lab that
-        does not mix up collé and martelé.
+        A 36-chapter violin path you can practice with, and Artist Harmony: keyboard maps, original etudes, and twelve
+        jazz languages so a student can arrange and compose in one artist’s speech — not a mash of all of them.
       </p>
       <div className="card">
         <h2>How to use this</h2>
@@ -23,6 +23,10 @@ export function StudioHome() {
           <li>
             <a href="#/nyssma">NYSSMA</a> — parent buy-list and the real scale rules. Print it. Confirm solos in the
             current Manual.
+          </li>
+          <li>
+            <a href="#/jazz">Jazz</a> — Artist Harmony: keyboard maps, twelve languages, original etudes. After the
+            book, the student writes in Monk, Evans, Shorter, Jobim — not a costume of all four at once.
           </li>
           <li>
             <a href="#/piano">Piano</a> — Irma Wolpe → Lily Friedman desk, fixed-do, the same seriousness.
