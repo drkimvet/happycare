@@ -16972,6 +16972,106 @@ class ResidentBriefTests(unittest.TestCase):
         self.assertNotIn("feline cefotetan-associated imha", loc)
         self.assertIsNone(b["mg_per_kg"])
 
+    def test_canine_cehain_is_not_an_aki_alone(self):
+        b = analyze("dog", "cephalexin, AIN")
+        loc = b["localization"].lower()
+        self.assertIn("canine cephalosporin-associated acute interstitial nephritis", loc)
+        self.assertIn("not an aki-alone", loc)
+        joined = " ".join(b["hard_stops"] + b["do_not"] + b["do_next"]).lower()
+        self.assertIn("do not send cephalosporin ain home as aki", joined)
+        self.assertIn("cephalosporin mg/kg", joined)
+        self.assertNotIn("canine cephalosporin-associated imha", loc)
+        self.assertNotIn("canine cephalosporin-aminoglycoside nephrotoxicity stack", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cefazolin_interstitial_nephritis_fires_cehain(self):
+        b = analyze("dog", "cefazolin, interstitial nephritis")
+        loc = b["localization"].lower()
+        self.assertIn("canine cephalosporin-associated acute interstitial nephritis", loc)
+        self.assertIn("not an aki-alone", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_feline_cefovecin_eosinophiluria_fires_cehain(self):
+        b = analyze("cat", "cefovecin, eosinophiluria")
+        loc = b["localization"].lower()
+        self.assertIn("feline cephalosporin-associated acute interstitial nephritis", loc)
+        self.assertIn("not an aki-alone", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_ceftriaxone_allergic_nephritis_fires_cehain(self):
+        b = analyze("dog", "ceftriaxone, allergic nephritis")
+        loc = b["localization"].lower()
+        self.assertIn("canine cephalosporin-associated acute interstitial nephritis", loc)
+        self.assertNotIn("canine ceftriaxone-associated imha", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehimha_concatenates_with_cehain(self):
+        b = analyze("dog", "cephalexin, IMHA, AIN")
+        loc = b["localization"].lower()
+        self.assertIn("canine cephalosporin-associated imha", loc)
+        self.assertIn("canine cephalosporin-associated acute interstitial nephritis", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehctan_is_not_cehain(self):
+        b = analyze("dog", "cefotetan, IMHA")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cefotetan-associated imha", loc)
+        self.assertNotIn("canine cephalosporin-associated acute interstitial nephritis", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehctxha_is_not_cehain(self):
+        b = analyze("dog", "ceftriaxone, IMHA")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine ceftriaxone-associated imha", loc)
+        self.assertNotIn("canine cephalosporin-associated acute interstitial nephritis", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehmtt_is_not_cehain(self):
+        b = analyze("dog", "cefotetan, bleeding")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin mtt-side-chain hypoprothrombinemia", loc)
+        self.assertNotIn("canine cephalosporin-associated acute interstitial nephritis", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehdat_is_not_cehain(self):
+        b = analyze("dog", "cephalexin, Coombs")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin false-positive direct coombs", loc)
+        self.assertNotIn("canine cephalosporin-associated acute interstitial nephritis", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehag_is_not_cehain(self):
+        b = analyze("dog", "cephalexin, gentamicin, AKI")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-aminoglycoside nephrotoxicity stack", loc)
+        self.assertNotIn("canine cephalosporin-associated acute interstitial nephritis", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephalexin_aki_is_not_cehain(self):
+        b = analyze("dog", "cephalexin, AKI")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin-associated acute interstitial nephritis", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_bare_cephalexin_is_not_cehain(self):
+        b = analyze("dog", "cephalexin")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin-associated acute interstitial nephritis", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_bare_aki_is_not_cehain(self):
+        b = analyze("dog", "AKI")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin-associated acute interstitial nephritis", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_horse_is_not_cehain(self):
+        b = analyze("horse", "cephalexin, AIN")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin-associated acute interstitial nephritis", loc)
+        self.assertNotIn("feline cephalosporin-associated acute interstitial nephritis", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
     def test_pancreatitis_jaundice_concatenates_not_mucocele(self):
         b = analyze("dog", "pancreatitis, jaundice")
         loc = (b["localization"] or "").lower()

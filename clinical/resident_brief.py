@@ -1343,6 +1343,37 @@ CEHCTAN_SIGN_RE = re.compile(
 # mg/kg table. Dogs and cats. Skip horse. Garratty:
 # cefotetan can cause drug-induced immune hemolytic
 # anemia. △ Plumb.
+CEHAIN_RE = re.compile(
+    r"cephalexin|"
+    r"cefazolin|"
+    r"cefpodoxime|"
+    r"cefovecin|"
+    r"ceftriaxone|"
+    r"cefotetan",
+    re.I,
+)
+CEHAIN_SIGN_RE = re.compile(
+    r"\bain\b|"
+    r"interstitial nephr|"
+    r"eosinophilur|"
+    r"allergic nephr",
+    re.I,
+)
+# Packet 413: named cephalexin / cefazolin /
+# cefpodoxime / cefovecin / ceftriaxone / cefotetan
+# plus AIN / interstitial nephritis / eosinophiluria /
+# allergic nephritis only. Do not fire cefotetan-
+# associated IMHA (412). Do not fire ceftriaxone-
+# associated IMHA (411). Do not fire cephalexin-
+# class IMHA (392). Do not fire false-positive Direct
+# Coombs (409). Do not fire MTT hypoprothrombinemia
+# (403). Do not fire cephalosporin-aminoglycoside
+# nephrotoxicity stack (397). Do not harvest a
+# cephalosporin mg/kg table. Do not fire on bare
+# cephalexin or bare AKI. Dogs and cats. Skip horse.
+# Perazella: beta-lactams including cephalosporins
+# can cause drug-induced acute interstitial
+# nephritis. △ Plumb.
 CPR_RE = re.compile(r"\b(cpr|cpa|arrest|asystole|pea|recover)\b", re.I)
 ANAPHYLAXIS_RE = re.compile(
     r"\banaphylax|\banaphyla|\ballergic shock\b|\bvaccine reaction\b|\bhymenoptera\b|"
@@ -8125,6 +8156,11 @@ def analyze(
         and CEHCTAN_RE.search(text)
         and CEHCTAN_SIGN_RE.search(text)
     )
+    steal_cehain_dx = (
+        spec in {"dog", "cat"}
+        and CEHAIN_RE.search(text)
+        and CEHAIN_SIGN_RE.search(text)
+    )
     if fuo_named and not (
         steal_ie
         or steal_bart
@@ -8339,6 +8375,7 @@ def analyze(
         or steal_cehfep_dx
         or steal_cehctxha_dx
         or steal_cehctan_dx
+        or steal_cehain_dx
     ):
         if spec == "cat":
             fuo_loc = (
@@ -24065,6 +24102,93 @@ def analyze(
         if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
             hard_stops.append(
                 "Azotemic: still no NSAID, including for cefotetan-associated IMHA."
+            )
+
+    cehain_named = (
+        spec in {"dog", "cat"}
+        and CEHAIN_RE.search(text)
+        and CEHAIN_SIGN_RE.search(text)
+    )
+    if cehain_named:
+        if spec == "cat":
+            cehain_loc = (
+                "Feline cephalosporin-associated acute interstitial "
+                "nephritis. Not an AKI-alone."
+            )
+        else:
+            cehain_loc = (
+                "Canine cephalosporin-associated acute interstitial "
+                "nephritis. Not an AKI-alone."
+            )
+        localization = (
+            f"{localization} Also {cehain_loc}"
+            if localization
+            else cehain_loc
+        )
+        hard_stops.append(
+            "Do not send cephalosporin AIN home as AKI. "
+            "Do not harvest a cephalosporin mg/kg table. "
+            "Perazella: beta-lactam antibiotics including "
+            "cephalosporins can cause drug-induced acute "
+            "interstitial nephritis. Stop the drug. △ Plumb."
+        )
+        do_not.append(
+            "Do not call this an AKI-alone. "
+            "Do not copy a cephalosporin recipe as lobby law. "
+            "Packet 412 still owns cefotetan-associated IMHA. "
+            "Packet 411 still owns ceftriaxone-associated IMHA. "
+            "Packet 392 still owns cephalexin / cefazolin / "
+            "cefpodoxime / cefovecin IMHA. "
+            "Packet 409 still owns cephalosporin false-positive "
+            "Direct Coombs without hemolysis. "
+            "Packet 403 still owns MTT hypoprothrombinemia. "
+            "Packet 397 still owns cephalosporin-aminoglycoside "
+            "nephrotoxicity stack. "
+            "Packet 367 still owns aminoglycoside nephrotoxicity. "
+            "Bare AKI without named cephalosporin plus AIN / "
+            "interstitial nephritis / eosinophiluria / allergic "
+            "nephritis language is not this loc. "
+            "Bare cephalexin without AIN language is not this loc."
+        )
+        if spec == "cat":
+            do_next.append(
+                "Name feline cephalosporin-associated acute "
+                "interstitial nephritis. Not an AKI-alone. Stop "
+                "the drug. △ Plumb. Packet 397 still owns the "
+                "aminoglycoside stack. Do not copy a cephalosporin "
+                "table."
+            )
+        else:
+            do_next.append(
+                "Name canine cephalosporin-associated acute "
+                "interstitial nephritis. Not an AKI-alone. Stop "
+                "the drug. △ Plumb. Packet 397 still owns the "
+                "aminoglycoside stack. Packet 412 still owns "
+                "cefotetan IMHA. Do not copy a cephalosporin "
+                "table."
+            )
+        sources.append(
+            "Perazella Nat Rev Nephrol 2010 PMID 20517290. "
+            "Moledina Clin J Am Soc Nephrol 2017 PMID 28893923. "
+            "Milman Acta Med Scand 1978 PMID 636917. Durham Aust "
+            "N Z J Med 1981 PMID 6945839 is cephalothin allergic "
+            "AIN, loc-fit. Burton JAMA 1974 PMID 4408153 is "
+            "cephalothin ARF, adjacent. Barza J Infect Dis 1978 "
+            "is cephalosporin tubular nephrotoxicity, not this "
+            "loc. Longstreth Pharmacotherapy 2004 is cephalexin "
+            "ATN, not this loc. Tune is cephaloridine transport, "
+            "not this loc. 2018/2020 cefazolin and cephalexin "
+            "case reports are recency, not this loc. Human "
+            "chemistry is not canine incidence. Do not harvest "
+            "cephalosporin mg/kg. Skip horse."
+        )
+        if DEX_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no DexSP, including for cephalosporin AIN."
+            )
+        if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no NSAID, including for cephalosporin AIN."
             )
 
     gastritis_named = spec in {"dog", "cat"} and GASTRITIS_DX_RE.search(text)

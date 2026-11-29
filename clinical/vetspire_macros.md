@@ -349,6 +349,7 @@ Suggested names are short so they show up after three letters.
 | `ddx-cehfep` | Assessment | Canine cefepime neurotoxicity / not a seizure-alone |
 | `ddx-cehctxha` | Assessment | Canine ceftriaxone-associated IMHA / not an IMHA-alone |
 | `ddx-cehctan` | Assessment | Canine cefotetan-associated IMHA / not an IMHA-alone |
+| `ddx-cehain` | Assessment | Canine cephalosporin-associated AIN / not an AKI-alone |
 | `ddx-uti` | Assessment | Sporadic cystitis |
 | `ddx-rabbit` | Assessment | Rabbit not eating |
 | `dc-master` | Discharge | Generic ER home |
@@ -451,6 +452,7 @@ Suggested names are short so they show up after three letters.
 | `dc-cehfep` | Discharge | After cefepime / encephalopathy talk |
 | `dc-cehctxha` | Discharge | After ceftriaxone / hemolysis talk |
 | `dc-cehctan` | Discharge | After cefotetan / hemolysis talk |
+| `dc-cehain` | Discharge | After cephalosporin / AIN talk |
 | `dc-ahds` | Discharge | AHDS / bloody diarrhea |
 | `dc-parvo` | Discharge | Parvo isolation / decline |
 | `dc-eclampsia` | Discharge | Eclampsia / nursing tetany |
@@ -5226,6 +5228,21 @@ DDX:
 Do not: harvest a cephalosporin mg/kg table. Call this an IMHA-alone. Treat leftover ceftriaxone as this loc. Treat 403 MTT bleeding as this loc.
 Do next: Name canine cefotetan-associated IMHA. Not an IMHA-alone. Stop the drug. △ Plumb. Packet 411 still owns ceftriaxone IMHA. Do not copy a cephalosporin table.
 
+### `ddx-cehain`
+
+Cephalosporin-associated AIN — {{patient.name}}
+Canine cephalosporin-associated acute interstitial nephritis [yes / not]. Not an AKI-alone [yes / not]. Stop the drug [ ]. Packet 397 cehag [ ]. Packet 412 cehctan [ ]. Packet 411 cehctxha [ ]. Packet 392 cehimha [ ]. Bare AKI [ ].
+
+DDX:
+1. Named cephalexin / cefazolin / cefpodoxime / cefovecin / ceftriaxone / cefotetan plus AIN / interstitial nephritis / eosinophiluria / allergic nephritis — **Canine cephalosporin-associated acute interstitial nephritis. Not an AKI-alone**
+2. Perazella Nat Rev Nephrol 2010 PMID 20517290: beta-lactam antibiotics including cephalosporins can cause drug-induced acute interstitial nephritis. Stop the drug. △ Plumb
+3. Packet 397 owns cephalosporin-aminoglycoside nephrotoxicity stack. Packet 412 owns cefotetan IMHA. Packet 411 owns ceftriaxone IMHA. Packet 392 owns cephalexin-class IMHA. Packet 409 owns false-positive Direct Coombs. Packet 403 owns MTT bleeding. Bare AKI is not this loc
+4. Do not harvest a cephalosporin table. Milman 1978 is AIN on penicillin and cephalothin. Durham 1981 is cephalothin allergic AIN. Barza 1978 is tubular nephrotoxicity, not this loc. Longstreth 2004 is cephalexin ATN, not this loc
+5. Dog or cat can fire. Horse does not fire. Bare cephalexin or bare AKI stays dark. Dual IMHA plus AIN concatenates 392 then this loc. Dual gentamicin plus AKI stays 397. Do not copy a cephalosporin table
+
+Do not: harvest a cephalosporin mg/kg table. Call this an AKI-alone. Treat leftover cephalexin plus a creatinine bump as this loc. Treat 397 aminoglycoside stack as this loc.
+Do next: Name canine cephalosporin-associated acute interstitial nephritis. Not an AKI-alone. Stop the drug. △ Plumb. Packet 397 still owns the aminoglycoside stack. Do not copy a cephalosporin table.
+
 ### `ddx-uti`
 
 Lower urinary — {{patient.name}}
@@ -6055,6 +6072,14 @@ Return now for pale gums, collapse, dark urine, or if {{patient.pronoun}} is wor
 We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cefotetan from home.
 
 Return now for pale gums, collapse, dark urine, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
+
+### `dc-cehain`
+
+{{patient.name}} had a kidney-inflammation reaction around a cephalosporin antibiotic. That is not the same problem as ordinary kidney injury from dehydration or from stacking another kidney-toxic drug. Using leftover cephalexin as a kidney plan is not the treatment.
+
+We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cephalexin, cefazolin, or ceftriaxone from home.
+
+Return now for no urine, vomiting, collapse, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
 
 ### `dc-ahds`
 

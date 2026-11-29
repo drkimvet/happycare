@@ -7058,3 +7058,36 @@ Night rule: named cefotetan plus IMHA / hemolysis / spherocyte / intravascular h
 - Attending: If the query is only “IMHA,” why does this gate stay dark?
 - Attending: Horse cefotetan plus hemolysis — fire or skip?
 - Attending: Cat plus cefotetan plus spherocyte — which locs fire, and why?
+
+## 413. Canine cephalosporin-associated acute interstitial nephritis (Perazella Nat Rev Nephrol 2010)
+
+No dedicated Plunkett cephalosporin-AIN chapter in the owned SA EM splits. Perazella/Markowitz *Nat Rev Nephrol* 2010 PMID 20517290 (266 cites, RCR 8.40, Section of Nephrology, Yale University School of Medicine — loc-fit: drug-induced acute interstitial nephritis review; beta-lactams including cephalosporins are classic AIN drugs). Moledina/Perazella *Clin J Am Soc Nephrol* 2017 PMID 28893923 (93 cites, RCR 4.45, Yale Nephrology — loc-fit-adjacent AIN review). Milman *Acta Med Scand* 1978 PMID 636917 (24 cites, RCR 1.51; loc-fit: acute interstitial nephritis during treatment with penicillin and cephalothin). Durham/Ibels *Aust N Z J Med* 1981 PMID 6945839 (4 cites; loc-fit: cephalothin-induced acute allergic interstitial nephritis). Burton *JAMA* 1974 PMID 4408153 (68 cites, RCR 4.42; loc-fit-adjacent: acute renal failure during cephalothin therapy; Lichtenstein, Colvin, Hyslop coauthors). Barza *J Infect Dis* 1978 PMID 650005 (78 cites) is a cephalosporin tubular nephrotoxicity overview, not this allergic-AIN loc. Longstreth *Pharmacotherapy* 2004 PMID 15222673 (10 cites) is cephalexin-induced acute tubular necrosis, not this loc. Tune is cephaloridine transport, not this loc. Haskell *Arch Intern Med* 1981 PMID 7283579 is cefoxitin AIN, adjacent (cefoxitin is not the named list). 2018 cefazolin AIN PMID 29633042 and 2020 cephalexin AIN PMID 32874004 are recency, not this loc. PubMed weight (NIH iCite 2026-11-29; citations / journal / affiliation, not recency): loc-fit chemistry is Perazella Nat Rev Nephrol 2010 plus Milman 1978 named cephalothin AIN. Do not overweight 2018/2020 case recency. Human chemistry is not canine incidence. Packet 397 still owns cephalosporin-aminoglycoside nephrotoxicity stack. Packet 412 still owns cefotetan-associated IMHA. Packet 411 still owns ceftriaxone-associated IMHA. Packet 392 still owns cephalexin-class IMHA. Packet 409 still owns false-positive Direct Coombs. Packet 403 still owns MTT hypoprothrombinemia. Packet 315 still owns feline CKD. Do not harvest a cephalosporin mg/kg table as lobby law. Do not fire on bare cephalexin. Do not fire on bare AKI. Do not fire cefepime / cefoxitin. Dogs and cats. Skip horse.
+
+Agree with Perazella / Milman: **named cephalosporin plus AIN / interstitial nephritis / eosinophiluria / allergic nephritis is not an AKI-alone.** Stop the drug. Printed cephalosporin mg/kg stay on the page (`△ Plumb`).
+
+Night split: named cephalexin / cefazolin / cefpodoxime / cefovecin / ceftriaxone / cefotetan plus AIN / interstitial nephritis / eosinophiluria / allergic nephritis is canine (or feline) cephalosporin-associated acute interstitial nephritis; not an AKI-alone. Bare cephalexin stays dark. Bare AKI stays dark. Dual cephalexin plus IMHA stays 392 unless AIN language is also present (then 392 then 413). Dual ceftriaxone plus IMHA stays 411. Dual cefotetan plus IMHA stays 412. Dual cefotetan plus bleeding stays 403. Dual cephalexin plus gentamicin plus AKI stays 397. Horse does not fire.
+
+Book/public traps:
+
+- Do not harvest a cephalosporin mg/kg table.
+- Do not call this an AKI-alone.
+- Do not send cephalosporin AIN home as AKI.
+- Do not treat cephalosporin-aminoglycoside stack (397) as this loc.
+- Do not treat cefotetan-associated IMHA (412) as this loc.
+- Do not treat ceftriaxone-associated IMHA (411) as this loc.
+- Do not treat cephalexin-class IMHA (392) as this loc.
+- Do not treat false-positive Direct Coombs (409) as this loc.
+- Do not treat MTT hypoprothrombinemia (403) as this loc.
+- Do not treat cephalexin ATN (Longstreth 2004) as this loc.
+- Do not treat AKI without named cephalosporin plus AIN language as this loc.
+
+Night rule: named cephalexin / cefazolin / cefpodoxime / cefovecin / ceftriaxone / cefotetan plus AIN / interstitial nephritis / eosinophiluria / allergic nephritis → **Canine cephalosporin-associated acute interstitial nephritis. Not an AKI-alone.** Stop the drug. △ Plumb.
+
+가채점 (original; not official NAVLE/board):
+- NAVLE 1: Why is cephalexin plus interstitial nephritis not a fluids-and-home night?
+- NAVLE 2: Why does cephalexin plus AKI without AIN language stay dark?
+- NAVLE 3: Dual-named “cephalexin, gentamicin, AKI” — which loc should fire, and why not this one?
+- Oral: How do you tell the owner that leftover cephalexin is not the kidney plan without inventing a mg/kg table?
+- Attending: If the query is only “AKI,” why does this gate stay dark?
+- Attending: Horse cephalexin plus AIN — fire or skip?
+- Attending: Cat plus cefazolin plus eosinophiluria — which locs fire, and why?
