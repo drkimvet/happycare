@@ -6,7 +6,8 @@ export function JazzCompose() {
       <p className="kicker">Lab</p>
       <h1>Write it so a teacher can name the language</h1>
       <p className="lede">
-        The exam is not a quiz. It is an original 32 bars. If the teacher cannot tell Monk from Jobim, you mixed costumes.
+        The exam is not a quiz. It is an original 32 bars. If the teacher cannot tell Monk from Jobim from Waller, you mixed
+        costumes.
       </p>
       <div className="card">
         <h2>Rules of the lab</h2>

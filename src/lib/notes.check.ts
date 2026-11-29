@@ -29,7 +29,10 @@ if (normalizePc('Bb') !== 'A♯') throw new Error('normalize Bb')
 if (spellingFor('D♯', ['E♭']) !== 'Eb') throw new Error('spell Eb')
 if (spellingFor('A♯', ['B♭', 'B', 'D', 'A♭']) !== 'Bb') throw new Error('spell Bb')
 if (spellingFor('F♯', ['C', 'F♯']) !== 'F#') throw new Error('spell F#')
-if (ARTISTS.length !== 12) throw new Error(`artists ${ARTISTS.length}`)
+if (ARTISTS.length !== 15) throw new Error(`artists ${ARTISTS.length}`)
+if (!ARTISTS.some((a) => a.id === 'gryce') || !ARTISTS.some((a) => a.id === 'waller') || !ARTISTS.some((a) => a.id === 'johnson')) {
+  throw new Error('stand scores')
+}
 if (GRAMMAR.length !== 8) throw new Error(`grammar ${GRAMMAR.length}`)
 if (ARTISTS.some((a) => a.etude.bars.length < 2)) throw new Error('etude too short')
 if (coryMeasureCount() !== 72) throw new Error(`cory bars ${coryMeasureCount()}`)

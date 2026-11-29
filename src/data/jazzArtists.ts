@@ -583,4 +583,152 @@ export const ARTISTS: Artist[] = [
     compose: 'Write 32 bars that could open a solo concert: 16 bars ostinato, 8 bars that actually modulate, 8 bars home. If you never modulate, it is incense. If you modulate every two bars, it is Powell and you wandered.',
     arrange: 'Left-hand ostinato written out (not “comp”). Right hand three-note hymn. No pedal drowning the ostinato’s rhythm.',
   },
+  {
+    id: 'gryce',
+    name: 'Gigi Gryce',
+    role: 'Stand — the score on your piano this week',
+    lineage:
+      'The paper on the stand is “Up In Quincy’s Room” (Gigi Gryce, © 1953 American Academy of Music). Keep that book. We do not typeset it. Latin-bebop minor: tonic Cm6, then ii–Vs that refuse to sit still — including a ii–V a half step above the real one.',
+    thesis:
+      'Cm6 here is home, not jewelry. Cory’s Gm6 in D major is borrowed iv. Same four-note shape, other sentence. If you mix those two jobs, you cannot hear either.',
+    devices: [
+      { name: 'Tonic minor-sixth', what: 'i(add6) as the room: C–E♭–G–A. Not a passing color. The Latin bass can sit under it all night.' },
+      { name: 'ii–V a half step too high', what: 'F♯m7–B7 (or B7♭5) where the ear expects Dm7–G7. Then drop into the real ii–V. Bebop pressure, not a new key.' },
+      { name: 'Altered V in minor', what: 'G7♯5 (G7+5) into Cm. The raised 5th is the sting. Do not brighten it into a pop dominant.' },
+      { name: 'Descending ii–V sequence', what: 'Whole-step drop of ii–Vs as a bridge language (Fm7–B♭7, E♭m7–A♭7, D♭m7–G♭7…). Cycle, then home. Write your own rungs — do not copy Quincy’s bridge.' },
+    ],
+    listen: [
+      { title: 'Gigi Gryce — “Up In Quincy’s Room” (the edition on your stand, 1953)', why: 'Play from the paper you own. Transcribe the bass ostinato from that page. Do not photograph it into software. Do not ask this book to reprint it.' },
+      { title: 'Gryce / Donald Byrd small-group records; “Nica’s Tempo,” “Minority”', why: 'Same composer, other doors. Buy licensed records. The Latin feel is a tempo marking, not a shaker overlay.' },
+    ],
+    skeleton: {
+      label: 'Latin minor floor in C — Gryce devices, not Quincy’s lead sheet',
+      bars: [
+        ['Cm6', 'Am7 D7', 'Cm6', 'F♯m7 B7♭5'],
+        ['Dm7', 'G7♯5', 'Cm6', 'Bm7 E7'],
+      ],
+    },
+    angular: {
+      claim: 'Gryce’s line is bebop over a dance bass. Angular is chromatic enclosure into 3 of the next chord, while the left hand stays Latin and stupid-on-purpose.',
+      intervals: '2nds and a sudden ♭5 into the V. The bass does not get the angle. The right hand does.',
+      cell: 'Original cell (not Gryce): over G7♯5 to Cm6, try B–A♭–G–E♭ — enclosure of G, then 3 of Cm.',
+      write: 'Eight notes that hit 3 of the “wrong” ii–V (A♯ of F♯m7 or D♯ of B7) on an offbeat, then 3 of Cm on the downbeat.',
+    },
+    etude: {
+      title: 'Studio etude — “Quincy’s Neighbor” (C minor Latin, original)',
+      feel: 'Medium Latin. Left hand: a two-bar ostinato you invent. Not the riff from the 1953 page. Right hand: head, then one chorus of language.',
+      bars: [
+        ['Cm6', 'Am7 D7', 'Cm6', 'F♯m7 B7♭5'],
+        ['Dm7', 'G7♯5', 'Cm6 E7', 'Am7 D7'],
+        ['Cm6', 'Fm7 B♭7', 'E♭m7 A♭7', 'Dm7 G7♯5'],
+        ['Cm6', 'Bm7 E7', 'Am7 D7', 'G7♯5 Cm6'],
+      ],
+    },
+    keys: {
+      notes: ['C', 'E♭', 'G', 'A'],
+      label: 'Cm6 — tonic i(add6), not Cory’s borrowed iv',
+      caption: 'C–E♭–G–A. Same shape as Em7♭5/C. In Quincy’s language this is home. In Cory’s D-major ballad, Gm6 is the borrowed door. Name the job before you play the keys.',
+    },
+    compose: 'Write 16 bars Latin in C minor. Must use i6, one half-step-high ii–V, and G7♯5. New ostinato. If it could be sung to Quincy’s Room, throw it out.',
+    arrange: 'Take “Quincy’s Neighbor.” Leave the changes. Replace the ostinato with shells. If the tune dies, the tune was the ostinato — write a real melody.',
+  },
+  {
+    id: 'waller',
+    name: 'Thomas “Fats” Waller',
+    role: 'Stand — the score on your piano this week',
+    lineage:
+      'The paper on the stand is “Functionizin’” (Thomas “Fats” Waller & Irving Mills, © 1935 American Academy of Music, renewed 1963). The title is the lesson: harmonic function as a sport. Stride left hand is the drummer. We do not typeset that solo.',
+    thesis:
+      'If the left hand cannot keep the room without looking, the right hand is a liar. Function means I, vi, ii, V — named, then dressed. Speed is optional. The oom-pah is not.',
+    devices: [
+      { name: 'Stride left hand', what: 'Low bass (1, then 5 or chromatic approach) on the beat; a mid-register chord on the and. Two jobs, one arm. The chord is 1–3–5–7 or a shell, not a cluster.' },
+      { name: 'Function circle', what: 'I – vi – ii – V, or I – VI7 – ii – V. Waller “functionizes”: every chord is going somewhere. Standing on I without a reason is not this language.' },
+      { name: 'Broken-octave melody', what: 'Right hand states the tune in octaves or broken octaves so it reads in a hall. Not because it is harder. Because the piano is a band.' },
+      { name: 'Chromatic bass approach', what: 'The bass walks into the next root by half step from above or below. That is the left hand’s bebop. The right hand may still be ragging.' },
+    ],
+    listen: [
+      { title: 'Fats Waller — “Functionizin’,” “Ain’t Misbehavin’,” “Handful of Keys,” “Jitterbug Waltz”', why: 'The 1935 paper stays on the stand. Play it from the book you photographed. Then listen to Waller, not to a MIDI file of the same notes.' },
+      { title: 'James P. Johnson (teacher of the stride house) — see the next chapter', why: 'Waller is the famous student. Johnson is the grammar. Do not skip the teacher because the student is funnier.' },
+    ],
+    skeleton: {
+      label: 'Stride function floor in F — pedagogical, not Functionizin’',
+      bars: [
+        ['F', 'D7', 'G-7', 'C7'],
+        ['F', 'F7', 'B♭', 'B♭m6'],
+        ['F D7', 'G-7 C7', 'F D♭7', 'C7 F'],
+      ],
+    },
+    angular: {
+      claim: 'Waller’s angle is rhythmic: a right-hand jab off the stride’s grid. Harmony is mostly diatonic-plus-function. The surprise is when the left hand arrives a hair late, on purpose, and the room laughs.',
+      intervals: 'Octaves, then a 2nd crush. The crush is the joke. Do not crush every bar.',
+      cell: 'Original cell (not Waller): A–C–A–F over F, then E♭ as a blue neighbor into D7.',
+      write: 'Eight bars. Left hand never stops. Right hand may rest. If both rest, it is not stride.',
+    },
+    etude: {
+      title: 'Studio etude — “Function Class” (F, original)',
+      feel: 'Medium stride. Write the left hand out for a week. No pedal as glue. Pedal is a door, not a floor.',
+      bars: [
+        ['F', 'D7', 'G-7', 'C7'],
+        ['F A7', 'D-7 G7', 'C7', 'C7'],
+        ['F', 'F7', 'B♭', 'B♭m6'],
+        ['F D7', 'G-7 C7', 'F', 'C7'],
+      ],
+    },
+    keys: {
+      notes: ['F', 'A', 'C', 'E'],
+      label: 'Fmaj7 shell — what the stride chord is saying',
+      caption: 'On the and of the beat the left hand often grabs 1–3–7 or 3–5–7 in the middle of the piano. If that grab is late every time, it is a limp. If it is early, it is panic.',
+    },
+    compose: 'Write 16 bars in F that a dancer could count. Left hand fully written. I–vi–ii–V at least twice. One chromatic bass approach. No quotation of Functionizin’.',
+    arrange: 'Play “Function Class” as: (1) left hand alone, (2) right-hand octaves, (3) both. If (3) is worse than (1), the right hand is stealing the beat. Soften it.',
+  },
+  {
+    id: 'johnson',
+    name: 'James P. Johnson',
+    role: 'Stand — the score on your piano this week',
+    lineage:
+      'The paper on the stand is “Blues For Fats” (James P. Johnson, © 1948 Mills Music) — slow blues, stride house, written for the student who became the star. Pages of broken octaves and 8va are the orchestra. We do not typeset that solo. Johnson taught Waller. This is the grammar of the house.',
+    thesis:
+      'Slow blues is not less stride. It is stride with time to hear the 3rd and 7th. If you rush “Blues For Fats,” you are playing a different piece. If you only play the runs, you are playing a different instrument.',
+    devices: [
+      { name: 'Slow stride blues', what: '12 bars. Left hand still bass-then-chord. The space between them is the blues. Fill it with weight, not with extra notes.' },
+      { name: 'Broken-octave oration', what: 'Right-hand melody doubled at the octave, or broken, so the blues speaks in a hall. The run is punctuation, not the sentence.' },
+      { name: 'IV as a room, not a visit', what: 'Bars 5–6 live on IV. Johnson will color it (6, 9, minor iv) without abandoning the blues sentence.' },
+      { name: 'Turnaround as theater', what: 'Bars 11–12 are where the next chorus is announced. Chromatic bass, diminished passing, or a V that takes its time. Not a cliché stamp.' },
+    ],
+    listen: [
+      { title: 'James P. Johnson — “Blues For Fats,” “Carolina Shout,” “Snowy Morning Blues”', why: 'The 1948 paper stays on the stand. Carolina Shout is the etude the house had to pass. Buy recordings. Do not reduce Shout to a YouTube challenge.' },
+      { title: 'Fats Waller playing Johnson; later stride (Donaldson, Sutton) only after the left hand is honest', why: 'Lineage, not a playlist. The student chapter is Waller. This chapter is the teacher.' },
+    ],
+    skeleton: {
+      label: 'Slow blues floor in C — Johnson grammar, not the 1948 solo',
+      bars: [
+        ['C7', 'C7', 'C7', 'C7'],
+        ['F7', 'F-6', 'C7', 'A7'],
+        ['D-7', 'G7', 'C7 A7', 'D-7 G7'],
+      ],
+    },
+    angular: {
+      claim: 'Johnson’s angular is a blues third that arrives late, in octaves. The run that follows is a laugh. If you play only the laugh, the teacher leaves the room.',
+      intervals: 'Octaves, then a minor 3rd crush (E♭ against E). Then steps down.',
+      cell: 'Original cell (not Johnson): E–E♭–C–A over C7, in octaves. Speech, then rest.',
+      write: 'A 12-bar melody that can be played in octaves without becoming a drill. Rest in bars 4, 8, or 12.',
+    },
+    etude: {
+      title: 'Studio etude — “Not For Fats” (C blues, original)',
+      feel: 'Slow blues. Count 12. Left hand written. Right hand octaves on the head. Runs only in bars 4, 8, 12 — and only if the sentence already exists.',
+      bars: [
+        ['C7', 'F7', 'C7', 'C7'],
+        ['F7', 'F-6', 'C7', 'A7♭9'],
+        ['D-7', 'G7♯5', 'C7 A7', 'D-7 G7'],
+      ],
+    },
+    keys: {
+      notes: ['C', 'E', 'E♭', 'B♭'],
+      label: 'C7 with a blue 3rd — E and E♭ in the same sentence',
+      caption: 'The blues third is a neighbor, not a wrong note. In octaves it is a choir. If both 3rds are equally loud all the time, it is a smear, not speech.',
+    },
+    compose: 'Write an original slow 12-bar in C. Stride left hand fully notated. Melody that works in octaves. Title it. If it quotes Blues For Fats or Carolina Shout, start over.',
+    arrange: 'Chorus 1: left hand only. Chorus 2: add octaves. Chorus 3: one run, bars 11–12 only. Stop.',
+  },
 ]

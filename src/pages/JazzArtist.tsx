@@ -33,6 +33,9 @@ export function JazzArtist({ id }: { id: string }) {
         </ul>
       </div>
       <Keyboard highlight={a.keys.notes} label={a.keys.label} caption={a.keys.caption} />
+      {a.role.startsWith('Stand') ? (
+        <p className="quote">The licensed paper stays on the stand. The etude below is original. If it sounds like the photograph, rewrite.</p>
+      ) : null}
       <div className="card">
         <h2>Listen (buy the record)</h2>
         <ul className="plain">
