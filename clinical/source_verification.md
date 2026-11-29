@@ -7026,3 +7026,35 @@ Night rule: named ceftriaxone plus IMHA / hemolysis / spherocyte / intravascular
 - Attending: If the query is only “IMHA,” why does this gate stay dark?
 - Attending: Horse ceftriaxone plus hemolysis — fire or skip?
 - Attending: Cat plus ceftriaxone plus spherocyte — which locs fire, and why?
+
+## 412. Canine cefotetan-associated IMHA (Chenoweth CID 1992)
+
+No dedicated Plunkett cefotetan-DIIHA chapter in the owned SA EM splits. Garratty *Hematology Am Soc Hematol Educ Program* 2009 PMID 20008184 (164 cites, American Red Cross Blood Services Southern California Region, Pomona; loc-fit: drug-induced immune hemolytic anemia, names cefotetan / ceftriaxone). Chenoweth *Clin Infect Dis* 1992 PMID 1445986 (15 cites, Division of Infectious Diseases, University of Michigan Medical Center, Ann Arbor; loc-fit: cefotetan-induced immune hemolytic anemia; Judd, Steiner, Kauffman coauthors). Gallagher *Transfusion* 1992 PMID 1557810 (14 cites, Department of Medicine, Washington University Medical School, St. Louis; loc-fit: severe immune-mediated hemolytic anemia secondary to treatment with cefotetan; Schergen, Sokol-Anderson, Sheahan, Chaplin coauthors). Arndt *Am J Clin Pathol* 2002 PMID 12162687 (28 cites, American Red Cross Southern California Los Angeles; loc-fit-adjacent: cross-reactivity of cefotetan and ceftriaxone antibodies associated with hemolytic anemia). Johnson *Transfusion* 2007 PMID 17381629 (73 cites, BloodCenter of Wisconsin Milwaukee) is one center's DIIHA serology epidemiology, adjacent. Wagner *Ann Pharmacother* 1992 PMID 1554932 is a cefotetan hemolytic-anemia case, adjacent. Arndt *Immunohematology* 2002 PMID 15373560 is a practical cefotetan-or-ceftriaxone workup, adjacent. Seltsam *Intensive Care Med* 2000 PMID 11089773 is ceftriaxone haemolysis, not this loc. Arndt *Transfusion* 2012 PMID 21880048 is a ceftriaxone-antibody series, not this loc. Lipsky *Antimicrob Agents Chemother* 1984 PMID 6326667 is MTT hypoprothrombinemia, not this loc. PubMed weight (NIH iCite 2026-11-28; citations / journal / affiliation, not recency): loc-fit chemistry is Garratty Hematology 2009 plus Chenoweth CID 1992 and Gallagher Transfusion 1992. Do not overweight Johnson 2007 epidemiology as this named-cefotetan loc. Human chemistry is not canine incidence. Packet 411 still owns ceftriaxone-associated IMHA. Packet 392 still owns cephalexin / cefazolin / cefpodoxime / cefovecin IMHA. Packet 409 still owns false-positive Direct Coombs without hemolysis. Packet 403 still owns MTT hypoprothrombinemia. Packet 404 still owns MTT disulfiram-like reaction. Packet 126 still owns IMHA without named cefotetan. Do not harvest a cephalosporin mg/kg table as lobby law. Do not fire on bare cefotetan. Do not fire on bare IMHA. Do not fire ceftriaxone / cephalexin / cefazolin / cefpodoxime / cefovecin. Dogs and cats. Skip horse.
+
+Agree with Garratty / Chenoweth / Gallagher: **named cefotetan plus IMHA / hemolysis / spherocyte / intravascular hemolysis is not an IMHA-alone.** Stop the drug. Printed cephalosporin mg/kg stay on the page (`△ Plumb`).
+
+Night split: named cefotetan plus IMHA / hemolysis / spherocyte / intravascular hemolysis is canine (or feline) cefotetan-associated IMHA; not an IMHA-alone. Bare cefotetan stays dark. Bare IMHA stays dark. Dual ceftriaxone plus IMHA stays 411. Dual cephalexin plus IMHA stays 392. Dual cefotetan plus bleeding without hemolysis stays 403. Dual cefotetan plus alcohol stays 404. Dual bleeding plus IMHA concatenates 403 then 412. Horse does not fire.
+
+Book/public traps:
+
+- Do not harvest a cephalosporin mg/kg table.
+- Do not call this an IMHA-alone.
+- Do not send cefotetan hemolysis home as primary IMHA.
+- Do not treat ceftriaxone-associated IMHA (411) as this loc.
+- Do not treat cephalexin / cefazolin IMHA (392) as this loc.
+- Do not treat false-positive Direct Coombs without hemolysis (409) as this loc.
+- Do not treat MTT hypoprothrombinemia (403) as this loc.
+- Do not treat MTT disulfiram-like reaction (404) as this loc.
+- Do not treat Seltsam 2000 ceftriaxone haemolysis as this loc.
+- Do not treat IMHA without named cefotetan as this loc.
+
+Night rule: named cefotetan plus IMHA / hemolysis / spherocyte / intravascular hemolysis → **Canine cefotetan-associated IMHA. Not an IMHA-alone.** Stop the drug. △ Plumb.
+
+가채점 (original; not official NAVLE/board):
+- NAVLE 1: Why is cefotetan plus hemolysis not a pred-and-home night?
+- NAVLE 2: Why does ceftriaxone plus IMHA stay 411, not this loc?
+- NAVLE 3: Dual-named “cefotetan, bleeding, IMHA” — which locs should fire, and why?
+- Oral: How do you tell the owner that leftover cefotetan is not the anemia plan without inventing a mg/kg table?
+- Attending: If the query is only “IMHA,” why does this gate stay dark?
+- Attending: Horse cefotetan plus hemolysis — fire or skip?
+- Attending: Cat plus cefotetan plus spherocyte — which locs fire, and why?

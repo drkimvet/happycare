@@ -348,6 +348,7 @@ Suggested names are short so they show up after three letters.
 | `ddx-cehdat` | Assessment | Canine cephalosporin false-positive Direct Coombs / not an IMHA-alone |
 | `ddx-cehfep` | Assessment | Canine cefepime neurotoxicity / not a seizure-alone |
 | `ddx-cehctxha` | Assessment | Canine ceftriaxone-associated IMHA / not an IMHA-alone |
+| `ddx-cehctan` | Assessment | Canine cefotetan-associated IMHA / not an IMHA-alone |
 | `ddx-uti` | Assessment | Sporadic cystitis |
 | `ddx-rabbit` | Assessment | Rabbit not eating |
 | `dc-master` | Discharge | Generic ER home |
@@ -449,6 +450,7 @@ Suggested names are short so they show up after three letters.
 | `dc-cehdat` | Discharge | After cephalosporin / false-positive Coombs talk |
 | `dc-cehfep` | Discharge | After cefepime / encephalopathy talk |
 | `dc-cehctxha` | Discharge | After ceftriaxone / hemolysis talk |
+| `dc-cehctan` | Discharge | After cefotetan / hemolysis talk |
 | `dc-ahds` | Discharge | AHDS / bloody diarrhea |
 | `dc-parvo` | Discharge | Parvo isolation / decline |
 | `dc-eclampsia` | Discharge | Eclampsia / nursing tetany |
@@ -5209,6 +5211,21 @@ DDX:
 Do not: harvest a cephalosporin mg/kg table. Call this an IMHA-alone. Treat leftover cephalexin as this loc. Treat 409 Coombs-without-hemolysis as this loc.
 Do next: Name canine ceftriaxone-associated IMHA. Not an IMHA-alone. Stop the drug. △ Plumb. Packet 392 still owns cephalexin IMHA. Do not copy a cephalosporin table.
 
+### `ddx-cehctan`
+
+Cefotetan-associated IMHA — {{patient.name}}
+Canine cefotetan-associated IMHA [yes / not]. Not an IMHA-alone [yes / not]. Stop cefotetan [ ]. Packet 411 cehctxha [ ]. Packet 392 cehimha [ ]. Packet 403 cehmtt [ ]. Packet 126 IMHA [ ]. Bare IMHA [ ].
+
+DDX:
+1. Named cefotetan plus IMHA / hemolysis / spherocyte / intravascular hemolysis — **Canine cefotetan-associated IMHA. Not an IMHA-alone**
+2. Garratty Hematology 2009 PMID 20008184 / Chenoweth CID 1992 PMID 1445986: cefotetan can cause drug-induced immune hemolytic anemia. Stop the drug. △ Plumb
+3. Packet 411 owns ceftriaxone-associated IMHA. Packet 392 owns cephalexin / cefazolin IMHA. Packet 409 owns false-positive Direct Coombs without hemolysis. Packet 403 owns MTT hypoprothrombinemia. Packet 404 owns MTT disulfiram. Packet 126 owns IMHA without named cefotetan. Bare IMHA is not this loc
+4. Do not harvest a cephalosporin table. Gallagher 1992 is severe IMHA after cefotetan. Arndt AJCP 2002 is cefotetan-ceftriaxone antibody cross-reactivity, adjacent. Seltsam 2000 is ceftriaxone, not this loc. Lipsky AAC 1984 is MTT bleeding, not this loc
+5. Dog or cat can fire. Horse does not fire. Bare cefotetan or bare IMHA stays dark. Dual bleeding plus IMHA concatenates 403 then this loc. Dual ceftriaxone plus IMHA stays 411. Do not copy a cephalosporin table
+
+Do not: harvest a cephalosporin mg/kg table. Call this an IMHA-alone. Treat leftover ceftriaxone as this loc. Treat 403 MTT bleeding as this loc.
+Do next: Name canine cefotetan-associated IMHA. Not an IMHA-alone. Stop the drug. △ Plumb. Packet 411 still owns ceftriaxone IMHA. Do not copy a cephalosporin table.
+
 ### `ddx-uti`
 
 Lower urinary — {{patient.name}}
@@ -6028,6 +6045,14 @@ Return now for another seizure, collapse, confusion, or if {{patient.pronoun}} i
 {{patient.name}} had immune hemolysis around ceftriaxone. That antibiotic can make the immune system break down red cells. Using leftover ceftriaxone as an anemia plan is not the same as treating primary IMHA, and leftover cephalexin is a different drug loc. This is not a simple pred-and-home plan.
 
 We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover ceftriaxone from home.
+
+Return now for pale gums, collapse, dark urine, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
+
+### `dc-cehctan`
+
+{{patient.name}} had immune hemolysis around cefotetan. That antibiotic can make the immune system break down red cells. Using leftover cefotetan as an anemia plan is not the same as treating primary IMHA, leftover ceftriaxone is a different drug loc, and leftover cephalexin is not this problem. This is not a simple pred-and-home plan.
+
+We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cefotetan from home.
 
 Return now for pale gums, collapse, dark urine, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
 

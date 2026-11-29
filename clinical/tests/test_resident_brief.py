@@ -16892,6 +16892,86 @@ class ResidentBriefTests(unittest.TestCase):
         self.assertNotIn("feline ceftriaxone-associated imha", loc)
         self.assertIsNone(b["mg_per_kg"])
 
+    def test_canine_cehctan_is_not_an_imha_alone(self):
+        b = analyze("dog", "cefotetan, IMHA")
+        loc = b["localization"].lower()
+        self.assertIn("canine cefotetan-associated imha", loc)
+        self.assertIn("not an imha-alone", loc)
+        joined = " ".join(b["hard_stops"] + b["do_not"] + b["do_next"]).lower()
+        self.assertIn("do not send cefotetan hemolysis home as primary imha", joined)
+        self.assertIn("cephalosporin mg/kg", joined)
+        self.assertNotIn("canine ceftriaxone-associated imha", loc)
+        self.assertNotIn("canine cephalosporin-associated imha", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cefotetan_hemolysis_fires_cehctan(self):
+        b = analyze("dog", "cefotetan, hemolysis")
+        loc = b["localization"].lower()
+        self.assertIn("canine cefotetan-associated imha", loc)
+        self.assertIn("not an imha-alone", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_feline_cefotetan_spherocyte_fires_cehctan(self):
+        b = analyze("cat", "cefotetan, spherocyte")
+        loc = b["localization"].lower()
+        self.assertIn("feline cefotetan-associated imha", loc)
+        self.assertIn("not an imha-alone", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehmtt_concatenates_with_cehctan(self):
+        b = analyze("dog", "cefotetan, bleeding, IMHA")
+        loc = b["localization"].lower()
+        self.assertIn("canine cephalosporin mtt-side-chain hypoprothrombinemia", loc)
+        self.assertIn("canine cefotetan-associated imha", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehctxha_is_not_cehctan(self):
+        b = analyze("dog", "ceftriaxone, IMHA")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine ceftriaxone-associated imha", loc)
+        self.assertNotIn("canine cefotetan-associated imha", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehimha_is_not_cehctan(self):
+        b = analyze("dog", "cephalexin, IMHA")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated imha", loc)
+        self.assertNotIn("canine cefotetan-associated imha", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehmtt_is_not_cehctan(self):
+        b = analyze("dog", "cefotetan, bleeding")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin mtt-side-chain hypoprothrombinemia", loc)
+        self.assertNotIn("canine cefotetan-associated imha", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehdis_is_not_cehctan(self):
+        b = analyze("dog", "cefotetan, alcohol")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin mtt disulfiram-like reaction", loc)
+        self.assertNotIn("canine cefotetan-associated imha", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_bare_cefotetan_is_not_cehctan(self):
+        b = analyze("dog", "cefotetan")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cefotetan-associated imha", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_bare_imha_is_not_cehctan(self):
+        b = analyze("dog", "IMHA")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cefotetan-associated imha", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_horse_is_not_cehctan(self):
+        b = analyze("horse", "cefotetan, IMHA")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cefotetan-associated imha", loc)
+        self.assertNotIn("feline cefotetan-associated imha", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
     def test_pancreatitis_jaundice_concatenates_not_mucocele(self):
         b = analyze("dog", "pancreatitis, jaundice")
         loc = (b["localization"] or "").lower()

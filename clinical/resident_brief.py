@@ -1324,6 +1324,25 @@ CEHCTXHA_SIGN_RE = re.compile(
 # cephalosporin mg/kg table. Dogs and cats. Skip horse.
 # Garratty: ceftriaxone can cause drug-induced immune
 # hemolytic anemia. △ Plumb.
+CEHCTAN_RE = re.compile(r"cefotetan", re.I)
+CEHCTAN_SIGN_RE = re.compile(
+    r"\bimha\b|"
+    r"hemolys|"
+    r"spherocyte|"
+    r"intravascular hemol",
+    re.I,
+)
+# Packet 412: named cefotetan plus IMHA / hemolysis /
+# spherocyte / intravascular hemolysis only. Do not
+# fire ceftriaxone-associated IMHA (411). Do not fire
+# cephalexin / cefazolin / cefpodoxime / cefovecin
+# (392). Do not fire cephalosporin false-positive
+# Direct Coombs without hemolysis (409). Do not fire
+# MTT hypoprothrombinemia (403). Do not fire MTT
+# disulfiram (404). Do not harvest a cephalosporin
+# mg/kg table. Dogs and cats. Skip horse. Garratty:
+# cefotetan can cause drug-induced immune hemolytic
+# anemia. △ Plumb.
 CPR_RE = re.compile(r"\b(cpr|cpa|arrest|asystole|pea|recover)\b", re.I)
 ANAPHYLAXIS_RE = re.compile(
     r"\banaphylax|\banaphyla|\ballergic shock\b|\bvaccine reaction\b|\bhymenoptera\b|"
@@ -8101,6 +8120,11 @@ def analyze(
         and CEHCTXHA_RE.search(text)
         and CEHCTXHA_SIGN_RE.search(text)
     )
+    steal_cehctan_dx = (
+        spec in {"dog", "cat"}
+        and CEHCTAN_RE.search(text)
+        and CEHCTAN_SIGN_RE.search(text)
+    )
     if fuo_named and not (
         steal_ie
         or steal_bart
@@ -8314,6 +8338,7 @@ def analyze(
         or steal_cehdat_dx
         or steal_cehfep_dx
         or steal_cehctxha_dx
+        or steal_cehctan_dx
     ):
         if spec == "cat":
             fuo_loc = (
@@ -23956,6 +23981,90 @@ def analyze(
         if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
             hard_stops.append(
                 "Azotemic: still no NSAID, including for ceftriaxone-associated IMHA."
+            )
+
+    cehctan_named = (
+        spec in {"dog", "cat"}
+        and CEHCTAN_RE.search(text)
+        and CEHCTAN_SIGN_RE.search(text)
+    )
+    if cehctan_named:
+        if spec == "cat":
+            cehctan_loc = (
+                "Feline cefotetan-associated IMHA. "
+                "Not an IMHA-alone."
+            )
+        else:
+            cehctan_loc = (
+                "Canine cefotetan-associated IMHA. "
+                "Not an IMHA-alone."
+            )
+        localization = (
+            f"{localization} Also {cehctan_loc}"
+            if localization
+            else cehctan_loc
+        )
+        hard_stops.append(
+            "Do not send cefotetan hemolysis home as "
+            "primary IMHA. "
+            "Do not harvest a cephalosporin mg/kg table. "
+            "Garratty: cefotetan can cause drug-induced "
+            "immune hemolytic anemia. Stop the drug. △ Plumb."
+        )
+        do_not.append(
+            "Do not call this an IMHA-alone. "
+            "Do not copy a cephalosporin recipe as lobby law. "
+            "Packet 411 still owns ceftriaxone-associated IMHA. "
+            "Packet 392 still owns cephalexin / cefazolin / "
+            "cefpodoxime / cefovecin IMHA. "
+            "Packet 409 still owns cephalosporin false-positive "
+            "Direct Coombs without hemolysis. "
+            "Packet 403 still owns MTT hypoprothrombinemia. "
+            "Packet 404 still owns MTT disulfiram-like reaction. "
+            "Packet 126 still owns IMHA without named cefotetan. "
+            "Bare IMHA without named cefotetan is not this loc. "
+            "Bare cefotetan without IMHA / hemolysis / "
+            "spherocyte / intravascular hemolysis language is "
+            "not this loc."
+        )
+        if spec == "cat":
+            do_next.append(
+                "Name feline cefotetan-associated IMHA. Not an "
+                "IMHA-alone. Stop the drug. △ Plumb. Cats: "
+                "spherocytes are not a feline IMHA criterion. "
+                "Packet 411 still owns ceftriaxone IMHA. Do not "
+                "copy a cephalosporin table."
+            )
+        else:
+            do_next.append(
+                "Name canine cefotetan-associated IMHA. Not an "
+                "IMHA-alone. Stop the drug. △ Plumb. Packet 411 "
+                "still owns ceftriaxone IMHA. Packet 403 still "
+                "owns MTT bleeding. Do not copy a cephalosporin "
+                "table."
+            )
+        sources.append(
+            "Garratty Hematology Am Soc Hematol Educ Program "
+            "2009 PMID 20008184. Chenoweth Clin Infect Dis "
+            "1992 PMID 1445986. Gallagher Transfusion 1992 "
+            "PMID 1557810. Arndt Am J Clin Pathol 2002 PMID "
+            "12162687 is cefotetan-ceftriaxone antibody "
+            "cross-reactivity, adjacent. Johnson Transfusion "
+            "2007 is DIIHA serology epidemiology, adjacent. "
+            "Seltsam 2000 is ceftriaxone haemolysis, not this "
+            "loc. Arndt Transfusion 2012 is a ceftriaxone "
+            "series, not this loc. Lipsky AAC 1984 is MTT "
+            "bleeding, not this loc. Human chemistry is not "
+            "canine incidence. Do not harvest cephalosporin "
+            "mg/kg. Skip horse."
+        )
+        if DEX_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no DexSP, including for cefotetan-associated IMHA."
+            )
+        if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no NSAID, including for cefotetan-associated IMHA."
             )
 
     gastritis_named = spec in {"dog", "cat"} and GASTRITIS_DX_RE.search(text)
