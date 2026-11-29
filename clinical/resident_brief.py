@@ -1374,6 +1374,31 @@ CEHAIN_SIGN_RE = re.compile(
 # Perazella: beta-lactams including cephalosporins
 # can cause drug-induced acute interstitial
 # nephritis. △ Plumb.
+CEHSSL_RE = re.compile(
+    r"cephalexin|"
+    r"cefazolin|"
+    r"cefaclor|"
+    r"cefpodoxime|"
+    r"cefovecin",
+    re.I,
+)
+CEHSSL_SIGN_RE = re.compile(
+    r"serum sickness|"
+    r"delayed urticaria|"
+    r"arthralgia|"
+    r"erythema multiforme",
+    re.I,
+)
+# Packet 414: named cephalexin / cefazolin / cefaclor /
+# cefpodoxime / cefovecin plus serum sickness / delayed
+# urticaria / arthralgia / erythema multiforme only. Do
+# not fire cephalosporin AIN (413). Do not fire
+# cephalosporin penicillin cross-reactivity (391). Do
+# not fire penicillin hypersensitivity (385). Do not
+# harvest a cephalosporin mg/kg table. Do not fire on
+# bare cephalexin or bare urticaria. Dogs and cats.
+# Skip horse. Stricker/Kearns: cefaclor can cause
+# serum sickness-like reactions. △ Plumb.
 CPR_RE = re.compile(r"\b(cpr|cpa|arrest|asystole|pea|recover)\b", re.I)
 ANAPHYLAXIS_RE = re.compile(
     r"\banaphylax|\banaphyla|\ballergic shock\b|\bvaccine reaction\b|\bhymenoptera\b|"
@@ -8161,6 +8186,11 @@ def analyze(
         and CEHAIN_RE.search(text)
         and CEHAIN_SIGN_RE.search(text)
     )
+    steal_cehssl_dx = (
+        spec in {"dog", "cat"}
+        and CEHSSL_RE.search(text)
+        and CEHSSL_SIGN_RE.search(text)
+    )
     if fuo_named and not (
         steal_ie
         or steal_bart
@@ -8376,6 +8406,7 @@ def analyze(
         or steal_cehctxha_dx
         or steal_cehctan_dx
         or steal_cehain_dx
+        or steal_cehssl_dx
     ):
         if spec == "cat":
             fuo_loc = (
@@ -24189,6 +24220,85 @@ def analyze(
         if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
             hard_stops.append(
                 "Azotemic: still no NSAID, including for cephalosporin AIN."
+            )
+
+    cehssl_named = (
+        spec in {"dog", "cat"}
+        and CEHSSL_RE.search(text)
+        and CEHSSL_SIGN_RE.search(text)
+    )
+    if cehssl_named:
+        if spec == "cat":
+            cehssl_loc = (
+                "Feline cephalosporin serum sickness-like reaction. "
+                "Not an allergy-alone."
+            )
+        else:
+            cehssl_loc = (
+                "Canine cephalosporin serum sickness-like reaction. "
+                "Not an allergy-alone."
+            )
+        localization = (
+            f"{localization} Also {cehssl_loc}"
+            if localization
+            else cehssl_loc
+        )
+        hard_stops.append(
+            "Do not send cephalosporin serum sickness home as a "
+            "simple allergy. "
+            "Do not harvest a cephalosporin mg/kg table. "
+            "Stricker: cefaclor can cause serum sickness-like "
+            "reactions. Stop the drug. △ Plumb."
+        )
+        do_not.append(
+            "Do not call this an allergy-alone. "
+            "Do not copy a cephalosporin recipe as lobby law. "
+            "Packet 413 still owns cephalosporin AIN. "
+            "Packet 391 still owns cephalosporin penicillin "
+            "cross-reactivity. "
+            "Packet 385 still owns penicillin hypersensitivity. "
+            "Bare urticaria without delayed / serum sickness / "
+            "arthralgia / erythema multiforme language is not "
+            "this loc. "
+            "Bare cephalexin without serum-sickness language is "
+            "not this loc."
+        )
+        if spec == "cat":
+            do_next.append(
+                "Name feline cephalosporin serum sickness-like "
+                "reaction. Not an allergy-alone. Stop the drug. "
+                "△ Plumb. Packet 391 still owns penicillin "
+                "cross-reactivity. Do not copy a cephalosporin "
+                "table."
+            )
+        else:
+            do_next.append(
+                "Name canine cephalosporin serum sickness-like "
+                "reaction. Not an allergy-alone. Stop the drug. "
+                "△ Plumb. Packet 391 still owns penicillin "
+                "cross-reactivity. Packet 413 still owns AIN. "
+                "Do not copy a cephalosporin table."
+            )
+        sources.append(
+            "Stricker J Clin Epidemiol 1992 PMID 1474414. Kearns "
+            "J Pediatr 1994 PMID 7965438. Platt J Infect Dis "
+            "1988 PMID 3261315. Vial Ann Pharmacother 1992 PMID "
+            "1504397 is cefaclor SSLR case series, loc-fit. "
+            "Kearns Clin Pharmacol Ther 1998 is loracarbef "
+            "cross-reactivity, adjacent. 2019 JACI Pract "
+            "cephalosporin allergy is immediate allergy, not "
+            "this loc. Romano 2004 is T-cell penicillin-ceph "
+            "cross-reactivity, not this loc. Human chemistry is "
+            "not canine incidence. Do not harvest cephalosporin "
+            "mg/kg. Skip horse."
+        )
+        if DEX_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no DexSP, including for cephalosporin serum sickness."
+            )
+        if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no NSAID, including for cephalosporin serum sickness."
             )
 
     gastritis_named = spec in {"dog", "cat"} and GASTRITIS_DX_RE.search(text)

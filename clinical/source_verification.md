@@ -7091,3 +7091,35 @@ Night rule: named cephalexin / cefazolin / cefpodoxime / cefovecin / ceftriaxone
 - Attending: If the query is only “AKI,” why does this gate stay dark?
 - Attending: Horse cephalexin plus AIN — fire or skip?
 - Attending: Cat plus cefazolin plus eosinophiluria — which locs fire, and why?
+
+## 414. Canine cephalosporin serum sickness-like reaction (Stricker J Clin Epidemiol 1992)
+
+No dedicated Plunkett cephalosporin-SSLR chapter in the owned SA EM splits. Stricker/Tijssen *J Clin Epidemiol* 1992 PMID 1474414 (90 cites, RCR 3.48, Netherlands Center for Monitoring of Adverse Reactions to Drugs, Rijswijk — loc-fit: serum sickness-like reactions to cefaclor). Kearns/Wheeler/Childress/Letzig *J Pediatr* 1994 PMID 7965438 (65 cites, RCR 3.06, Department of Pediatrics, University of Arkansas for Medical Sciences, Little Rock — loc-fit: cefaclor SSLR; hepatic metabolism and individual susceptibility). Platt/Dreis/Kennedy/Kuritsky *J Infect Dis* 1988 PMID 3261315 (59 cites, RCR 3.63, FDA Center for Drug Evaluation and Research, Rockville — loc-fit: SSLR to amoxicillin, cefaclor, cephalexin, and trimethoprim-sulfamethoxazole). Vial *Ann Pharmacother* 1992 PMID 1504397 (44 cites, Hôpital Edouard Herriot Lyon — loc-fit: eight-case cefaclor SSLR series). Kearns *Clin Pharmacol Ther* 1998 PMID 9663184 (29 cites, University of Missouri-Kansas City) is loracarbef in-vitro cross-reactivity, adjacent. Yerushalmi *Cutis* 2002 PMID 12041822 is a generic SSLR review, adjacent. 2019 *J Allergy Clin Immunol Pract* PMID 31495420 is immediate cephalosporin allergy, not this loc. Romano *Ann Intern Med* 2004 is T-cell penicillin-ceph cross-reactivity, not this loc (packet 391). PubMed weight (NIH iCite 2026-11-29; citations / journal / affiliation, not recency): loc-fit chemistry is Stricker 1992 plus Kearns 1994 plus Platt 1988 naming cefaclor / cephalexin. Do not overweight 2019 immediate-allergy recency. Human chemistry is not canine incidence. Packet 391 still owns cephalosporin penicillin cross-reactivity. Packet 385 still owns penicillin hypersensitivity. Packet 413 still owns cephalosporin AIN. Existing anaphylaxis loc still owns vaccine / hymenoptera / bare urticaria. Do not harvest a cephalosporin mg/kg table as lobby law. Do not fire on bare cephalexin. Do not fire on bare urticaria. Do not fire ceftriaxone / cefotetan. Dogs and cats. Skip horse.
+
+Agree with Stricker / Kearns / Platt: **named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin plus serum sickness / delayed urticaria / arthralgia / erythema multiforme is not an allergy-alone.** Stop the drug. Printed cephalosporin mg/kg stay on the page (`△ Plumb`).
+
+Night split: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin plus serum sickness / delayed urticaria / arthralgia / erythema multiforme is canine (or feline) cephalosporin serum sickness-like reaction; not an allergy-alone. Bare cephalexin stays dark. Bare urticaria stays dark. Dual penicillin allergy plus serum sickness concatenates 391 then 414. Dual cephalexin plus AIN stays 413. Dual penicillin plus urticaria stays 385. Horse does not fire.
+
+Book/public traps:
+
+- Do not harvest a cephalosporin mg/kg table.
+- Do not call this an allergy-alone.
+- Do not send cephalosporin serum sickness home as a simple allergy.
+- Do not treat cephalosporin penicillin cross-reactivity (391) as this loc.
+- Do not treat penicillin hypersensitivity (385) as this loc.
+- Do not treat cephalosporin AIN (413) as this loc.
+- Do not treat 2019 immediate cephalosporin allergy as this loc.
+- Do not treat Romano 2004 T-cell cross-reactivity as this loc.
+- Do not treat vaccine / hymenoptera anaphylaxis as this loc.
+- Do not treat urticaria without delayed / serum-sickness language as this loc.
+
+Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin plus serum sickness / delayed urticaria / arthralgia / erythema multiforme → **Canine cephalosporin serum sickness-like reaction. Not an allergy-alone.** Stop the drug. △ Plumb.
+
+가채점 (original; not official NAVLE/board):
+- NAVLE 1: Why is cefaclor plus serum sickness not a diphenhydramine-and-home night?
+- NAVLE 2: Why does cephalexin plus urticaria without delayed language stay dark for this loc?
+- NAVLE 3: Dual-named “cephalexin, penicillin allergy, serum sickness” — which locs should fire, and why?
+- Oral: How do you tell the owner that leftover cephalexin is not the rash plan without inventing a mg/kg table?
+- Attending: If the query is only “urticaria,” why does this gate stay dark?
+- Attending: Horse cefaclor plus serum sickness — fire or skip?
+- Attending: Cat plus cefovecin plus arthralgia — which locs fire, and why?

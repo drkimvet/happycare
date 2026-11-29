@@ -350,6 +350,7 @@ Suggested names are short so they show up after three letters.
 | `ddx-cehctxha` | Assessment | Canine ceftriaxone-associated IMHA / not an IMHA-alone |
 | `ddx-cehctan` | Assessment | Canine cefotetan-associated IMHA / not an IMHA-alone |
 | `ddx-cehain` | Assessment | Canine cephalosporin-associated AIN / not an AKI-alone |
+| `ddx-cehssl` | Assessment | Canine cephalosporin serum sickness-like reaction / not an allergy-alone |
 | `ddx-uti` | Assessment | Sporadic cystitis |
 | `ddx-rabbit` | Assessment | Rabbit not eating |
 | `dc-master` | Discharge | Generic ER home |
@@ -453,6 +454,7 @@ Suggested names are short so they show up after three letters.
 | `dc-cehctxha` | Discharge | After ceftriaxone / hemolysis talk |
 | `dc-cehctan` | Discharge | After cefotetan / hemolysis talk |
 | `dc-cehain` | Discharge | After cephalosporin / AIN talk |
+| `dc-cehssl` | Discharge | After cephalosporin / serum-sickness talk |
 | `dc-ahds` | Discharge | AHDS / bloody diarrhea |
 | `dc-parvo` | Discharge | Parvo isolation / decline |
 | `dc-eclampsia` | Discharge | Eclampsia / nursing tetany |
@@ -5243,6 +5245,21 @@ DDX:
 Do not: harvest a cephalosporin mg/kg table. Call this an AKI-alone. Treat leftover cephalexin plus a creatinine bump as this loc. Treat 397 aminoglycoside stack as this loc.
 Do next: Name canine cephalosporin-associated acute interstitial nephritis. Not an AKI-alone. Stop the drug. △ Plumb. Packet 397 still owns the aminoglycoside stack. Do not copy a cephalosporin table.
 
+### `ddx-cehssl`
+
+Cephalosporin serum sickness-like reaction — {{patient.name}}
+Canine cephalosporin serum sickness-like reaction [yes / not]. Not an allergy-alone [yes / not]. Stop the drug [ ]. Packet 391 cephcross [ ]. Packet 385 penhyper [ ]. Packet 413 cehain [ ]. Bare urticaria [ ]. Bare cephalexin [ ].
+
+DDX:
+1. Named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin plus serum sickness / delayed urticaria / arthralgia / erythema multiforme — **Canine cephalosporin serum sickness-like reaction. Not an allergy-alone**
+2. Stricker J Clin Epidemiol 1992 PMID 1474414 / Kearns J Pediatr 1994 PMID 7965438: cefaclor can cause serum sickness-like reactions. Stop the drug. △ Plumb
+3. Packet 391 owns cephalosporin penicillin cross-reactivity. Packet 385 owns penicillin hypersensitivity. Packet 413 owns cephalosporin AIN. Vaccine or hymenoptera without named cephalosporin stays the existing anaphylaxis loc. Bare urticaria is not this loc
+4. Do not harvest a cephalosporin table. Platt 1988 names cefaclor and cephalexin SSLR. Vial 1992 is an eight-case cefaclor series. 2019 JACI Pract is immediate cephalosporin allergy, not this loc. Romano 2004 is T-cell penicillin-ceph cross-reactivity, not this loc
+5. Dog or cat can fire. Horse does not fire. Bare cephalexin or bare urticaria stays dark. Dual penicillin allergy plus serum sickness concatenates 391 then this loc. Dual AIN stays 413. Do not copy a cephalosporin table
+
+Do not: harvest a cephalosporin mg/kg table. Call this an allergy-alone. Treat leftover cephalexin plus hives as this loc. Treat 391 penicillin cross-reactivity as this loc.
+Do next: Name canine cephalosporin serum sickness-like reaction. Not an allergy-alone. Stop the drug. △ Plumb. Packet 391 still owns penicillin cross-reactivity. Do not copy a cephalosporin table.
+
 ### `ddx-uti`
 
 Lower urinary — {{patient.name}}
@@ -6080,6 +6097,14 @@ Return now for pale gums, collapse, dark urine, or if {{patient.pronoun}} is wor
 We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cephalexin, cefazolin, or ceftriaxone from home.
 
 Return now for no urine, vomiting, collapse, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
+
+### `dc-cehssl`
+
+{{patient.name}} had a delayed immune reaction around a cephalosporin antibiotic, in the serum-sickness family. That is not the same as a sudden crash allergy, and leftover cephalexin is not the treatment.
+
+We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cephalexin, cefazolin, or cefaclor from home.
+
+Return now for spreading rash, joint pain, facial swelling, collapse, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
 
 ### `dc-ahds`
 

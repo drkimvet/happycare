@@ -17072,6 +17072,97 @@ class ResidentBriefTests(unittest.TestCase):
         self.assertNotIn("feline cephalosporin-associated acute interstitial nephritis", loc)
         self.assertIsNone(b["mg_per_kg"])
 
+    def test_canine_cehssl_is_not_an_allergy_alone(self):
+        b = analyze("dog", "cefaclor, serum sickness")
+        loc = b["localization"].lower()
+        self.assertIn("canine cephalosporin serum sickness-like reaction", loc)
+        self.assertIn("not an allergy-alone", loc)
+        joined = " ".join(b["hard_stops"] + b["do_not"] + b["do_next"]).lower()
+        self.assertIn("do not send cephalosporin serum sickness home as a simple allergy", joined)
+        self.assertIn("cephalosporin mg/kg", joined)
+        self.assertNotIn("canine cephalosporin penicillin cross-reactivity", loc)
+        self.assertNotIn("canine penicillin hypersensitivity", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephalexin_serum_sickness_fires_cehssl(self):
+        b = analyze("dog", "cephalexin, serum sickness")
+        loc = b["localization"].lower()
+        self.assertIn("canine cephalosporin serum sickness-like reaction", loc)
+        self.assertIn("not an allergy-alone", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cefazolin_erythema_multiforme_fires_cehssl(self):
+        b = analyze("dog", "cefazolin, erythema multiforme")
+        loc = b["localization"].lower()
+        self.assertIn("canine cephalosporin serum sickness-like reaction", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_feline_cefovecin_arthralgia_fires_cehssl(self):
+        b = analyze("cat", "cefovecin, arthralgia")
+        loc = b["localization"].lower()
+        self.assertIn("feline cephalosporin serum sickness-like reaction", loc)
+        self.assertIn("not an allergy-alone", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephalexin_delayed_urticaria_fires_cehssl(self):
+        b = analyze("dog", "cephalexin, delayed urticaria")
+        loc = b["localization"].lower()
+        self.assertIn("canine cephalosporin serum sickness-like reaction", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephcross_concatenates_with_cehssl(self):
+        b = analyze("dog", "cephalexin, penicillin allergy, serum sickness")
+        loc = b["localization"].lower()
+        self.assertIn("canine cephalosporin penicillin cross-reactivity", loc)
+        self.assertIn("canine cephalosporin serum sickness-like reaction", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehain_is_not_cehssl(self):
+        b = analyze("dog", "cephalexin, AIN")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated acute interstitial nephritis", loc)
+        self.assertNotIn("canine cephalosporin serum sickness-like reaction", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephcross_is_not_cehssl(self):
+        b = analyze("dog", "cephalexin, penicillin allergy")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin penicillin cross-reactivity", loc)
+        self.assertNotIn("canine cephalosporin serum sickness-like reaction", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_penhyper_is_not_cehssl(self):
+        b = analyze("dog", "penicillin, urticaria")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine penicillin hypersensitivity", loc)
+        self.assertNotIn("canine cephalosporin serum sickness-like reaction", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_bare_cephalexin_is_not_cehssl(self):
+        b = analyze("dog", "cephalexin")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin serum sickness-like reaction", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_bare_urticaria_is_not_cehssl(self):
+        b = analyze("dog", "urticaria")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin serum sickness-like reaction", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephalexin_urticaria_is_not_cehssl(self):
+        b = analyze("dog", "cephalexin, urticaria")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin serum sickness-like reaction", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_horse_is_not_cehssl(self):
+        b = analyze("horse", "cefaclor, serum sickness")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin serum sickness-like reaction", loc)
+        self.assertNotIn("feline cephalosporin serum sickness-like reaction", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
     def test_pancreatitis_jaundice_concatenates_not_mucocele(self):
         b = analyze("dog", "pancreatitis, jaundice")
         loc = (b["localization"] or "").lower()
