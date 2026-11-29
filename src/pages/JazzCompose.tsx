@@ -44,6 +44,13 @@ export function JazzCompose() {
           ))}
         </ul>
       </div>
+      <div className="card">
+        <h2>Live case</h2>
+        <p>
+          <a href="#/jazz/cory">Cory — Ballad in D</a> is the 72-bar studio score. Grammar is already on the page. The
+          lab now is melody, voicing, and the four questions — not a denser chart.
+        </p>
+      </div>
       <p className="note">
         Print this page for the lesson bag. The etudes are original. Famous recordings stay on the records you buy.
       </p>

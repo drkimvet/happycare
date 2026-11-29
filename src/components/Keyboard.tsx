@@ -128,7 +128,16 @@ export function Keyboard({
   )
 }
 
-export function ChordBars({ bars, title }: { bars: string[][]; title?: string }) {
+export function ChordBars({
+  bars,
+  title,
+  start,
+}: {
+  bars: string[][]
+  title?: string
+  start?: number
+}) {
+  let n = start ?? 0
   return (
     <div className="chart" role="table" aria-label={title || 'Chord chart'}>
       {title ? <p className="kicker">{title}</p> : null}
@@ -137,7 +146,8 @@ export function ChordBars({ bars, title }: { bars: string[][]; title?: string })
           <div className="chart-row" key={ri}>
             {row.map((cell, ci) => (
               <div className="chart-bar" key={ci}>
-                {cell}
+                {start != null ? <span className="bar-n">{n++}</span> : null}
+                <span>{cell}</span>
               </div>
             ))}
           </div>

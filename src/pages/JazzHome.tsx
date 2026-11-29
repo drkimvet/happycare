@@ -58,11 +58,26 @@ export function JazzHome() {
           </a>
         ))}
       </div>
-      <p>
-        <a className="btn" href="#/jazz/compose">
-          Open the compose lab
+      <div className="card">
+        <h2>Part IV — Live student score</h2>
+        <p className="note">
+          The book is not finished until a student writes. Cory’s 72-bar ballad in D is the first full case: modal
+          interchange, secondary dominants, chromatic passing, extended harmony — then melody, not more chords.
+        </p>
+        <a className="list-link" href="#/jazz/cory">
+          <strong>Cory — Ballad in D</strong>
+          <br />
+          <span className="note">72 bars · three pages · Gm6 seven times · D major</span>
         </a>
-      </p>
+      </div>
+      <div className="row">
+        <a className="btn" href="#/jazz/cory">
+          Open Cory’s lesson
+        </a>
+        <a className="btn ghost" href="#/jazz/compose">
+          Compose lab
+        </a>
+      </div>
     </article>
   )
 }

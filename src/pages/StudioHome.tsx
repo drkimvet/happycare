@@ -25,8 +25,8 @@ export function StudioHome() {
             current Manual.
           </li>
           <li>
-            <a href="#/jazz">Jazz</a> — Artist Harmony: keyboard maps, twelve languages, original etudes. After the
-            book, the student writes in Monk, Evans, Shorter, Jobim — not a costume of all four at once.
+            <a href="#/jazz">Jazz</a> — Artist Harmony: keyboard maps, twelve languages, original etudes, then a live
+            student score (Cory’s 72-bar ballad in D). After the book, the student writes in one language.
           </li>
           <li>
             <a href="#/piano">Piano</a> — Irma Wolpe → Lily Friedman desk, fixed-do, the same seriousness.

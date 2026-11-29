@@ -1,5 +1,6 @@
 import { ARTISTS } from '../data/jazzArtists.ts'
 import { GRAMMAR } from '../data/jazzGrammar.ts'
+import { CORY_META, CORY_SECTIONS, coryGm6Count, coryMeasureCount } from '../data/coryBallad.ts'
 import { normalizePc, spellingFor } from '../components/Keyboard.tsx'
 import { describePitch, freqToMidi, midiToFreq } from './notes.ts'
 
@@ -21,4 +22,8 @@ if (spellingFor('F♯', ['C', 'F♯']) !== 'F#') throw new Error('spell F#')
 if (ARTISTS.length !== 12) throw new Error(`artists ${ARTISTS.length}`)
 if (GRAMMAR.length !== 8) throw new Error(`grammar ${GRAMMAR.length}`)
 if (ARTISTS.some((a) => a.etude.bars.length < 2)) throw new Error('etude too short')
+if (coryMeasureCount() !== 72) throw new Error(`cory bars ${coryMeasureCount()}`)
+if (CORY_SECTIONS.length !== 9) throw new Error(`cory sections ${CORY_SECTIONS.length}`)
+if (coryGm6Count() !== CORY_META.gm6.length) throw new Error(`gm6 ${coryGm6Count()}`)
+if (CORY_SECTIONS.some((s) => s.bars.flat().length !== 8)) throw new Error('section not 8 bars')
 console.log('notes.check ok')

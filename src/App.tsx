@@ -8,6 +8,7 @@ import { PathPage } from './pages/PathPage'
 import { JazzArtist } from './pages/JazzArtist'
 import { JazzCompose } from './pages/JazzCompose'
 import { JazzGrammar } from './pages/JazzGrammar'
+import { JazzCory } from './pages/JazzCory'
 import { JazzHome } from './pages/JazzHome'
 import { PianoPage } from './pages/PianoPage'
 import { Practice } from './pages/Practice'
@@ -43,6 +44,7 @@ export default function App() {
   else if (path === '/nyssma') page = <NyssmaPage />
   else if (path === '/piano') page = <PianoPage />
   else if (path === '/jazz') page = <JazzHome />
+  else if (path === '/jazz/cory') page = <JazzCory />
   else if (path === '/jazz/compose') page = <JazzCompose />
   else if (grammarMatch) page = <JazzGrammar id={grammarMatch[1]} />
   else if (artistMatch) page = <JazzArtist id={artistMatch[1]} />
