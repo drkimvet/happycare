@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Nav } from './components/Nav'
+import { isViolinChrome, Nav } from './components/Nav'
 import { loadA4, saveA4 } from './lib/audio'
 import { BowingsPage } from './pages/BowingsPage'
 import { ChapterPage } from './pages/ChapterPage'
@@ -34,14 +34,16 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
 
+  const violin = isViolinChrome(path)
   const chapterMatch = path.match(/^\/chapter\/(\d+)$/)
   const chapterN = chapterMatch ? Number(chapterMatch[1]) : null
   const grammarMatch = path.match(/^\/jazz\/grammar\/([a-z0-9-]+)$/)
   const artistMatch = path.match(/^\/jazz\/artist\/([a-z0-9-]+)$/)
 
-  let page = <StudioHome />
-  if (path === '/method') page = <StudioMethod />
-  else if (path === '/practice') page = <Practice a4={a4} />
+  let page = <JazzHome />
+  if (path === '/studio') page = <StudioHome />
+  else if (path === '/method') page = <StudioMethod />
+  else if (path === '/practice' || path === '/studio/practice') page = <Practice a4={a4} />
   else if (path === '/bowings') page = <BowingsPage />
   else if (path === '/path') page = <PathPage />
   else if (path === '/nyssma') page = <NyssmaPage />
@@ -63,9 +65,9 @@ export default function App() {
   return (
     <div className="app">
       <header className="top">
-        <a className="brand" href="#/">
-          Studio Kim
-          <small>Violin · piano · jazz</small>
+        <a className="brand" href={violin ? '#/studio' : '#/'}>
+          {violin ? 'Studio Kim' : 'Artist Harmony'}
+          <small>{violin ? 'Violin · LISMA' : 'Jazz harmony · student book'}</small>
         </a>
         <div className="a4" role="group" aria-label="A4 reference">
           <button type="button" className={a4 === 440 ? 'on' : ''} onClick={() => pickA4(440)}>

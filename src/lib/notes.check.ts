@@ -10,6 +10,7 @@ import {
   coryGm6Count,
   coryMeasureCount,
 } from '../data/coryBallad.ts'
+import { isViolinChrome } from '../components/Nav.tsx'
 import { normalizePc, spellingFor } from '../components/Keyboard.tsx'
 import { describePitch, freqToMidi, midiToFreq } from './notes.ts'
 
@@ -45,4 +46,11 @@ if (QUESTIONS.length !== 4) throw new Error(`questions ${QUESTIONS.length}`)
 if (KINDS.length !== 4) throw new Error(`kinds ${KINDS.length}`)
 if (STRETTO_MAPS.length !== 4) throw new Error(`stretto ${STRETTO_MAPS.length}`)
 if (STRETTO_MAPS.some((m) => m.rows.some((r) => r.cells.length !== 16))) throw new Error('stretto cols')
+if (isViolinChrome('/jazz') || isViolinChrome('/jazz/cory') || isViolinChrome('/method')) {
+  throw new Error('jazz chrome leaked')
+}
+if (!isViolinChrome('/nyssma') || !isViolinChrome('/path') || !isViolinChrome('/studio/practice')) {
+  throw new Error('violin chrome')
+}
+if (isViolinChrome('/practice')) throw new Error('jazz practice')
 console.log('notes.check ok')

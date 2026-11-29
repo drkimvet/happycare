@@ -21,9 +21,8 @@ export function StudioMethod() {
       <div className="card">
         <h2>This studio</h2>
         <p>
-          Violin, piano, jazz harmony. Students from beginners to a 17-year-old writing a 72-bar ballad. The method is
-          one desk: Boulanger for craft and voice, DeLay for the question, Wolpe–Friedman for contact. We do not
-          impersonate 36 rue Ballu. We keep the law.
+          This is the jazz harmony book’s desk, not the violin studio. Students include a 17-year-old writing a 72-bar
+          ballad. Boulanger for craft and voice. We do not impersonate 36 rue Ballu. We keep the law.
         </p>
         <div className="row">
           <a className="btn" href="#/jazz/cory">
@@ -32,8 +31,8 @@ export function StudioMethod() {
           <a className="btn ghost" href="#/practice">
             Tuner & drone
           </a>
-          <a className="btn ghost" href="#/piano">
-            Piano desk
+          <a className="btn ghost" href="#/piano/breath">
+            The climb
           </a>
         </div>
       </div>
@@ -145,7 +144,7 @@ export function StudioMethod() {
       </p>
       <div className="row">
         <a className="btn ghost" href="#/">
-          Studio
+          Book
         </a>
         <a className="btn ghost" href="#/jazz/cory">
           Cory

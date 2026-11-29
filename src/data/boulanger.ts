@@ -180,17 +180,12 @@ export const CORY_WEEK: { hour: string; title: string; do: string[] }[] = [
 
 export const OTHER_DESKS: { who: string; apply: string }[] = [
   {
-    who: 'Violin (Path, any chapter)',
+    who: 'Keyboard (this book)',
     apply:
-      'Sight-sing the line in fixed-do before the bow. Then play. DeLay’s question is Boulanger’s attention in another room: what is your concept of this phrase? Collé is not martelé — name the stroke as you would name a chord.',
+      'Keyboard harmony is not a theory elective. Inner voices are people, not furniture. Fixed-do at the bench. Bach chorales as motion. The rising scale that steals breath is stretto, not crescendo.',
   },
   {
-    who: 'Piano (Wolpe → Friedman desk)',
-    apply:
-      'Keyboard harmony is not a theory elective. It is the same contact as a pinky angle: either the inner voice is a person or it is furniture. Fixed-do at the bench. Bach chorales as motion, not as stickers. The rising scale that steals breath is stretto, not crescendo.',
-  },
-  {
-    who: 'Artist Harmony (the book)',
+    who: 'Artist Harmony',
     apply:
       'Grammar so the artist languages do not become costumes. After fluency, one language at a time — Monk or Evans or Cory’s own ballad. Boulanger would fail a mash of all twelve.',
   },
