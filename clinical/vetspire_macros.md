@@ -352,6 +352,7 @@ Suggested names are short so they show up after three letters.
 | `ddx-cehain` | Assessment | Canine cephalosporin-associated AIN / not an AKI-alone |
 | `ddx-cehssl` | Assessment | Canine cephalosporin serum sickness-like reaction / not an allergy-alone |
 | `ddx-cehdress` | Assessment | Canine cephalosporin-associated DRESS / not an allergy-alone |
+| `ddx-cehsjs` | Assessment | Canine cephalosporin-associated SJS/TEN / not an allergy-alone |
 | `ddx-uti` | Assessment | Sporadic cystitis |
 | `ddx-rabbit` | Assessment | Rabbit not eating |
 | `dc-master` | Discharge | Generic ER home |
@@ -457,6 +458,7 @@ Suggested names are short so they show up after three letters.
 | `dc-cehain` | Discharge | After cephalosporin / AIN talk |
 | `dc-cehssl` | Discharge | After cephalosporin / serum-sickness talk |
 | `dc-cehdress` | Discharge | After cephalosporin / DRESS talk |
+| `dc-cehsjs` | Discharge | After cephalosporin / SJS-TEN talk |
 | `dc-ahds` | Discharge | AHDS / bloody diarrhea |
 | `dc-parvo` | Discharge | Parvo isolation / decline |
 | `dc-eclampsia` | Discharge | Eclampsia / nursing tetany |
@@ -5277,6 +5279,21 @@ DDX:
 Do not: harvest a cephalosporin mg/kg table. Call this an allergy-alone. Treat leftover cephalexin plus a high eosinophil count as this loc. Treat 414 SSLR as this loc.
 Do next: Name canine cephalosporin-associated DRESS. Not an allergy-alone. Stop the drug. △ Plumb. Packet 414 still owns SSLR. Do not copy a cephalosporin table.
 
+### `ddx-cehsjs`
+
+Cephalosporin-associated SJS/TEN — {{patient.name}}
+Canine cephalosporin-associated SJS/TEN [yes / not]. Not an allergy-alone [yes / not]. Stop the drug [ ]. Packet 415 cehdress [ ]. Packet 414 cehssl [ ]. Packet 391 cephcross [ ]. Bare rash [ ]. Bare cephalexin [ ].
+
+DDX:
+1. Named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus SJS / Stevens-Johnson / TEN / toxic epidermal necrolysis — **Canine cephalosporin-associated SJS/TEN. Not an allergy-alone**
+2. Roujeau N Engl J Med 1994 PMID 7794310 / 1995 PMID 7477195: drugs including antibiotics can cause SJS/TEN. Stop the drug. △ Plumb
+3. Packet 415 owns cephalosporin DRESS. Packet 414 owns cephalosporin SSLR / erythema multiforme. Packet 391 owns penicillin cross-reactivity. Packet 385 owns penicillin hypersensitivity. Bare rash is not this loc
+4. Do not harvest a cephalosporin table. Do not harvest SCORTEN. Murray 1992 is cephalexin SJS. Lam 2008 is cephalosporin TEN. Lee JAMA Dermatol 2023 is antibiotic SJS/TEN prevalence, adjacent recency. DePestel 2008 is penicillin allergy, not this loc
+5. Dog or cat can fire. Horse does not fire. Bare cephalexin or bare rash stays dark. Dual DRESS plus SJS concatenates 415 then this loc. Dual EM stays 414. Do not copy a cephalosporin table
+
+Do not: harvest a cephalosporin mg/kg table. Call this an allergy-alone. Treat leftover cephalexin plus a rash as this loc. Treat 415 DRESS as this loc.
+Do next: Name canine cephalosporin-associated SJS/TEN. Not an allergy-alone. Stop the drug. △ Plumb. Packet 415 still owns DRESS. Do not copy a cephalosporin table.
+
 ### `ddx-uti`
 
 Lower urinary — {{patient.name}}
@@ -6130,6 +6147,14 @@ Return now for spreading rash, joint pain, facial swelling, collapse, or if {{pa
 We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cephalexin, cefazolin, or ceftriaxone from home.
 
 Return now for spreading rash, fever, facial swelling, yellow gums, collapse, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
+
+### `dc-cehsjs`
+
+{{patient.name}} had a serious skin reaction around a cephalosporin antibiotic, in the Stevens-Johnson / toxic epidermal necrolysis family. That is not a simple rash night and leftover cephalexin is not the treatment.
+
+We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cephalexin, cefazolin, or ceftriaxone from home.
+
+Return now for peeling skin, mouth sores, eye pain, fever, collapse, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
 
 ### `dc-ahds`
 

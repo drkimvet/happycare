@@ -1428,6 +1428,33 @@ CEHDRESS_SIGN_RE = re.compile(
 # cephalexin or bare eosinophilia. Dogs and cats.
 # Skip horse. Kardaun: DRESS is a multisystem adverse
 # drug reaction. △ Plumb.
+CEHSJS_RE = re.compile(
+    r"cephalexin|"
+    r"cefazolin|"
+    r"cefaclor|"
+    r"cefpodoxime|"
+    r"cefovecin|"
+    r"ceftriaxone",
+    re.I,
+)
+CEHSJS_SIGN_RE = re.compile(
+    r"\bsjs\b|"
+    r"stevens[- ]johnson|"
+    r"toxic epidermal necrolys|"
+    r"\bten\b(?!\s+(days?|mg|ml))",
+    re.I,
+)
+# Packet 416: named cephalexin / cefazolin / cefaclor /
+# cefpodoxime / cefovecin / ceftriaxone plus SJS /
+# Stevens-Johnson / TEN / toxic epidermal necrolysis
+# only. Do not fire cephalosporin DRESS (415). Do not
+# fire cephalosporin SSLR (414). Do not fire
+# cephalosporin penicillin cross-reactivity (391). Do
+# not fire penicillin hypersensitivity (385). Do not
+# harvest a cephalosporin mg/kg table. Do not harvest
+# SCORTEN. Do not fire on bare cephalexin or bare rash.
+# Dogs and cats. Skip horse. Roujeau: drugs including
+# antibiotics can cause SJS/TEN. △ Plumb.
 CPR_RE = re.compile(r"\b(cpr|cpa|arrest|asystole|pea|recover)\b", re.I)
 ANAPHYLAXIS_RE = re.compile(
     r"\banaphylax|\banaphyla|\ballergic shock\b|\bvaccine reaction\b|\bhymenoptera\b|"
@@ -8225,6 +8252,11 @@ def analyze(
         and CEHDRESS_RE.search(text)
         and CEHDRESS_SIGN_RE.search(text)
     )
+    steal_cehsjs_dx = (
+        spec in {"dog", "cat"}
+        and CEHSJS_RE.search(text)
+        and CEHSJS_SIGN_RE.search(text)
+    )
     if fuo_named and not (
         steal_ie
         or steal_bart
@@ -8442,6 +8474,7 @@ def analyze(
         or steal_cehain_dx
         or steal_cehssl_dx
         or steal_cehdress_dx
+        or steal_cehsjs_dx
     ):
         if spec == "cat":
             fuo_loc = (
@@ -24414,6 +24447,86 @@ def analyze(
         if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
             hard_stops.append(
                 "Azotemic: still no NSAID, including for cephalosporin DRESS."
+            )
+
+    cehsjs_named = (
+        spec in {"dog", "cat"}
+        and CEHSJS_RE.search(text)
+        and CEHSJS_SIGN_RE.search(text)
+    )
+    if cehsjs_named:
+        if spec == "cat":
+            cehsjs_loc = (
+                "Feline cephalosporin-associated SJS/TEN. "
+                "Not an allergy-alone."
+            )
+        else:
+            cehsjs_loc = (
+                "Canine cephalosporin-associated SJS/TEN. "
+                "Not an allergy-alone."
+            )
+        localization = (
+            f"{localization} Also {cehsjs_loc}"
+            if localization
+            else cehsjs_loc
+        )
+        hard_stops.append(
+            "Do not send cephalosporin SJS/TEN home as a simple "
+            "rash. "
+            "Do not harvest a cephalosporin mg/kg table. "
+            "Do not harvest SCORTEN. "
+            "Roujeau: drugs including antibiotics can cause "
+            "SJS/TEN. Stop the drug. △ Plumb."
+        )
+        do_not.append(
+            "Do not call this an allergy-alone. "
+            "Do not copy a cephalosporin recipe as lobby law. "
+            "Packet 415 still owns cephalosporin DRESS. "
+            "Packet 414 still owns cephalosporin serum "
+            "sickness-like reaction. "
+            "Packet 391 still owns cephalosporin penicillin "
+            "cross-reactivity. "
+            "Packet 385 still owns penicillin hypersensitivity. "
+            "Bare rash without SJS / Stevens-Johnson / TEN / "
+            "toxic epidermal necrolysis language is not this loc. "
+            "Bare cephalexin without SJS/TEN language is not this "
+            "loc."
+        )
+        if spec == "cat":
+            do_next.append(
+                "Name feline cephalosporin-associated SJS/TEN. "
+                "Not an allergy-alone. Stop the drug. △ Plumb. "
+                "Packet 415 still owns DRESS. Do not copy a "
+                "cephalosporin table."
+            )
+        else:
+            do_next.append(
+                "Name canine cephalosporin-associated SJS/TEN. "
+                "Not an allergy-alone. Stop the drug. △ Plumb. "
+                "Packet 415 still owns DRESS. Packet 414 still "
+                "owns SSLR. Do not copy a cephalosporin table."
+            )
+        sources.append(
+            "Roujeau N Engl J Med 1994 PMID 7794310. Roujeau "
+            "N Engl J Med 1995 PMID 7477195. Murray Ann "
+            "Pharmacother 1992 PMID 1421644. Lam Allergol Int "
+            "2008 PMID 18566552 is cephalosporin TEN, loc-fit. "
+            "Bastuji-Garin J Invest Dermatol 2000 is SCORTEN, "
+            "adjacent; do not harvest the score. Lee JAMA "
+            "Dermatol 2023 is antibiotic SJS/TEN prevalence, "
+            "adjacent recency. DePestel 2008 is penicillin "
+            "allergy, not this loc. Packet 414 still owns "
+            "erythema multiforme. Human chemistry is not canine "
+            "incidence. Do not harvest cephalosporin mg/kg. "
+            "Skip horse."
+        )
+        if DEX_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no DexSP, including for cephalosporin SJS/TEN."
+            )
+        if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no NSAID, including for cephalosporin SJS/TEN."
             )
 
     gastritis_named = spec in {"dog", "cat"} and GASTRITIS_DX_RE.search(text)

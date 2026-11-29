@@ -7155,3 +7155,35 @@ Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / 
 - Attending: If the query is only “eosinophilia,” why does this gate stay dark?
 - Attending: Horse ceftriaxone plus DRESS — fire or skip?
 - Attending: Cat plus cefazolin plus DRESS — which locs fire, and why?
+
+## 416. Canine cephalosporin-associated SJS/TEN (Roujeau NEJM 1994)
+
+No dedicated Plunkett cephalosporin-SJS chapter in the owned SA EM splits. Roujeau/Stern *N Engl J Med* 1994 PMID 7794310 (1226 cites, RCR 42.15, Department of Dermatology, Henri Mondor Hospital, University of Paris XII, Créteil — loc-fit: severe adverse cutaneous reactions to drugs). Roujeau *N Engl J Med* 1995 PMID 7477195 (1033 cites, RCR 39.19, Université Paris XII Créteil; Kelly, Naldi, Rzany, Stern, Anderson coauthors — loc-fit: medication use and the risk of Stevens-Johnson syndrome or toxic epidermal necrolysis). Murray/Camp *Ann Pharmacother* 1992 PMID 1421644 (13 cites, College of Pharmacy, University of South Carolina, Columbia — loc-fit: cephalexin-induced Stevens-Johnson syndrome). Lam *Allergol Int* 2008 PMID 18566552 (7 cites, UCLA West Los Angeles VA — loc-fit: cephalosporin-induced toxic epidermal necrolysis). Bastuji-Garin *J Invest Dermatol* 2000 PMID 10951229 (831 cites, Hôpital Henri-Mondor) is SCORTEN, adjacent; do not harvest the score as lobby law. Lee/Knox/Phillips *JAMA Dermatol* 2023 PMID 36790777 (71 cites, University of Toronto) is worldwide antibiotic-associated SJS/TEN prevalence, adjacent recency. DePestel *J Am Pharm Assoc* 2008 PMID 18653431 is cephalosporin use after penicillin allergy, not this loc (packet 391). Grgurević 2008 is cefuroxime TEN, adjacent (cefuroxime is not the named list). PubMed weight (NIH iCite 2026-11-29; citations / journal / affiliation, not recency): loc-fit chemistry is Roujeau NEJM 1994/1995 plus Murray 1992 named cephalexin SJS. Do not overweight 2023 prevalence recency. Human chemistry is not canine incidence. Packet 415 still owns cephalosporin DRESS. Packet 414 still owns cephalosporin SSLR / erythema multiforme. Packet 391 still owns penicillin cross-reactivity. Packet 385 still owns penicillin hypersensitivity. Do not harvest a cephalosporin mg/kg table as lobby law. Do not harvest SCORTEN. Do not fire on bare cephalexin. Do not fire on bare rash. Do not fire cefotetan. Dogs and cats. Skip horse.
+
+Agree with Roujeau / Murray: **named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus SJS / Stevens-Johnson / TEN / toxic epidermal necrolysis is not an allergy-alone.** Stop the drug. Printed cephalosporin mg/kg stay on the page (`△ Plumb`).
+
+Night split: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus SJS / Stevens-Johnson / TEN / toxic epidermal necrolysis is canine (or feline) cephalosporin-associated SJS/TEN; not an allergy-alone. Bare cephalexin stays dark. Bare rash stays dark. Dual DRESS plus SJS concatenates 415 then 416. Dual erythema multiforme stays 414. Dual penicillin allergy stays 391. Horse does not fire.
+
+Book/public traps:
+
+- Do not harvest a cephalosporin mg/kg table.
+- Do not harvest SCORTEN.
+- Do not call this an allergy-alone.
+- Do not send cephalosporin SJS/TEN home as a simple rash.
+- Do not treat cephalosporin DRESS (415) as this loc.
+- Do not treat cephalosporin SSLR / erythema multiforme (414) as this loc.
+- Do not treat penicillin cross-reactivity (391) as this loc.
+- Do not treat penicillin hypersensitivity (385) as this loc.
+- Do not treat DePestel 2008 penicillin-allergy cephalosporin use as this loc.
+- Do not treat rash without SJS/TEN language as this loc.
+
+Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus SJS / Stevens-Johnson / TEN / toxic epidermal necrolysis → **Canine cephalosporin-associated SJS/TEN. Not an allergy-alone.** Stop the drug. △ Plumb.
+
+가채점 (original; not official NAVLE/board):
+- NAVLE 1: Why is cephalexin plus Stevens-Johnson not a diphenhydramine-and-home night?
+- NAVLE 2: Why does cephalexin plus rash without SJS/TEN language stay dark?
+- NAVLE 3: Dual-named “cephalexin, DRESS, SJS” — which locs should fire, and why?
+- Oral: How do you tell the owner that leftover cephalexin is not the skin plan without inventing a mg/kg table?
+- Attending: If the query is only “rash,” why does this gate stay dark?
+- Attending: Horse ceftriaxone plus TEN — fire or skip?
+- Attending: Cat plus cefazolin plus Stevens-Johnson — which locs fire, and why?
