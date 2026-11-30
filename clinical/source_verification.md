@@ -7605,3 +7605,43 @@ Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / 
 - Attending: If the query is only “rash,” why does this gate stay dark?
 - Attending: Horse ceftriaxone plus Sweet syndrome — fire or skip?
 - Attending: Cat plus cefazolin plus acute febrile neutrophilic dermatosis — which locs fire, and why?
+
+## 429. Canine cephalosporin-associated pyoderma gangrenosum (Powell JAAD 1996)
+
+No dedicated Plunkett cephalosporin-PG chapter in the owned SA EM splits. Powell/Su/Perry *J Am Acad Dermatol* 1996 PMID 8609250 (385 cites, RCR 18.10, Regional Centre of Dermatology, Mater Misericordiae, Dublin / Mayo Clinic — loc-fit: PG has four distinctive clinical and histologic variants; often associated with a systemic disease). Su/Davis/Weenig/Powell/Perry *Int J Dermatol* 2004 PMID 15533059 (390 cites, RCR 15.76, Mayo Clinic — loc-fit: diagnostic criteria; diagnosis of exclusion). Wollina *Orphanet J Rare Dis* 2007 PMID 17433111 (210 cites, RCR 8.15, Academic Teaching Hospital Dresden-Friedrichstadt — loc-fit: noninfectious neutrophilic dermatosis; IBD, rheumatic, and haematologic associations). Brooklyn/Dunnill/Probert *BMJ* 2006 PMID 16858047 (194 cites, RCR 7.22, Cheltenham General / Bristol Royal Infirmary — loc-fit: easy to misdiagnose; leftover antibiotic is not the ulcer plan). Ahronowitz *Am J Clin Dermatol* 2012 PMID 22356259 is recency, not this loc. 2024 cephalexin as failed empiric for PG is recency, not this loc. PubMed weight (NIH iCite 2026-11-30; citations / journal / affiliation, not recency): loc-fit chemistry is Powell 1996 plus Su 2004 plus Wollina 2007 plus Brooklyn 2006. Do not overweight 2024 empiric-cephalexin recency. IBD is a classic PG association, not this loc. Bare pyoderma without gangrenosum is the indicated cephalexin use, not this loc. Human chemistry is not canine incidence. Packet 428 still owns cephalosporin Sweet. Packet 427 still owns cephalosporin EM. Packet 426 still owns cephalosporin DILE. Packet 425 still owns cephalosporin lichenoid. Packet 424 still owns cephalosporin EBA. Packet 423 still owns cephalosporin pemphigus. Packet 422 still owns cephalosporin bullous pemphigoid. Packet 421 still owns cephalosporin linear IgA. Packet 420 still owns cephalosporin vasculitis. Packet 419 still owns cephalosporin drug fever. Packet 418 still owns cephalosporin FDE. Packet 416 still owns cephalosporin SJS/TEN. Packet 391 still owns penicillin cross-reactivity. Do not harvest a cephalosporin mg/kg table as lobby law. Do not fire on bare cephalexin. Do not fire on bare ulcer. Do not fire `\bPG\b` as prostaglandin or pregnant. Do not fire on Sweet, EM, DILE, lichenoid, pemphigus, pemphigoid, or EBA. Dogs and cats. Skip horse.
+
+Agree with Powell / Su: **named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus pyoderma gangrenosum / PG is not an allergy-alone.** Stop the drug. Printed cephalosporin mg/kg stay on the page (`△ Plumb`).
+
+Night split: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus pyoderma gangrenosum / PG is canine (or feline) cephalosporin-associated pyoderma gangrenosum; not an allergy-alone. Bare cephalexin stays dark. Bare ulcer stays dark. Bare pyoderma stays dark. Dual Sweet plus PG concatenates 428 then 429. Dual EM stays 427. Horse does not fire.
+
+Book/public traps:
+
+- Do not harvest a cephalosporin mg/kg table.
+- Do not call this an allergy-alone.
+- Do not send cephalosporin PG home as a simple ulcer.
+- Do not treat cephalosporin Sweet (428) as this loc.
+- Do not treat cephalosporin EM (427) as this loc.
+- Do not treat cephalosporin DILE (426) as this loc.
+- Do not treat cephalosporin lichenoid (425) as this loc.
+- Do not treat cephalosporin EBA (424) as this loc.
+- Do not treat cephalosporin pemphigus (423) as this loc.
+- Do not treat cephalosporin bullous pemphigoid (422) as this loc.
+- Do not treat cephalosporin linear IgA (421) as this loc.
+- Do not treat cephalosporin vasculitis (420) as this loc.
+- Do not treat cephalosporin drug fever (419) as this loc.
+- Do not treat cephalosporin FDE (418) as this loc.
+- Do not treat cephalosporin SJS/TEN (416) as this loc.
+- Do not treat penicillin cross-reactivity (391) as this loc.
+- Do not treat bare pyoderma (indicated use) as this loc.
+- Do not treat PG as prostaglandin or pregnant as this loc.
+
+Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus pyoderma gangrenosum / PG → **Canine cephalosporin-associated pyoderma gangrenosum. Not an allergy-alone.** Stop the drug. △ Plumb.
+
+가채점 (original; not official NAVLE/board):
+- NAVLE 1: Why is ceftriaxone plus pyoderma gangrenosum not a leftover-cephalexin ulcer night?
+- NAVLE 2: Why does cephalexin plus pyoderma without gangrenosum language stay dark?
+- NAVLE 3: Dual-named “cephalexin, Sweet syndrome, pyoderma gangrenosum” — which locs should fire, and why?
+- Oral: How do you tell the owner that leftover cephalexin is not the ulcer plan without inventing a mg/kg table?
+- Attending: If the query is “cephalexin, PG F2a,” why does this gate stay dark?
+- Attending: Horse ceftriaxone plus PG — fire or skip?
+- Attending: Cat plus cefazolin plus pyoderma gangrenosum — which locs fire, and why?

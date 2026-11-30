@@ -19026,6 +19026,191 @@ class ResidentBriefTests(unittest.TestCase):
         self.assertNotIn("feline cephalosporin-associated sweet syndrome", loc)
         self.assertIsNone(b["mg_per_kg"])
 
+    def test_canine_cehpg_is_not_an_allergy_alone(self):
+        b = analyze("dog", "ceftriaxone, pyoderma gangrenosum")
+        loc = b["localization"].lower()
+        self.assertIn(
+            "canine cephalosporin-associated pyoderma gangrenosum", loc
+        )
+        self.assertIn("not an allergy-alone", loc)
+        joined = " ".join(b["hard_stops"] + b["do_not"] + b["do_next"]).lower()
+        self.assertIn(
+            "do not send cephalosporin pg home as a simple ulcer",
+            joined,
+        )
+        self.assertIn("cephalosporin mg/kg", joined)
+        self.assertNotIn("canine cephalosporin-associated sweet syndrome", loc)
+        self.assertNotIn(
+            "canine cephalosporin-associated erythema multiforme", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephalexin_pg_fires_cehpg(self):
+        b = analyze("dog", "cephalexin, PG")
+        loc = b["localization"].lower()
+        self.assertIn(
+            "canine cephalosporin-associated pyoderma gangrenosum", loc
+        )
+        self.assertIn("not an allergy-alone", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cefazolin_pyoderma_gangrenosum_fires_cehpg(self):
+        b = analyze("dog", "cefazolin, pyoderma gangrenosum")
+        loc = b["localization"].lower()
+        self.assertIn(
+            "canine cephalosporin-associated pyoderma gangrenosum", loc
+        )
+        self.assertNotIn("canine cephalosporin-associated sweet syndrome", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_feline_cefovecin_pg_fires_cehpg(self):
+        b = analyze("cat", "cefovecin, PG")
+        loc = b["localization"].lower()
+        self.assertIn(
+            "feline cephalosporin-associated pyoderma gangrenosum", loc
+        )
+        self.assertIn("not an allergy-alone", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehsweet_concatenates_with_cehpg(self):
+        b = analyze("dog", "cephalexin, Sweet syndrome, pyoderma gangrenosum")
+        loc = b["localization"].lower()
+        self.assertIn("canine cephalosporin-associated sweet syndrome", loc)
+        self.assertIn(
+            "canine cephalosporin-associated pyoderma gangrenosum", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehsweet_is_not_cehpg(self):
+        b = analyze("dog", "cephalexin, Sweet syndrome")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated sweet syndrome", loc)
+        self.assertNotIn(
+            "canine cephalosporin-associated pyoderma gangrenosum", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehem_is_not_cehpg(self):
+        b = analyze("dog", "cephalexin, erythema multiforme")
+        loc = (b["localization"] or "").lower()
+        self.assertIn(
+            "canine cephalosporin-associated erythema multiforme", loc
+        )
+        self.assertNotIn(
+            "canine cephalosporin-associated pyoderma gangrenosum", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehdile_is_not_cehpg(self):
+        b = analyze("dog", "cephalexin, DILE")
+        loc = (b["localization"] or "").lower()
+        self.assertIn(
+            "canine cephalosporin-associated drug-induced lupus", loc
+        )
+        self.assertNotIn(
+            "canine cephalosporin-associated pyoderma gangrenosum", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_ceheba_is_not_cehpg(self):
+        b = analyze("dog", "cephalexin, EBA")
+        loc = (b["localization"] or "").lower()
+        self.assertIn(
+            "canine cephalosporin-associated epidermolysis bullosa acquisita", loc
+        )
+        self.assertNotIn(
+            "canine cephalosporin-associated pyoderma gangrenosum", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehpemph_is_not_cehpg(self):
+        b = analyze("dog", "cephalexin, pemphigus")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated pemphigus", loc)
+        self.assertNotIn(
+            "canine cephalosporin-associated pyoderma gangrenosum", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehbpem_is_not_cehpg(self):
+        b = analyze("dog", "cephalexin, pemphigoid")
+        loc = (b["localization"] or "").lower()
+        self.assertIn(
+            "canine cephalosporin-associated bullous pemphigoid", loc
+        )
+        self.assertNotIn(
+            "canine cephalosporin-associated pyoderma gangrenosum", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephcross_is_not_cehpg(self):
+        b = analyze("dog", "cephalexin, penicillin allergy")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin penicillin cross-reactivity", loc)
+        self.assertNotIn(
+            "canine cephalosporin-associated pyoderma gangrenosum", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_bare_cephalexin_is_not_cehpg(self):
+        b = analyze("dog", "cephalexin")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn(
+            "canine cephalosporin-associated pyoderma gangrenosum", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_bare_ulcer_is_not_cehpg(self):
+        b = analyze("dog", "ulcer")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn(
+            "canine cephalosporin-associated pyoderma gangrenosum", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephalexin_pyoderma_is_not_cehpg(self):
+        b = analyze("dog", "cephalexin, pyoderma")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn(
+            "canine cephalosporin-associated pyoderma gangrenosum", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephalexin_prostaglandin_is_not_cehpg(self):
+        b = analyze("dog", "cephalexin, prostaglandin")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn(
+            "canine cephalosporin-associated pyoderma gangrenosum", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephalexin_pregnant_is_not_cehpg(self):
+        b = analyze("dog", "cephalexin, pregnant")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn(
+            "canine cephalosporin-associated pyoderma gangrenosum", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephalexin_pg_f2a_is_not_cehpg(self):
+        b = analyze("dog", "cephalexin, PG F2a")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn(
+            "canine cephalosporin-associated pyoderma gangrenosum", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_horse_is_not_cehpg(self):
+        b = analyze("horse", "ceftriaxone, pyoderma gangrenosum")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn(
+            "canine cephalosporin-associated pyoderma gangrenosum", loc
+        )
+        self.assertNotIn(
+            "feline cephalosporin-associated pyoderma gangrenosum", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
     def test_pancreatitis_jaundice_concatenates_not_mucocele(self):
         b = analyze("dog", "pancreatitis, jaundice")
         loc = (b["localization"] or "").lower()

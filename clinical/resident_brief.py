@@ -1825,6 +1825,44 @@ CEHSWEET_SIGN_RE = re.compile(
 # lichenoid, pemphigus, pemphigoid, or EBA. Dogs
 # and cats. Skip horse. Sweet: acute febrile
 # neutrophilic dermatosis. △ Plumb.
+CEHPG_RE = re.compile(
+    r"cephalexin|"
+    r"cefazolin|"
+    r"cefaclor|"
+    r"cefpodoxime|"
+    r"cefovecin|"
+    r"ceftriaxone",
+    re.I,
+)
+CEHPG_SIGN_RE = re.compile(
+    r"pyoderma gangrenosum|"
+    r"\bpg\b(?!\s*(e2|f2a|f2α|f2alpha|prostaglandin|"
+    r"pregnant|pregnancy))",
+    re.I,
+)
+# Packet 429: named cephalexin / cefazolin / cefaclor /
+# cefpodoxime / cefovecin / ceftriaxone plus
+# pyoderma gangrenosum / PG only. Do not fire
+# \bPG\b as prostaglandin or pregnant. Do not fire
+# cephalosporin Sweet (428). Do not fire
+# cephalosporin EM (427). Do not fire cephalosporin
+# DILE (426). Do not fire cephalosporin lichenoid
+# (425). Do not fire cephalosporin EBA (424). Do
+# not fire cephalosporin pemphigus (423). Do not
+# fire cephalosporin bullous pemphigoid (422). Do
+# not fire cephalosporin linear IgA (421). Do not
+# fire cephalosporin vasculitis (420). Do not fire
+# cephalosporin drug fever (419). Do not fire
+# cephalosporin FDE (418). Do not fire cephalosporin
+# SJS/TEN (416). Do not fire cephalosporin penicillin
+# cross-reactivity (391). Do not harvest a
+# cephalosporin mg/kg table. Do not fire on bare
+# cephalexin or bare ulcer. Do not fire on bare
+# pyoderma (indicated use). Do not fire on Sweet,
+# EM, DILE, lichenoid, pemphigus, pemphigoid, or
+# EBA. Dogs and cats. Skip horse. Powell: PG has
+# distinctive clinical and histologic variants.
+# △ Plumb.
 CPR_RE = re.compile(r"\b(cpr|cpa|arrest|asystole|pea|recover)\b", re.I)
 ANAPHYLAXIS_RE = re.compile(
     r"\banaphylax|\banaphyla|\ballergic shock\b|\bvaccine reaction\b|\bhymenoptera\b|"
@@ -8687,6 +8725,11 @@ def analyze(
         and CEHSWEET_RE.search(text)
         and CEHSWEET_SIGN_RE.search(text)
     )
+    steal_cehpg_dx = (
+        spec in {"dog", "cat"}
+        and CEHPG_RE.search(text)
+        and CEHPG_SIGN_RE.search(text)
+    )
     if fuo_named and not (
         steal_ie
         or steal_bart
@@ -8917,6 +8960,7 @@ def analyze(
         or steal_cehdile_dx
         or steal_cehem_dx
         or steal_cehsweet_dx
+        or steal_cehpg_dx
     ):
         if spec == "cat":
             fuo_loc = (
@@ -25988,6 +26032,101 @@ def analyze(
         if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
             hard_stops.append(
                 "Azotemic: still no NSAID, including for cephalosporin Sweet."
+            )
+
+    cehpg_named = (
+        spec in {"dog", "cat"}
+        and CEHPG_RE.search(text)
+        and CEHPG_SIGN_RE.search(text)
+    )
+    if cehpg_named:
+        if spec == "cat":
+            cehpg_loc = (
+                "Feline cephalosporin-associated pyoderma "
+                "gangrenosum. Not an allergy-alone."
+            )
+        else:
+            cehpg_loc = (
+                "Canine cephalosporin-associated pyoderma "
+                "gangrenosum. Not an allergy-alone."
+            )
+        localization = (
+            f"{localization} Also {cehpg_loc}"
+            if localization
+            else cehpg_loc
+        )
+        hard_stops.append(
+            "Do not send cephalosporin PG home as a simple "
+            "ulcer. "
+            "Do not harvest a cephalosporin mg/kg table. "
+            "Powell: PG has distinctive clinical and "
+            "histologic variants. Stop the drug. "
+            "△ Plumb."
+        )
+        do_not.append(
+            "Do not call this an allergy-alone. "
+            "Do not copy a cephalosporin recipe as lobby law. "
+            "Packet 428 still owns cephalosporin Sweet. "
+            "Packet 427 still owns cephalosporin EM. "
+            "Packet 426 still owns cephalosporin DILE. "
+            "Packet 425 still owns cephalosporin lichenoid. "
+            "Packet 424 still owns cephalosporin EBA. "
+            "Packet 423 still owns cephalosporin pemphigus. "
+            "Packet 422 still owns cephalosporin bullous "
+            "pemphigoid. "
+            "Packet 421 still owns cephalosporin linear IgA. "
+            "Packet 420 still owns cephalosporin vasculitis. "
+            "Packet 419 still owns cephalosporin drug fever. "
+            "Packet 418 still owns cephalosporin FDE. "
+            "Packet 416 still owns cephalosporin SJS/TEN. "
+            "Packet 391 still owns cephalosporin penicillin "
+            "cross-reactivity. "
+            "Bare ulcer without pyoderma gangrenosum / PG "
+            "language is not this loc. "
+            "Bare pyoderma without gangrenosum language is "
+            "not this loc. "
+            "Bare PG as prostaglandin or pregnant is not "
+            "this loc. "
+            "Bare cephalexin without PG language is not "
+            "this loc. "
+            "Sweet, EM, DILE, lichenoid, pemphigus, "
+            "pemphigoid, or EBA without PG language is not "
+            "this loc."
+        )
+        if spec == "cat":
+            do_next.append(
+                "Name feline cephalosporin-associated "
+                "pyoderma gangrenosum. Not an allergy-alone. "
+                "Stop the drug. △ Plumb. Packet 428 still "
+                "owns Sweet. Do not copy a cephalosporin "
+                "table."
+            )
+        else:
+            do_next.append(
+                "Name canine cephalosporin-associated "
+                "pyoderma gangrenosum. Not an allergy-alone. "
+                "Stop the drug. △ Plumb. Packet 428 still "
+                "owns Sweet. Packet 427 still owns EM. Do "
+                "not copy a cephalosporin table."
+            )
+        sources.append(
+            "Powell J Am Acad Dermatol 1996 PMID 8609250. "
+            "Su Int J Dermatol 2004 PMID 15533059. Wollina "
+            "Orphanet J Rare Dis 2007 PMID 17433111. "
+            "Brooklyn BMJ 2006 PMID 16858047. Ahronowitz "
+            "2012 is recency, not this loc. 2024 cephalexin "
+            "as failed empiric for PG is recency, not this "
+            "loc. IBD is a classic PG association, not this "
+            "loc. Human chemistry is not canine incidence. "
+            "Do not harvest cephalosporin mg/kg. Skip horse."
+        )
+        if DEX_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no DexSP, including for cephalosporin PG."
+            )
+        if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no NSAID, including for cephalosporin PG."
             )
 
     gastritis_named = spec in {"dog", "cat"} and GASTRITIS_DX_RE.search(text)
