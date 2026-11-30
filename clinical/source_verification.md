@@ -7566,3 +7566,42 @@ Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / 
 - Attending: If the query is only “rash,” why does this gate stay dark?
 - Attending: Horse ceftriaxone plus EM — fire or skip?
 - Attending: Cat plus cefazolin plus erythema multiforme — which locs fire, and why?
+
+## 428. Canine cephalosporin-associated Sweet syndrome (Sweet Br J Dermatol 1964)
+
+No dedicated Plunkett cephalosporin-Sweet chapter in the owned SA EM splits. Sweet *Br J Dermatol* 1964 PMID 14201182 (948 cites, Plymouth — loc-fit: original description of an acute febrile neutrophilic dermatosis). von den Driesch *J Am Acad Dermatol* 1994 PMID 8089280 (583 cites, RCR 26.89, Department of Dermatology, University of Erlangen-Nürnberg — loc-fit: Sweet syndrome review; hypersensitivity reaction; rapid steroid response). Cohen *Orphanet J Rare Dis* 2007 PMID 17655751 (637 cites, RCR 18.98 — loc-fit: classical vs malignancy-associated vs drug-induced Sweet; G-CSF is the most common DISS agent). Walker/Cohen *J Am Acad Dermatol* 1996 PMID 8621829 (269 cites, RCR 12.20, University of Texas Houston / MD Anderson) is TMP-SMX DISS, not this loc. PubMed weight (NIH iCite 2026-11-30; citations / journal / affiliation, not recency): loc-fit chemistry is Sweet 1964 plus von den Driesch 1994 plus Cohen 2007. Do not overweight cephalexin-then-TMP-SMX recency. G-CSF is the classic drug-induced Sweet agent, not this loc. AGEP is 417, not this loc. Human chemistry is not canine incidence. Packet 427 still owns cephalosporin EM. Packet 426 still owns cephalosporin DILE. Packet 425 still owns cephalosporin lichenoid. Packet 424 still owns cephalosporin EBA. Packet 423 still owns cephalosporin pemphigus. Packet 422 still owns cephalosporin bullous pemphigoid. Packet 421 still owns cephalosporin linear IgA. Packet 420 still owns cephalosporin vasculitis. Packet 419 still owns cephalosporin drug fever. Packet 418 still owns cephalosporin FDE. Packet 416 still owns cephalosporin SJS/TEN. Packet 391 still owns penicillin cross-reactivity. Do not harvest a cephalosporin mg/kg table as lobby law. Do not fire on bare cephalexin. Do not fire on bare rash. Do not fire on bare sweet without syndrome language. Do not fire on EM, DILE, lichenoid, pemphigus, pemphigoid, or EBA. Dogs and cats. Skip horse.
+
+Agree with Sweet / von den Driesch: **named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus Sweet syndrome / acute febrile neutrophilic dermatosis is not an allergy-alone.** Stop the drug. Printed cephalosporin mg/kg stay on the page (`△ Plumb`).
+
+Night split: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus Sweet syndrome / acute febrile neutrophilic dermatosis is canine (or feline) cephalosporin-associated Sweet syndrome; not an allergy-alone. Bare cephalexin stays dark. Bare rash stays dark. Bare sweet stays dark. Dual EM plus Sweet concatenates 427 then 428. Dual AGEP stays 417. Horse does not fire.
+
+Book/public traps:
+
+- Do not harvest a cephalosporin mg/kg table.
+- Do not call this an allergy-alone.
+- Do not send cephalosporin Sweet home as a simple rash.
+- Do not treat cephalosporin EM (427) as this loc.
+- Do not treat cephalosporin DILE (426) as this loc.
+- Do not treat cephalosporin lichenoid (425) as this loc.
+- Do not treat cephalosporin EBA (424) as this loc.
+- Do not treat cephalosporin pemphigus (423) as this loc.
+- Do not treat cephalosporin bullous pemphigoid (422) as this loc.
+- Do not treat cephalosporin linear IgA (421) as this loc.
+- Do not treat cephalosporin vasculitis (420) as this loc.
+- Do not treat cephalosporin drug fever (419) as this loc.
+- Do not treat cephalosporin FDE (418) as this loc.
+- Do not treat cephalosporin SJS/TEN (416) as this loc.
+- Do not treat penicillin cross-reactivity (391) as this loc.
+- Do not treat AGEP (417) as this loc.
+- Do not treat bare sweet without syndrome language as this loc.
+
+Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus Sweet syndrome / acute febrile neutrophilic dermatosis → **Canine cephalosporin-associated Sweet syndrome. Not an allergy-alone.** Stop the drug. △ Plumb.
+
+가채점 (original; not official NAVLE/board):
+- NAVLE 1: Why is ceftriaxone plus Sweet syndrome not a diphenhydramine-and-home night?
+- NAVLE 2: Why does cephalexin plus sweet without syndrome language stay dark?
+- NAVLE 3: Dual-named “cephalexin, erythema multiforme, Sweet syndrome” — which locs should fire, and why?
+- Oral: How do you tell the owner that leftover cephalexin is not the plaque plan without inventing a mg/kg table?
+- Attending: If the query is only “rash,” why does this gate stay dark?
+- Attending: Horse ceftriaxone plus Sweet syndrome — fire or skip?
+- Attending: Cat plus cefazolin plus acute febrile neutrophilic dermatosis — which locs fire, and why?

@@ -18882,6 +18882,150 @@ class ResidentBriefTests(unittest.TestCase):
         )
         self.assertIsNone(b["mg_per_kg"])
 
+    def test_canine_cehsweet_is_not_an_allergy_alone(self):
+        b = analyze("dog", "ceftriaxone, Sweet syndrome")
+        loc = b["localization"].lower()
+        self.assertIn("canine cephalosporin-associated sweet syndrome", loc)
+        self.assertIn("not an allergy-alone", loc)
+        joined = " ".join(b["hard_stops"] + b["do_not"] + b["do_next"]).lower()
+        self.assertIn(
+            "do not send cephalosporin sweet home as a simple rash",
+            joined,
+        )
+        self.assertIn("cephalosporin mg/kg", joined)
+        self.assertNotIn(
+            "canine cephalosporin-associated erythema multiforme", loc
+        )
+        self.assertNotIn("canine cephalosporin-associated agep", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephalexin_sweets_syndrome_fires_cehsweet(self):
+        b = analyze("dog", "cephalexin, Sweet's syndrome")
+        loc = b["localization"].lower()
+        self.assertIn("canine cephalosporin-associated sweet syndrome", loc)
+        self.assertIn("not an allergy-alone", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cefazolin_acute_febrile_neutrophilic_dermatosis_fires_cehsweet(self):
+        b = analyze("dog", "cefazolin, acute febrile neutrophilic dermatosis")
+        loc = b["localization"].lower()
+        self.assertIn("canine cephalosporin-associated sweet syndrome", loc)
+        self.assertNotIn("canine cephalosporin-associated agep", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_feline_cefovecin_sweet_syndrome_fires_cehsweet(self):
+        b = analyze("cat", "cefovecin, Sweet syndrome")
+        loc = b["localization"].lower()
+        self.assertIn("feline cephalosporin-associated sweet syndrome", loc)
+        self.assertIn("not an allergy-alone", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehem_concatenates_with_cehsweet(self):
+        b = analyze("dog", "cephalexin, erythema multiforme, Sweet syndrome")
+        loc = b["localization"].lower()
+        self.assertIn(
+            "canine cephalosporin-associated erythema multiforme", loc
+        )
+        self.assertIn("canine cephalosporin-associated sweet syndrome", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehem_is_not_cehsweet(self):
+        b = analyze("dog", "cephalexin, erythema multiforme")
+        loc = (b["localization"] or "").lower()
+        self.assertIn(
+            "canine cephalosporin-associated erythema multiforme", loc
+        )
+        self.assertNotIn("canine cephalosporin-associated sweet syndrome", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehagep_is_not_cehsweet(self):
+        b = analyze("dog", "cephalexin, AGEP")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated agep", loc)
+        self.assertNotIn("canine cephalosporin-associated sweet syndrome", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehdile_is_not_cehsweet(self):
+        b = analyze("dog", "cephalexin, DILE")
+        loc = (b["localization"] or "").lower()
+        self.assertIn(
+            "canine cephalosporin-associated drug-induced lupus", loc
+        )
+        self.assertNotIn("canine cephalosporin-associated sweet syndrome", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehlich_is_not_cehsweet(self):
+        b = analyze("dog", "cephalexin, lichenoid")
+        loc = (b["localization"] or "").lower()
+        self.assertIn(
+            "canine cephalosporin-associated lichenoid drug eruption", loc
+        )
+        self.assertNotIn("canine cephalosporin-associated sweet syndrome", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_ceheba_is_not_cehsweet(self):
+        b = analyze("dog", "cephalexin, EBA")
+        loc = (b["localization"] or "").lower()
+        self.assertIn(
+            "canine cephalosporin-associated epidermolysis bullosa acquisita", loc
+        )
+        self.assertNotIn("canine cephalosporin-associated sweet syndrome", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehpemph_is_not_cehsweet(self):
+        b = analyze("dog", "cephalexin, pemphigus")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated pemphigus", loc)
+        self.assertNotIn("canine cephalosporin-associated sweet syndrome", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehbpem_is_not_cehsweet(self):
+        b = analyze("dog", "cephalexin, pemphigoid")
+        loc = (b["localization"] or "").lower()
+        self.assertIn(
+            "canine cephalosporin-associated bullous pemphigoid", loc
+        )
+        self.assertNotIn("canine cephalosporin-associated sweet syndrome", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephcross_is_not_cehsweet(self):
+        b = analyze("dog", "cephalexin, penicillin allergy")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin penicillin cross-reactivity", loc)
+        self.assertNotIn("canine cephalosporin-associated sweet syndrome", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_bare_cephalexin_is_not_cehsweet(self):
+        b = analyze("dog", "cephalexin")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin-associated sweet syndrome", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_bare_rash_is_not_cehsweet(self):
+        b = analyze("dog", "rash")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin-associated sweet syndrome", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephalexin_rash_is_not_cehsweet(self):
+        b = analyze("dog", "cephalexin, rash")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin-associated sweet syndrome", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephalexin_sweet_is_not_cehsweet(self):
+        b = analyze("dog", "cephalexin, sweet")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin-associated sweet syndrome", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_horse_is_not_cehsweet(self):
+        b = analyze("horse", "ceftriaxone, Sweet syndrome")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin-associated sweet syndrome", loc)
+        self.assertNotIn("feline cephalosporin-associated sweet syndrome", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
     def test_pancreatitis_jaundice_concatenates_not_mucocele(self):
         b = analyze("dog", "pancreatitis, jaundice")
         loc = (b["localization"] or "").lower()

@@ -364,6 +364,7 @@ Suggested names are short so they show up after three letters.
 | `ddx-cehlich` | Assessment | Canine cephalosporin-associated lichenoid / not an allergy-alone |
 | `ddx-cehdile` | Assessment | Canine cephalosporin-associated DILE / not an allergy-alone |
 | `ddx-cehem` | Assessment | Canine cephalosporin-associated EM / not an SJS/TEN-alone |
+| `ddx-cehsweet` | Assessment | Canine cephalosporin-associated Sweet / not an allergy-alone |
 | `ddx-uti` | Assessment | Sporadic cystitis |
 | `ddx-rabbit` | Assessment | Rabbit not eating |
 | `dc-master` | Discharge | Generic ER home |
@@ -481,6 +482,7 @@ Suggested names are short so they show up after three letters.
 | `dc-cehlich` | Discharge | After cephalosporin / lichenoid talk |
 | `dc-cehdile` | Discharge | After cephalosporin / DILE talk |
 | `dc-cehem` | Discharge | After cephalosporin / EM talk |
+| `dc-cehsweet` | Discharge | After cephalosporin / Sweet talk |
 | `dc-ahds` | Discharge | AHDS / bloody diarrhea |
 | `dc-parvo` | Discharge | Parvo isolation / decline |
 | `dc-eclampsia` | Discharge | Eclampsia / nursing tetany |
@@ -5481,6 +5483,21 @@ DDX:
 Do not: harvest a cephalosporin mg/kg table. Call this an SJS/TEN-alone. Treat leftover cephalexin plus a rash as this loc. Treat 416 SJS/TEN as this loc.
 Do next: Name canine cephalosporin-associated erythema multiforme. Not an SJS/TEN-alone. Stop the drug. △ Plumb. Packet 416 still owns SJS/TEN. Do not copy a cephalosporin table.
 
+### `ddx-cehsweet`
+
+Cephalosporin-associated Sweet — {{patient.name}}
+Canine cephalosporin-associated Sweet syndrome [yes / not]. Not an allergy-alone [yes / not]. Stop the drug [ ]. Packet 427 cehem [ ]. Packet 417 cehagep [ ]. Packet 416 cehsjs [ ]. Bare rash [ ]. Bare sweet [ ]. Bare cephalexin [ ].
+
+DDX:
+1. Named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus Sweet syndrome / acute febrile neutrophilic dermatosis — **Canine cephalosporin-associated Sweet syndrome. Not an allergy-alone**
+2. Sweet Br J Dermatol 1964 PMID 14201182: acute febrile neutrophilic dermatosis. Stop the drug. △ Plumb
+3. Packet 427 owns cephalosporin EM. Packet 426 owns cephalosporin DILE. Packet 425 owns cephalosporin lichenoid. Packet 424 owns cephalosporin EBA. Packet 423 owns cephalosporin pemphigus. Packet 422 owns cephalosporin bullous pemphigoid. Packet 421 owns cephalosporin linear IgA. Packet 420 owns cephalosporin vasculitis. Packet 419 owns cephalosporin drug fever. Packet 418 owns cephalosporin FDE. Packet 416 owns cephalosporin SJS/TEN. Packet 391 owns penicillin cross-reactivity. Bare rash is not this loc. Bare sweet is not this loc
+4. Do not harvest a cephalosporin table. von den Driesch 1994 is Sweet review. Cohen 2007 is classical vs malignancy-associated vs drug-induced. Walker 1996 is TMP-SMX DISS, not this loc. G-CSF is the classic DISS agent, not this loc. AGEP is 417, not this loc
+5. Dog or cat can fire. Horse does not fire. Bare cephalexin or bare rash stays dark. Dual EM plus Sweet concatenates 427 then this loc. Dual AGEP stays 417. Do not copy a cephalosporin table
+
+Do not: harvest a cephalosporin mg/kg table. Call this an allergy-alone. Treat leftover cephalexin plus a rash as this loc. Treat 417 AGEP as this loc.
+Do next: Name canine cephalosporin-associated Sweet syndrome. Not an allergy-alone. Stop the drug. △ Plumb. Packet 427 still owns EM. Do not copy a cephalosporin table.
+
 ### `ddx-uti`
 
 Lower urinary — {{patient.name}}
@@ -6430,6 +6447,14 @@ Return now for spreading rash, joint pain, fever, collapse, or if {{patient.pron
 We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cephalexin, cefazolin, or ceftriaxone from home.
 
 Return now for spreading rash, blistering, mouth sores, fever, collapse, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
+
+### `dc-cehsweet`
+
+{{patient.name}} had a Sweet-syndrome / acute-febrile-neutrophilic-dermatosis reaction around a cephalosporin antibiotic. That is not a simple rash night and leftover cephalexin is not the treatment.
+
+We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cephalexin, cefazolin, or ceftriaxone from home.
+
+Return now for spreading tender plaques, fever, collapse, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
 
 ### `dc-ahds`
 

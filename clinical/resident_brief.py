@@ -1791,6 +1791,40 @@ CEHEM_SIGN_RE = re.compile(
 # lichenoid, pemphigus, pemphigoid, or EBA. Dogs
 # and cats. Skip horse. Bastuji-Garin: EM is
 # classified separately from SJS/TEN. △ Plumb.
+CEHSWEET_RE = re.compile(
+    r"cephalexin|"
+    r"cefazolin|"
+    r"cefaclor|"
+    r"cefpodoxime|"
+    r"cefovecin|"
+    r"ceftriaxone",
+    re.I,
+)
+CEHSWEET_SIGN_RE = re.compile(
+    r"sweet'?s? syndrome|"
+    r"acute febrile neutrophilic dermatosis",
+    re.I,
+)
+# Packet 428: named cephalexin / cefazolin / cefaclor /
+# cefpodoxime / cefovecin / ceftriaxone plus Sweet
+# syndrome / acute febrile neutrophilic dermatosis
+# only. Do not fire cephalosporin EM (427). Do not
+# fire cephalosporin DILE (426). Do not fire
+# cephalosporin lichenoid (425). Do not fire
+# cephalosporin EBA (424). Do not fire
+# cephalosporin pemphigus (423). Do not fire
+# cephalosporin bullous pemphigoid (422). Do not
+# fire cephalosporin linear IgA (421). Do not fire
+# cephalosporin vasculitis (420). Do not fire
+# cephalosporin drug fever (419). Do not fire
+# cephalosporin FDE (418). Do not fire cephalosporin
+# SJS/TEN (416). Do not fire cephalosporin penicillin
+# cross-reactivity (391). Do not harvest a
+# cephalosporin mg/kg table. Do not fire on bare
+# cephalexin or bare rash. Do not fire on EM, DILE,
+# lichenoid, pemphigus, pemphigoid, or EBA. Dogs
+# and cats. Skip horse. Sweet: acute febrile
+# neutrophilic dermatosis. △ Plumb.
 CPR_RE = re.compile(r"\b(cpr|cpa|arrest|asystole|pea|recover)\b", re.I)
 ANAPHYLAXIS_RE = re.compile(
     r"\banaphylax|\banaphyla|\ballergic shock\b|\bvaccine reaction\b|\bhymenoptera\b|"
@@ -8648,6 +8682,11 @@ def analyze(
         and CEHEM_RE.search(text)
         and CEHEM_SIGN_RE.search(text)
     )
+    steal_cehsweet_dx = (
+        spec in {"dog", "cat"}
+        and CEHSWEET_RE.search(text)
+        and CEHSWEET_SIGN_RE.search(text)
+    )
     if fuo_named and not (
         steal_ie
         or steal_bart
@@ -8877,6 +8916,7 @@ def analyze(
         or steal_cehlich_dx
         or steal_cehdile_dx
         or steal_cehem_dx
+        or steal_cehsweet_dx
     ):
         if spec == "cat":
             fuo_loc = (
@@ -25857,6 +25897,97 @@ def analyze(
         if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
             hard_stops.append(
                 "Azotemic: still no NSAID, including for cephalosporin EM."
+            )
+
+    cehsweet_named = (
+        spec in {"dog", "cat"}
+        and CEHSWEET_RE.search(text)
+        and CEHSWEET_SIGN_RE.search(text)
+    )
+    if cehsweet_named:
+        if spec == "cat":
+            cehsweet_loc = (
+                "Feline cephalosporin-associated Sweet "
+                "syndrome. Not an allergy-alone."
+            )
+        else:
+            cehsweet_loc = (
+                "Canine cephalosporin-associated Sweet "
+                "syndrome. Not an allergy-alone."
+            )
+        localization = (
+            f"{localization} Also {cehsweet_loc}"
+            if localization
+            else cehsweet_loc
+        )
+        hard_stops.append(
+            "Do not send cephalosporin Sweet home as a "
+            "simple rash. "
+            "Do not harvest a cephalosporin mg/kg table. "
+            "Sweet: acute febrile neutrophilic dermatosis. "
+            "Stop the drug. "
+            "△ Plumb."
+        )
+        do_not.append(
+            "Do not call this an allergy-alone. "
+            "Do not copy a cephalosporin recipe as lobby law. "
+            "Packet 427 still owns cephalosporin EM. "
+            "Packet 426 still owns cephalosporin DILE. "
+            "Packet 425 still owns cephalosporin lichenoid. "
+            "Packet 424 still owns cephalosporin EBA. "
+            "Packet 423 still owns cephalosporin pemphigus. "
+            "Packet 422 still owns cephalosporin bullous "
+            "pemphigoid. "
+            "Packet 421 still owns cephalosporin linear IgA. "
+            "Packet 420 still owns cephalosporin vasculitis. "
+            "Packet 419 still owns cephalosporin drug fever. "
+            "Packet 418 still owns cephalosporin FDE. "
+            "Packet 416 still owns cephalosporin SJS/TEN. "
+            "Packet 391 still owns cephalosporin penicillin "
+            "cross-reactivity. "
+            "Bare rash without Sweet syndrome / acute "
+            "febrile neutrophilic dermatosis language is "
+            "not this loc. "
+            "Bare sweet without syndrome language is not "
+            "this loc. "
+            "Bare cephalexin without Sweet language is not "
+            "this loc. "
+            "EM, DILE, lichenoid, pemphigus, pemphigoid, or "
+            "EBA without Sweet language is not this loc."
+        )
+        if spec == "cat":
+            do_next.append(
+                "Name feline cephalosporin-associated Sweet "
+                "syndrome. Not an allergy-alone. Stop the "
+                "drug. △ Plumb. Packet 427 still owns EM. "
+                "Do not copy a cephalosporin table."
+            )
+        else:
+            do_next.append(
+                "Name canine cephalosporin-associated Sweet "
+                "syndrome. Not an allergy-alone. Stop the "
+                "drug. △ Plumb. Packet 427 still owns EM. "
+                "Packet 417 still owns AGEP. Do not copy a "
+                "cephalosporin table."
+            )
+        sources.append(
+            "Sweet Br J Dermatol 1964 PMID 14201182. von den "
+            "Driesch J Am Acad Dermatol 1994 PMID 8089280. "
+            "Cohen Orphanet J Rare Dis 2007 PMID 17655751. "
+            "Walker J Am Acad Dermatol 1996 PMID 8621829 is "
+            "TMP-SMX DISS, not this loc. G-CSF is the "
+            "classic drug-induced Sweet agent, not this loc. "
+            "AGEP is 417, not this loc. Human chemistry is "
+            "not canine incidence. Do not harvest "
+            "cephalosporin mg/kg. Skip horse."
+        )
+        if DEX_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no DexSP, including for cephalosporin Sweet."
+            )
+        if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no NSAID, including for cephalosporin Sweet."
             )
 
     gastritis_named = spec in {"dog", "cat"} and GASTRITIS_DX_RE.search(text)
