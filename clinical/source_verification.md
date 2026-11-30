@@ -7771,3 +7771,47 @@ Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / 
 - Attending: If the query is “cephalexin, cough,” why does this gate stay dark?
 - Attending: Horse ceftriaxone plus PIE — fire or skip?
 - Attending: Cat plus cefazolin plus pulmonary infiltrates with eosinophilia — which locs fire, and why?
+
+## 433. Canine cephalosporin-associated hypersensitivity pneumonitis (Lacasse AJRCCM 2003)
+
+No dedicated Plunkett cephalosporin-HP chapter in the owned SA EM splits. Lacasse et al. *Am J Respir Crit Care Med* 2003 PMID 12842854 (405 cites, RCR 12.28 — loc-fit: clinical diagnosis of HP from six predictors: known-antigen exposure, precipitins, recurrent symptoms, inspiratory crackles, symptoms 4–8 hours after exposure, and weight loss). Richerson et al. *J Allergy Clin Immunol* 1989 PMID 2809034 (216 cites, RCR 10.01 — loc-fit: subcommittee guidelines for the clinical evaluation of HP; compatible interstitial disease plus antigen exposure). 2015 R1-side-chain cephalosporin HP is recency, not this loc. 2023 ceftriaxone HP is recency, not this loc. PubMed weight (NIH iCite 2026-11-30; citations / journal / affiliation, not recency): loc-fit chemistry is Lacasse 2003 plus Richerson 1989. Do not overweight 2015/2023 recency. Packet 432 still owns cephalosporin PIE / eosinophilic pneumonia, not this loc. Packet 338 still owns Helicobacter, not this loc. Human chemistry is not canine incidence. Packet 431 still owns cephalosporin pancreatitis. Packet 430 still owns cephalosporin DILI. Packet 429 still owns cephalosporin PG. Packet 428 still owns cephalosporin Sweet. Packet 427 still owns cephalosporin EM. Packet 426 still owns cephalosporin DILE. Packet 425 still owns cephalosporin lichenoid. Packet 424 still owns cephalosporin EBA. Packet 423 still owns cephalosporin pemphigus. Packet 422 still owns cephalosporin bullous pemphigoid. Packet 421 still owns cephalosporin linear IgA. Packet 420 still owns cephalosporin vasculitis. Packet 419 still owns cephalosporin drug fever. Packet 418 still owns cephalosporin FDE. Packet 416 still owns cephalosporin SJS/TEN. Packet 391 still owns penicillin cross-reactivity. Do not harvest a cephalosporin mg/kg table as lobby law. Do not fire on bare cephalexin. Do not fire on bare cough. Do not fire `\bHP\b` as Helicobacter pylori or high-power. Do not fire on PIE, pancreatitis, DILI, PG, Sweet, EM, DILE, lichenoid, pemphigus, pemphigoid, or EBA. Dogs and cats. Skip horse.
+
+Agree with Lacasse / Richerson: **named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus hypersensitivity pneumonitis / HP / extrinsic allergic alveolitis is not a pneumonia-alone.** Stop the drug. Printed cephalosporin mg/kg stay on the page (`△ Plumb`).
+
+Night split: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus hypersensitivity pneumonitis / HP / extrinsic allergic alveolitis is canine (or feline) cephalosporin-associated hypersensitivity pneumonitis; not a pneumonia-alone. Bare cephalexin stays dark. Bare cough stays dark. Helicobacter pylori stays dark. Dual PIE plus HP concatenates 432 then 433. Dual DILI stays 430. Horse does not fire.
+
+Book/public traps:
+
+- Do not harvest a cephalosporin mg/kg table.
+- Do not call this a pneumonia-alone.
+- Do not send cephalosporin HP home as leftover cough.
+- Do not treat HP as Helicobacter pylori or high-power as this loc.
+- Do not treat cephalosporin PIE (432) as this loc.
+- Do not treat cephalosporin pancreatitis (431) as this loc.
+- Do not treat cephalosporin DILI (430) as this loc.
+- Do not treat cephalosporin PG (429) as this loc.
+- Do not treat cephalosporin Sweet (428) as this loc.
+- Do not treat cephalosporin EM (427) as this loc.
+- Do not treat cephalosporin DILE (426) as this loc.
+- Do not treat cephalosporin lichenoid (425) as this loc.
+- Do not treat cephalosporin EBA (424) as this loc.
+- Do not treat cephalosporin pemphigus (423) as this loc.
+- Do not treat cephalosporin bullous pemphigoid (422) as this loc.
+- Do not treat cephalosporin linear IgA (421) as this loc.
+- Do not treat cephalosporin vasculitis (420) as this loc.
+- Do not treat cephalosporin drug fever (419) as this loc.
+- Do not treat cephalosporin FDE (418) as this loc.
+- Do not treat cephalosporin SJS/TEN (416) as this loc.
+- Do not treat penicillin cross-reactivity (391) as this loc.
+- Do not treat Helicobacter (338) as this loc.
+
+Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus hypersensitivity pneumonitis / HP / extrinsic allergic alveolitis → **Canine cephalosporin-associated hypersensitivity pneumonitis. Not a pneumonia-alone.** Stop the drug. △ Plumb.
+
+가채점 (original; not official NAVLE/board):
+- NAVLE 1: Why is ceftriaxone plus hypersensitivity pneumonitis not a leftover-cephalexin cough night?
+- NAVLE 2: Why does cephalexin plus Helicobacter pylori stay dark for this loc?
+- NAVLE 3: Dual-named “cephalexin, eosinophilic pneumonia, hypersensitivity pneumonitis” — which locs should fire, and why?
+- Oral: How do you tell the owner that leftover cephalexin is not the cough plan without inventing a mg/kg table?
+- Attending: If the query is “cephalexin, HP field,” why does this gate stay dark?
+- Attending: Horse ceftriaxone plus HP — fire or skip?
+- Attending: Cat plus cefazolin plus extrinsic allergic alveolitis — which locs fire, and why?

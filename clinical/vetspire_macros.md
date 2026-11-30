@@ -369,6 +369,7 @@ Suggested names are short so they show up after three letters.
 | `ddx-cehdili` | Assessment | Canine cephalosporin-associated DILI / not a sepsis-alone |
 | `ddx-cehpanc` | Assessment | Canine cephalosporin-associated pancreatitis / not a GI-alone |
 | `ddx-cehpie` | Assessment | Canine cephalosporin-associated PIE / not a pneumonia-alone |
+| `ddx-cehhp` | Assessment | Canine cephalosporin-associated HP / not a pneumonia-alone |
 | `ddx-uti` | Assessment | Sporadic cystitis |
 | `ddx-rabbit` | Assessment | Rabbit not eating |
 | `dc-master` | Discharge | Generic ER home |
@@ -491,6 +492,7 @@ Suggested names are short so they show up after three letters.
 | `dc-cehdili` | Discharge | After cephalosporin / DILI talk |
 | `dc-cehpanc` | Discharge | After cephalosporin / pancreatitis talk |
 | `dc-cehpie` | Discharge | After cephalosporin / PIE talk |
+| `dc-cehhp` | Discharge | After cephalosporin / HP talk |
 | `dc-ahds` | Discharge | AHDS / bloody diarrhea |
 | `dc-parvo` | Discharge | Parvo isolation / decline |
 | `dc-eclampsia` | Discharge | Eclampsia / nursing tetany |
@@ -5566,6 +5568,21 @@ DDX:
 Do not: harvest a cephalosporin mg/kg table. Call this a pneumonia-alone. Treat leftover cephalexin plus a cough as this loc. Treat leftover pie as this loc.
 Do next: Name canine cephalosporin-associated eosinophilic pneumonia. Not a pneumonia-alone. Stop the drug. △ Plumb. Packet 431 still owns pancreatitis. Do not copy a cephalosporin table.
 
+### `ddx-cehhp`
+
+Cephalosporin-associated HP — {{patient.name}}
+Canine cephalosporin-associated hypersensitivity pneumonitis [yes / not]. Not a pneumonia-alone [yes / not]. Stop the drug [ ]. Packet 432 cehpie [ ]. Packet 338 helicobacter [ ]. Packet 431 cehpanc [ ]. Bare cough [ ]. HP as pylori [ ]. Bare cephalexin [ ].
+
+DDX:
+1. Named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus hypersensitivity pneumonitis / HP / extrinsic allergic alveolitis — **Canine cephalosporin-associated hypersensitivity pneumonitis. Not a pneumonia-alone**
+2. Lacasse Am J Respir Crit Care Med 2003 PMID 12842854: HP is diagnosed from exposure and delayed symptoms. Stop the drug. △ Plumb
+3. Packet 432 owns cephalosporin PIE. Packet 431 owns cephalosporin pancreatitis. Packet 430 owns cephalosporin DILI. Packet 429 owns cephalosporin PG. Packet 428 owns cephalosporin Sweet. Packet 427 owns cephalosporin EM. Packet 426 owns cephalosporin DILE. Packet 425 owns cephalosporin lichenoid. Packet 424 owns cephalosporin EBA. Packet 423 owns cephalosporin pemphigus. Packet 422 owns cephalosporin bullous pemphigoid. Packet 421 owns cephalosporin linear IgA. Packet 420 owns cephalosporin vasculitis. Packet 419 owns cephalosporin drug fever. Packet 418 owns cephalosporin FDE. Packet 416 owns cephalosporin SJS/TEN. Packet 391 owns penicillin cross-reactivity. Packet 338 owns Helicobacter. Bare cough is not this loc. HP as pylori is not this loc
+4. Do not harvest a cephalosporin table. Richerson 1989 is HP evaluation guidelines. 2015 R1-side-chain HP is recency, not this loc. 2023 ceftriaxone HP is recency, not this loc
+5. Dog or cat can fire. Horse does not fire. Bare cephalexin or bare cough stays dark. Dual PIE plus HP concatenates 432 then this loc. Dual DILI stays 430. Do not copy a cephalosporin table
+
+Do not: harvest a cephalosporin mg/kg table. Call this a pneumonia-alone. Treat leftover cephalexin plus a cough as this loc. Treat Helicobacter pylori as this loc.
+Do next: Name canine cephalosporin-associated hypersensitivity pneumonitis. Not a pneumonia-alone. Stop the drug. △ Plumb. Packet 432 still owns PIE. Do not copy a cephalosporin table.
+
 ### `ddx-uti`
 
 Lower urinary — {{patient.name}}
@@ -6551,6 +6568,14 @@ Return now for a painful belly, repeated vomiting, collapse, or if {{patient.pro
 ### `dc-cehpie`
 
 {{patient.name}} had eosinophilic pneumonia around a cephalosporin antibiotic. That is not leftover-cough night and leftover cephalexin is not the treatment.
+
+We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cephalexin, cefazolin, or ceftriaxone from home.
+
+Return now for worse breathing, cough, collapse, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
+
+### `dc-cehhp`
+
+{{patient.name}} had hypersensitivity pneumonitis around a cephalosporin antibiotic. That is not leftover-cough night and leftover cephalexin is not the treatment.
 
 We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cephalexin, cefazolin, or ceftriaxone from home.
 
