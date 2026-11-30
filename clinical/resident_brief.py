@@ -1863,6 +1863,45 @@ CEHPG_SIGN_RE = re.compile(
 # EBA. Dogs and cats. Skip horse. Powell: PG has
 # distinctive clinical and histologic variants.
 # △ Plumb.
+CEHDILI_RE = re.compile(
+    r"cephalexin|"
+    r"cefazolin|"
+    r"cefaclor|"
+    r"cefpodoxime|"
+    r"cefovecin|"
+    r"ceftriaxone",
+    re.I,
+)
+CEHDILI_SIGN_RE = re.compile(
+    r"\bdili\b|"
+    r"drug-induced liver|"
+    r"drug induced liver|"
+    r"hepatotoxicity",
+    re.I,
+)
+# Packet 430: named cephalexin / cefazolin / cefaclor /
+# cefpodoxime / cefovecin / ceftriaxone plus DILI /
+# drug-induced liver / hepatotoxicity only. Do not
+# fire cephalosporin PG (429). Do not fire
+# cephalosporin Sweet (428). Do not fire
+# cephalosporin EM (427). Do not fire cephalosporin
+# DILE (426). Do not fire cephalosporin lichenoid
+# (425). Do not fire cephalosporin EBA (424). Do
+# not fire cephalosporin pemphigus (423). Do not
+# fire cephalosporin bullous pemphigoid (422). Do
+# not fire cephalosporin linear IgA (421). Do not
+# fire cephalosporin vasculitis (420). Do not fire
+# cephalosporin drug fever (419). Do not fire
+# cephalosporin FDE (418). Do not fire cephalosporin
+# SJS/TEN (416). Do not fire cephalosporin penicillin
+# cross-reactivity (391). Do not harvest a
+# cephalosporin mg/kg table. Do not fire on bare
+# cephalexin or bare ALT. Do not fire on PG, Sweet,
+# EM, DILE, lichenoid, pemphigus, pemphigoid, or
+# EBA. Packet 405 still owns ceftriaxone biliary
+# sludge. Packet 384 still owns tetracycline
+# hepatotoxicity. Dogs and cats. Skip horse. Danan:
+# DILI is a diagnosis of exclusion. △ Plumb.
 CPR_RE = re.compile(r"\b(cpr|cpa|arrest|asystole|pea|recover)\b", re.I)
 ANAPHYLAXIS_RE = re.compile(
     r"\banaphylax|\banaphyla|\ballergic shock\b|\bvaccine reaction\b|\bhymenoptera\b|"
@@ -8730,6 +8769,11 @@ def analyze(
         and CEHPG_RE.search(text)
         and CEHPG_SIGN_RE.search(text)
     )
+    steal_cehdili_dx = (
+        spec in {"dog", "cat"}
+        and CEHDILI_RE.search(text)
+        and CEHDILI_SIGN_RE.search(text)
+    )
     if fuo_named and not (
         steal_ie
         or steal_bart
@@ -8961,6 +9005,7 @@ def analyze(
         or steal_cehem_dx
         or steal_cehsweet_dx
         or steal_cehpg_dx
+        or steal_cehdili_dx
     ):
         if spec == "cat":
             fuo_loc = (
@@ -26127,6 +26172,104 @@ def analyze(
         if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
             hard_stops.append(
                 "Azotemic: still no NSAID, including for cephalosporin PG."
+            )
+
+    cehdili_named = (
+        spec in {"dog", "cat"}
+        and CEHDILI_RE.search(text)
+        and CEHDILI_SIGN_RE.search(text)
+    )
+    if cehdili_named:
+        if spec == "cat":
+            cehdili_loc = (
+                "Feline cephalosporin-associated DILI. "
+                "Not a sepsis-alone."
+            )
+        else:
+            cehdili_loc = (
+                "Canine cephalosporin-associated DILI. "
+                "Not a sepsis-alone."
+            )
+        localization = (
+            f"{localization} Also {cehdili_loc}"
+            if localization
+            else cehdili_loc
+        )
+        hard_stops.append(
+            "Do not send cephalosporin DILI home as a leftover "
+            "ALT. "
+            "Do not harvest a cephalosporin mg/kg table. "
+            "Danan: DILI is a diagnosis of exclusion. Stop "
+            "the drug. "
+            "△ Plumb."
+        )
+        do_not.append(
+            "Do not call this a sepsis-alone. "
+            "Do not copy a cephalosporin recipe as lobby law. "
+            "Packet 429 still owns cephalosporin PG. "
+            "Packet 428 still owns cephalosporin Sweet. "
+            "Packet 427 still owns cephalosporin EM. "
+            "Packet 426 still owns cephalosporin DILE. "
+            "Packet 425 still owns cephalosporin lichenoid. "
+            "Packet 424 still owns cephalosporin EBA. "
+            "Packet 423 still owns cephalosporin pemphigus. "
+            "Packet 422 still owns cephalosporin bullous "
+            "pemphigoid. "
+            "Packet 421 still owns cephalosporin linear IgA. "
+            "Packet 420 still owns cephalosporin vasculitis. "
+            "Packet 419 still owns cephalosporin drug fever. "
+            "Packet 418 still owns cephalosporin FDE. "
+            "Packet 416 still owns cephalosporin SJS/TEN. "
+            "Packet 405 still owns ceftriaxone biliary "
+            "sludge. "
+            "Packet 391 still owns cephalosporin penicillin "
+            "cross-reactivity. "
+            "Packet 384 still owns tetracycline "
+            "hepatotoxicity. "
+            "Bare ALT without DILI / drug-induced liver / "
+            "hepatotoxicity language is not this loc. "
+            "Bare cephalexin without DILI language is not "
+            "this loc. "
+            "PG, Sweet, EM, DILE, lichenoid, pemphigus, "
+            "pemphigoid, or EBA without DILI language is "
+            "not this loc."
+        )
+        if spec == "cat":
+            do_next.append(
+                "Name feline cephalosporin-associated DILI. "
+                "Not a sepsis-alone. Stop the drug. △ Plumb. "
+                "Packet 429 still owns PG. Packet 405 still "
+                "owns sludge. Do not copy a cephalosporin "
+                "table."
+            )
+        else:
+            do_next.append(
+                "Name canine cephalosporin-associated DILI. "
+                "Not a sepsis-alone. Stop the drug. △ Plumb. "
+                "Packet 429 still owns PG. Packet 405 still "
+                "owns sludge. Do not copy a cephalosporin "
+                "table."
+            )
+        sources.append(
+            "Danan J Clin Epidemiol 1993 PMID 8229110. "
+            "Aithal Clin Pharmacol Ther 2011 PMID 21544079. "
+            "Chalasani Am J Gastroenterol 2014 PMID "
+            "24935270. Benichou 1993 is RUCAM validation, "
+            "loc-fit. Rockey 2010 is DILIN vs RUCAM, loc-fit. "
+            "2022 ceftriaxone DILI case is recency, not this "
+            "loc. 2025 DILIN HLA is recency, not this loc. "
+            "Packet 405 still owns sludge. Packet 384 still "
+            "owns tetracycline hepatotoxicity. Human "
+            "chemistry is not canine incidence. Do not "
+            "harvest cephalosporin mg/kg. Skip horse."
+        )
+        if DEX_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no DexSP, including for cephalosporin DILI."
+            )
+        if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no NSAID, including for cephalosporin DILI."
             )
 
     gastritis_named = spec in {"dog", "cat"} and GASTRITIS_DX_RE.search(text)

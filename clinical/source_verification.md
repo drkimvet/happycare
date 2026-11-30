@@ -7645,3 +7645,44 @@ Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / 
 - Attending: If the query is “cephalexin, PG F2a,” why does this gate stay dark?
 - Attending: Horse ceftriaxone plus PG — fire or skip?
 - Attending: Cat plus cefazolin plus pyoderma gangrenosum — which locs fire, and why?
+
+## 430. Canine cephalosporin-associated DILI (Danan J Clin Epidemiol 1993)
+
+No dedicated Plunkett cephalosporin-DILI chapter in the owned SA EM splits. Danan/Benichou *J Clin Epidemiol* 1993 PMID 8229110 (1200 cites, RCR 37.69, International Drug Safety Department, Roussel UCLAF, Paris — loc-fit: RUCAM causality assessment applied to drug-induced liver injuries). Aithal et al. *Clin Pharmacol Ther* 2011 PMID 21544079 (828 cites, RCR 25.84 — loc-fit: case definition and phenotype standardization in DILI). Chalasani/Fontana/Bonkovsky *Am J Gastroenterol* 2014 PMID 24935270 (535 cites, RCR 20.60 — loc-fit: ACG idiosyncratic DILI is a diagnosis of exclusion; antimicrobials are among the most common Western classes). Benichou/Danan/Flahault *J Clin Epidemiol* 1993 PMID 8229111 (459 cites, RCR 14.70, Roussel UCLAF — loc-fit: RUCAM validation against positive rechallenge). Rockey/Seeff/Chalasani/Fontana *Hepatology* 2010 PMID 20512999 (285 cites, RCR 8.53, DILIN — loc-fit: structured expert opinion vs RUCAM). 2022 ceftriaxone DILI case is recency, not this loc. 2025 DILIN HLA cephalosporin series is recency, not this loc. PubMed weight (NIH iCite 2026-11-30; citations / journal / affiliation, not recency): loc-fit chemistry is Danan 1993 plus Aithal 2011 plus Chalasani 2014. Do not overweight 2022/2025 recency. Packet 405 still owns ceftriaxone biliary sludge / pseudolithiasis, not this loc. Packet 384 still owns tetracycline hepatotoxicity, not this loc. Human chemistry is not canine incidence. Packet 429 still owns cephalosporin PG. Packet 428 still owns cephalosporin Sweet. Packet 427 still owns cephalosporin EM. Packet 426 still owns cephalosporin DILE. Packet 425 still owns cephalosporin lichenoid. Packet 424 still owns cephalosporin EBA. Packet 423 still owns cephalosporin pemphigus. Packet 422 still owns cephalosporin bullous pemphigoid. Packet 421 still owns cephalosporin linear IgA. Packet 420 still owns cephalosporin vasculitis. Packet 419 still owns cephalosporin drug fever. Packet 418 still owns cephalosporin FDE. Packet 416 still owns cephalosporin SJS/TEN. Packet 391 still owns penicillin cross-reactivity. Do not harvest a cephalosporin mg/kg table as lobby law. Do not fire on bare cephalexin. Do not fire on bare ALT. Do not fire on PG, Sweet, EM, DILE, lichenoid, pemphigus, pemphigoid, or EBA. Dogs and cats. Skip horse.
+
+Agree with Danan / Aithal / Chalasani: **named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus DILI / drug-induced liver / hepatotoxicity is not a sepsis-alone.** Stop the drug. Printed cephalosporin mg/kg stay on the page (`△ Plumb`).
+
+Night split: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus DILI / drug-induced liver / hepatotoxicity is canine (or feline) cephalosporin-associated DILI; not a sepsis-alone. Bare cephalexin stays dark. Bare ALT stays dark. Dual PG plus DILI concatenates 429 then 430. Dual sludge stays 405. Dual tetracycline hepatotoxicity stays 384. Horse does not fire.
+
+Book/public traps:
+
+- Do not harvest a cephalosporin mg/kg table.
+- Do not call this a sepsis-alone.
+- Do not send cephalosporin DILI home as a leftover ALT.
+- Do not treat cephalosporin PG (429) as this loc.
+- Do not treat cephalosporin Sweet (428) as this loc.
+- Do not treat cephalosporin EM (427) as this loc.
+- Do not treat cephalosporin DILE (426) as this loc.
+- Do not treat cephalosporin lichenoid (425) as this loc.
+- Do not treat cephalosporin EBA (424) as this loc.
+- Do not treat cephalosporin pemphigus (423) as this loc.
+- Do not treat cephalosporin bullous pemphigoid (422) as this loc.
+- Do not treat cephalosporin linear IgA (421) as this loc.
+- Do not treat cephalosporin vasculitis (420) as this loc.
+- Do not treat cephalosporin drug fever (419) as this loc.
+- Do not treat cephalosporin FDE (418) as this loc.
+- Do not treat cephalosporin SJS/TEN (416) as this loc.
+- Do not treat ceftriaxone biliary sludge (405) as this loc.
+- Do not treat penicillin cross-reactivity (391) as this loc.
+- Do not treat tetracycline hepatotoxicity (384) as this loc.
+
+Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus DILI / drug-induced liver / hepatotoxicity → **Canine cephalosporin-associated DILI. Not a sepsis-alone.** Stop the drug. △ Plumb.
+
+가채점 (original; not official NAVLE/board):
+- NAVLE 1: Why is ceftriaxone plus DILI not a leftover-cephalexin ALT night?
+- NAVLE 2: Why does cephalexin plus ALT without DILI / hepatotoxicity language stay dark?
+- NAVLE 3: Dual-named “cephalexin, pyoderma gangrenosum, DILI” — which locs should fire, and why?
+- Oral: How do you tell the owner that leftover cephalexin is not the liver plan without inventing a mg/kg table?
+- Attending: If the query is “ceftriaxone, biliary sludge,” why does 405 fire and this gate stay dark?
+- Attending: Horse ceftriaxone plus DILI — fire or skip?
+- Attending: Cat plus cefazolin plus hepatotoxicity — which locs fire, and why?

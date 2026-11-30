@@ -366,6 +366,7 @@ Suggested names are short so they show up after three letters.
 | `ddx-cehem` | Assessment | Canine cephalosporin-associated EM / not an SJS/TEN-alone |
 | `ddx-cehsweet` | Assessment | Canine cephalosporin-associated Sweet / not an allergy-alone |
 | `ddx-cehpg` | Assessment | Canine cephalosporin-associated PG / not an allergy-alone |
+| `ddx-cehdili` | Assessment | Canine cephalosporin-associated DILI / not a sepsis-alone |
 | `ddx-uti` | Assessment | Sporadic cystitis |
 | `ddx-rabbit` | Assessment | Rabbit not eating |
 | `dc-master` | Discharge | Generic ER home |
@@ -485,6 +486,7 @@ Suggested names are short so they show up after three letters.
 | `dc-cehem` | Discharge | After cephalosporin / EM talk |
 | `dc-cehsweet` | Discharge | After cephalosporin / Sweet talk |
 | `dc-cehpg` | Discharge | After cephalosporin / PG talk |
+| `dc-cehdili` | Discharge | After cephalosporin / DILI talk |
 | `dc-ahds` | Discharge | AHDS / bloody diarrhea |
 | `dc-parvo` | Discharge | Parvo isolation / decline |
 | `dc-eclampsia` | Discharge | Eclampsia / nursing tetany |
@@ -5515,6 +5517,21 @@ DDX:
 Do not: harvest a cephalosporin mg/kg table. Call this an allergy-alone. Treat leftover cephalexin plus an ulcer as this loc. Treat 428 Sweet as this loc.
 Do next: Name canine cephalosporin-associated pyoderma gangrenosum. Not an allergy-alone. Stop the drug. △ Plumb. Packet 428 still owns Sweet. Do not copy a cephalosporin table.
 
+### `ddx-cehdili`
+
+Cephalosporin-associated DILI — {{patient.name}}
+Canine cephalosporin-associated DILI [yes / not]. Not a sepsis-alone [yes / not]. Stop the drug [ ]. Packet 429 cehpg [ ]. Packet 405 sludge [ ]. Packet 384 tetrahep [ ]. Packet 416 cehsjs [ ]. Bare ALT [ ]. Bare cephalexin [ ].
+
+DDX:
+1. Named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus DILI / drug-induced liver / hepatotoxicity — **Canine cephalosporin-associated DILI. Not a sepsis-alone**
+2. Danan J Clin Epidemiol 1993 PMID 8229110: DILI is a diagnosis of exclusion. Stop the drug. △ Plumb
+3. Packet 429 owns cephalosporin PG. Packet 428 owns cephalosporin Sweet. Packet 427 owns cephalosporin EM. Packet 426 owns cephalosporin DILE. Packet 425 owns cephalosporin lichenoid. Packet 424 owns cephalosporin EBA. Packet 423 owns cephalosporin pemphigus. Packet 422 owns cephalosporin bullous pemphigoid. Packet 421 owns cephalosporin linear IgA. Packet 420 owns cephalosporin vasculitis. Packet 419 owns cephalosporin drug fever. Packet 418 owns cephalosporin FDE. Packet 416 owns cephalosporin SJS/TEN. Packet 405 owns ceftriaxone biliary sludge. Packet 391 owns penicillin cross-reactivity. Packet 384 owns tetracycline hepatotoxicity. Bare ALT is not this loc
+4. Do not harvest a cephalosporin table. Aithal 2011 is phenotype standardization. Chalasani 2014 is ACG idiosyncratic DILI. Benichou 1993 is RUCAM validation. Rockey 2010 is DILIN vs RUCAM. 2022 ceftriaxone DILI case is recency, not this loc
+5. Dog or cat can fire. Horse does not fire. Bare cephalexin or bare ALT stays dark. Dual PG plus DILI concatenates 429 then this loc. Dual sludge stays 405. Do not copy a cephalosporin table
+
+Do not: harvest a cephalosporin mg/kg table. Call this a sepsis-alone. Treat leftover cephalexin plus an ALT as this loc. Treat 405 sludge as this loc.
+Do next: Name canine cephalosporin-associated DILI. Not a sepsis-alone. Stop the drug. △ Plumb. Packet 429 still owns PG. Packet 405 still owns sludge. Do not copy a cephalosporin table.
+
 ### `ddx-uti`
 
 Lower urinary — {{patient.name}}
@@ -6480,6 +6497,14 @@ Return now for spreading tender plaques, fever, collapse, or if {{patient.pronou
 We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cephalexin, cefazolin, or ceftriaxone from home.
 
 Return now for a spreading painful ulcer, fever, collapse, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
+
+### `dc-cehdili`
+
+{{patient.name}} had a drug-induced liver injury around a cephalosporin antibiotic. That is not a leftover-ALT night and leftover cephalexin is not the treatment.
+
+We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cephalexin, cefazolin, or ceftriaxone from home.
+
+Return now for yellow gums, vomiting, collapse, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
 
 ### `dc-ahds`
 
