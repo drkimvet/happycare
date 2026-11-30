@@ -19799,6 +19799,175 @@ class ResidentBriefTests(unittest.TestCase):
         )
         self.assertIsNone(b["mg_per_kg"])
 
+    def test_canine_cehboop_is_not_a_pneumonia_alone(self):
+        b = analyze("dog", "ceftriaxone, organizing pneumonia")
+        loc = b["localization"].lower()
+        self.assertIn(
+            "canine cephalosporin-associated organizing pneumonia", loc
+        )
+        self.assertIn("not a pneumonia-alone", loc)
+        joined = " ".join(b["hard_stops"] + b["do_not"] + b["do_next"]).lower()
+        self.assertIn(
+            "do not send cephalosporin boop home as leftover cough",
+            joined,
+        )
+        self.assertIn("cephalosporin mg/kg", joined)
+        self.assertNotIn(
+            "canine cephalosporin-associated hypersensitivity pneumonitis", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephalexin_boop_fires_cehboop(self):
+        b = analyze("dog", "cephalexin, BOOP")
+        loc = b["localization"].lower()
+        self.assertIn(
+            "canine cephalosporin-associated organizing pneumonia", loc
+        )
+        self.assertIn("not a pneumonia-alone", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephalexin_cop_fires_cehboop(self):
+        b = analyze("dog", "cephalexin, COP")
+        loc = b["localization"].lower()
+        self.assertIn(
+            "canine cephalosporin-associated organizing pneumonia", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cefazolin_cryptogenic_organizing_fires_cehboop(self):
+        b = analyze("dog", "cefazolin, cryptogenic organizing pneumonia")
+        loc = b["localization"].lower()
+        self.assertIn(
+            "canine cephalosporin-associated organizing pneumonia", loc
+        )
+        self.assertNotIn(
+            "canine cephalosporin-associated hypersensitivity pneumonitis", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_feline_cefovecin_boop_fires_cehboop(self):
+        b = analyze("cat", "cefovecin, BOOP")
+        loc = b["localization"].lower()
+        self.assertIn(
+            "feline cephalosporin-associated organizing pneumonia", loc
+        )
+        self.assertIn("not a pneumonia-alone", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehhp_concatenates_with_cehboop(self):
+        b = analyze(
+            "dog",
+            "cephalexin, hypersensitivity pneumonitis, organizing pneumonia",
+        )
+        loc = b["localization"].lower()
+        self.assertIn(
+            "canine cephalosporin-associated hypersensitivity pneumonitis", loc
+        )
+        self.assertIn(
+            "canine cephalosporin-associated organizing pneumonia", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehhp_is_not_cehboop(self):
+        b = analyze("dog", "cephalexin, hypersensitivity pneumonitis")
+        loc = (b["localization"] or "").lower()
+        self.assertIn(
+            "canine cephalosporin-associated hypersensitivity pneumonitis", loc
+        )
+        self.assertNotIn(
+            "canine cephalosporin-associated organizing pneumonia", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehpie_is_not_cehboop(self):
+        b = analyze("dog", "cephalexin, eosinophilic pneumonia")
+        loc = (b["localization"] or "").lower()
+        self.assertIn(
+            "canine cephalosporin-associated eosinophilic pneumonia", loc
+        )
+        self.assertNotIn(
+            "canine cephalosporin-associated organizing pneumonia", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehpanc_is_not_cehboop(self):
+        b = analyze("dog", "cephalexin, pancreatitis")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated pancreatitis", loc)
+        self.assertNotIn(
+            "canine cephalosporin-associated organizing pneumonia", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehdili_is_not_cehboop(self):
+        b = analyze("dog", "cephalexin, DILI")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated dili", loc)
+        self.assertNotIn(
+            "canine cephalosporin-associated organizing pneumonia", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephcross_is_not_cehboop(self):
+        b = analyze("dog", "cephalexin, penicillin allergy")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin penicillin cross-reactivity", loc)
+        self.assertNotIn(
+            "canine cephalosporin-associated organizing pneumonia", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_bare_cephalexin_is_not_cehboop(self):
+        b = analyze("dog", "cephalexin")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn(
+            "canine cephalosporin-associated organizing pneumonia", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_bare_cough_is_not_cehboop(self):
+        b = analyze("dog", "cough")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn(
+            "canine cephalosporin-associated organizing pneumonia", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephalexin_cough_is_not_cehboop(self):
+        b = analyze("dog", "cephalexin, cough")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn(
+            "canine cephalosporin-associated organizing pneumonia", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephalexin_coprophagia_is_not_cehboop(self):
+        b = analyze("dog", "cephalexin, coprophagia")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn(
+            "canine cephalosporin-associated organizing pneumonia", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephalexin_cop_eating_is_not_cehboop(self):
+        b = analyze("dog", "cephalexin, COP eating")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn(
+            "canine cephalosporin-associated organizing pneumonia", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_horse_is_not_cehboop(self):
+        b = analyze("horse", "ceftriaxone, organizing pneumonia")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn(
+            "canine cephalosporin-associated organizing pneumonia", loc
+        )
+        self.assertNotIn(
+            "feline cephalosporin-associated organizing pneumonia", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
     def test_pancreatitis_jaundice_concatenates_not_mucocele(self):
         b = analyze("dog", "pancreatitis, jaundice")
         loc = (b["localization"] or "").lower()

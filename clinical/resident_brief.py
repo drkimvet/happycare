@@ -2030,6 +2030,51 @@ CEHHP_SIGN_RE = re.compile(
 # 338 still owns Helicobacter. Dogs and cats. Skip
 # horse. Lacasse: HP is diagnosed from exposure and
 # delayed symptoms. △ Plumb.
+CEHBOOP_RE = re.compile(
+    r"cephalexin|"
+    r"cefazolin|"
+    r"cefaclor|"
+    r"cefpodoxime|"
+    r"cefovecin|"
+    r"ceftriaxone",
+    re.I,
+)
+CEHBOOP_SIGN_RE = re.compile(
+    r"organizing pneumonia|"
+    r"cryptogenic organizing|"
+    r"\bboop\b|"
+    r"\bcop\b(?!\s*(rophagia|rophagic|eating|stool|"
+    r"feces|faeces|poop))",
+    re.I,
+)
+# Packet 434: named cephalexin / cefazolin / cefaclor /
+# cefpodoxime / cefovecin / ceftriaxone plus
+# organizing pneumonia / BOOP / cryptogenic
+# organizing pneumonia / COP only. Do not fire
+# \bCOP\b as coprophagia. Do not fire
+# cephalosporin HP (433). Do not fire
+# cephalosporin PIE (432). Do not fire
+# cephalosporin pancreatitis (431). Do not fire
+# cephalosporin DILI (430). Do not fire
+# cephalosporin PG (429). Do not fire
+# cephalosporin Sweet (428). Do not fire
+# cephalosporin EM (427). Do not fire cephalosporin
+# DILE (426). Do not fire cephalosporin lichenoid
+# (425). Do not fire cephalosporin EBA (424). Do
+# not fire cephalosporin pemphigus (423). Do not
+# fire cephalosporin bullous pemphigoid (422). Do
+# not fire cephalosporin linear IgA (421). Do not
+# fire cephalosporin vasculitis (420). Do not fire
+# cephalosporin drug fever (419). Do not fire
+# cephalosporin FDE (418). Do not fire cephalosporin
+# SJS/TEN (416). Do not fire cephalosporin penicillin
+# cross-reactivity (391). Do not harvest a
+# cephalosporin mg/kg table. Do not fire on bare
+# cephalexin or bare cough. Do not fire on HP, PIE,
+# pancreatitis, DILI, PG, Sweet, EM, DILE,
+# lichenoid, pemphigus, pemphigoid, or EBA. Dogs
+# and cats. Skip horse. Epler: BOOP is patchy
+# organizing pneumonia. △ Plumb.
 CPR_RE = re.compile(r"\b(cpr|cpa|arrest|asystole|pea|recover)\b", re.I)
 ANAPHYLAXIS_RE = re.compile(
     r"\banaphylax|\banaphyla|\ballergic shock\b|\bvaccine reaction\b|\bhymenoptera\b|"
@@ -8917,6 +8962,11 @@ def analyze(
         and CEHHP_RE.search(text)
         and CEHHP_SIGN_RE.search(text)
     )
+    steal_cehboop_dx = (
+        spec in {"dog", "cat"}
+        and CEHBOOP_RE.search(text)
+        and CEHBOOP_SIGN_RE.search(text)
+    )
     if fuo_named and not (
         steal_ie
         or steal_bart
@@ -9152,6 +9202,7 @@ def analyze(
         or steal_cehpanc_dx
         or steal_cehpie_dx
         or steal_cehhp_dx
+        or steal_cehboop_dx
     ):
         if spec == "cat":
             fuo_loc = (
@@ -26714,6 +26765,102 @@ def analyze(
         if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
             hard_stops.append(
                 "Azotemic: still no NSAID, including for cephalosporin HP."
+            )
+
+    cehboop_named = (
+        spec in {"dog", "cat"}
+        and CEHBOOP_RE.search(text)
+        and CEHBOOP_SIGN_RE.search(text)
+    )
+    if cehboop_named:
+        if spec == "cat":
+            cehboop_loc = (
+                "Feline cephalosporin-associated organizing "
+                "pneumonia. Not a pneumonia-alone."
+            )
+        else:
+            cehboop_loc = (
+                "Canine cephalosporin-associated organizing "
+                "pneumonia. Not a pneumonia-alone."
+            )
+        localization = (
+            f"{localization} Also {cehboop_loc}"
+            if localization
+            else cehboop_loc
+        )
+        hard_stops.append(
+            "Do not send cephalosporin BOOP home as leftover "
+            "cough. "
+            "Do not harvest a cephalosporin mg/kg table. "
+            "Epler: BOOP is patchy organizing pneumonia. "
+            "Stop the drug. "
+            "△ Plumb."
+        )
+        do_not.append(
+            "Do not call this a pneumonia-alone. "
+            "Do not copy a cephalosporin recipe as lobby law. "
+            "Packet 433 still owns cephalosporin HP. "
+            "Packet 432 still owns cephalosporin PIE. "
+            "Packet 431 still owns cephalosporin "
+            "pancreatitis. "
+            "Packet 430 still owns cephalosporin DILI. "
+            "Packet 429 still owns cephalosporin PG. "
+            "Packet 428 still owns cephalosporin Sweet. "
+            "Packet 427 still owns cephalosporin EM. "
+            "Packet 426 still owns cephalosporin DILE. "
+            "Packet 425 still owns cephalosporin lichenoid. "
+            "Packet 424 still owns cephalosporin EBA. "
+            "Packet 423 still owns cephalosporin pemphigus. "
+            "Packet 422 still owns cephalosporin bullous "
+            "pemphigoid. "
+            "Packet 421 still owns cephalosporin linear IgA. "
+            "Packet 420 still owns cephalosporin vasculitis. "
+            "Packet 419 still owns cephalosporin drug fever. "
+            "Packet 418 still owns cephalosporin FDE. "
+            "Packet 416 still owns cephalosporin SJS/TEN. "
+            "Packet 391 still owns cephalosporin penicillin "
+            "cross-reactivity. "
+            "Bare cough without organizing pneumonia / "
+            "BOOP / COP language is not this loc. "
+            "Bare COP as coprophagia is not this loc. "
+            "Bare cephalexin without BOOP language is not "
+            "this loc. "
+            "HP, PIE, pancreatitis, DILI, PG, Sweet, EM, "
+            "DILE, lichenoid, pemphigus, pemphigoid, or "
+            "EBA without BOOP language is not this loc."
+        )
+        if spec == "cat":
+            do_next.append(
+                "Name feline cephalosporin-associated "
+                "organizing pneumonia. Not a "
+                "pneumonia-alone. Stop the drug. △ Plumb. "
+                "Packet 433 still owns HP. Do not copy a "
+                "cephalosporin table."
+            )
+        else:
+            do_next.append(
+                "Name canine cephalosporin-associated "
+                "organizing pneumonia. Not a "
+                "pneumonia-alone. Stop the drug. △ Plumb. "
+                "Packet 433 still owns HP. Do not copy a "
+                "cephalosporin table."
+            )
+        sources.append(
+            "Epler N Engl J Med 1985 PMID 3965933. Cordier "
+            "Chest 1989 PMID 2805873. Epler Clin Chest Med "
+            "2004 PMID 15062600. Cordier 2004 is COP "
+            "terminology, loc-fit. Temozolomide BOOP is "
+            "not this loc. Human chemistry is not canine "
+            "incidence. Do not harvest cephalosporin "
+            "mg/kg. Skip horse."
+        )
+        if DEX_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no DexSP, including for cephalosporin BOOP."
+            )
+        if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no NSAID, including for cephalosporin BOOP."
             )
 
     gastritis_named = spec in {"dog", "cat"} and GASTRITIS_DX_RE.search(text)
