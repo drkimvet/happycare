@@ -1624,6 +1624,37 @@ CEHBPEM_SIGN_RE = re.compile(
 # BP (blood pressure). Dogs and cats. Skip horse.
 # Jordon: BP sera contain antibodies specific for
 # the basement zone. △ Plumb.
+CEHPEMPH_RE = re.compile(
+    r"cephalexin|"
+    r"cefazolin|"
+    r"cefaclor|"
+    r"cefpodoxime|"
+    r"cefovecin|"
+    r"ceftriaxone",
+    re.I,
+)
+CEHPEMPH_SIGN_RE = re.compile(
+    r"pemphigus vulgaris|"
+    r"pemphigus foliaceus|"
+    r"\bpemphigus\b",
+    re.I,
+)
+# Packet 423: named cephalexin / cefazolin / cefaclor /
+# cefpodoxime / cefovecin / ceftriaxone plus pemphigus /
+# pemphigus vulgaris / pemphigus foliaceus only. Do
+# not fire cephalosporin bullous pemphigoid (422). Do
+# not fire cephalosporin linear IgA (421). Do not
+# fire cephalosporin vasculitis (420). Do not fire
+# cephalosporin drug fever (419). Do not fire
+# cephalosporin FDE (418). Do not fire cephalosporin
+# AGEP (417). Do not fire cephalosporin SJS/TEN
+# (416). Do not fire cephalosporin penicillin
+# cross-reactivity (391). Do not harvest a
+# cephalosporin mg/kg table. Do not fire on bare
+# cephalexin or bare blister. Do not fire on
+# pemphigoid. Dogs and cats. Skip horse. Beutner:
+# pemphigus sera contain antibodies to the epithelial
+# cell surface. △ Plumb.
 CPR_RE = re.compile(r"\b(cpr|cpa|arrest|asystole|pea|recover)\b", re.I)
 ANAPHYLAXIS_RE = re.compile(
     r"\banaphylax|\banaphyla|\ballergic shock\b|\bvaccine reaction\b|\bhymenoptera\b|"
@@ -8456,6 +8487,11 @@ def analyze(
         and CEHBPEM_RE.search(text)
         and CEHBPEM_SIGN_RE.search(text)
     )
+    steal_cehpemph_dx = (
+        spec in {"dog", "cat"}
+        and CEHPEMPH_RE.search(text)
+        and CEHPEMPH_SIGN_RE.search(text)
+    )
     if fuo_named and not (
         steal_ie
         or steal_bart
@@ -8680,6 +8716,7 @@ def analyze(
         or steal_cehvasc_dx
         or steal_cehlabd_dx
         or steal_cehbpem_dx
+        or steal_cehpemph_dx
     ):
         if spec == "cat":
             fuo_loc = (
@@ -25213,6 +25250,94 @@ def analyze(
         if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
             hard_stops.append(
                 "Azotemic: still no NSAID, including for cephalosporin bullous pemphigoid."
+            )
+
+    cehpemph_named = (
+        spec in {"dog", "cat"}
+        and CEHPEMPH_RE.search(text)
+        and CEHPEMPH_SIGN_RE.search(text)
+    )
+    if cehpemph_named:
+        if spec == "cat":
+            cehpemph_loc = (
+                "Feline cephalosporin-associated pemphigus. "
+                "Not an allergy-alone."
+            )
+        else:
+            cehpemph_loc = (
+                "Canine cephalosporin-associated pemphigus. "
+                "Not an allergy-alone."
+            )
+        localization = (
+            f"{localization} Also {cehpemph_loc}"
+            if localization
+            else cehpemph_loc
+        )
+        hard_stops.append(
+            "Do not send cephalosporin pemphigus home as a "
+            "simple blister. "
+            "Do not harvest a cephalosporin mg/kg table. "
+            "Beutner: pemphigus sera contain antibodies to "
+            "the epithelial cell surface. Stop the drug. "
+            "△ Plumb."
+        )
+        do_not.append(
+            "Do not call this an allergy-alone. "
+            "Do not copy a cephalosporin recipe as lobby law. "
+            "Packet 422 still owns cephalosporin bullous "
+            "pemphigoid. "
+            "Packet 421 still owns cephalosporin linear IgA. "
+            "Packet 420 still owns cephalosporin vasculitis. "
+            "Packet 419 still owns cephalosporin drug fever. "
+            "Packet 418 still owns cephalosporin FDE. "
+            "Packet 417 still owns cephalosporin AGEP. "
+            "Packet 416 still owns cephalosporin SJS/TEN. "
+            "Packet 391 still owns cephalosporin penicillin "
+            "cross-reactivity. "
+            "Bare blister without pemphigus / pemphigus "
+            "vulgaris / pemphigus foliaceus language is not "
+            "this loc. "
+            "Bare cephalexin without pemphigus language is "
+            "not this loc. "
+            "Pemphigoid without pemphigus language is not "
+            "this loc."
+        )
+        if spec == "cat":
+            do_next.append(
+                "Name feline cephalosporin-associated "
+                "pemphigus. Not an allergy-alone. Stop the "
+                "drug. △ Plumb. Packet 422 still owns bullous "
+                "pemphigoid. Do not copy a cephalosporin "
+                "table."
+            )
+        else:
+            do_next.append(
+                "Name canine cephalosporin-associated "
+                "pemphigus. Not an allergy-alone. Stop the "
+                "drug. △ Plumb. Packet 422 still owns bullous "
+                "pemphigoid. Packet 416 still owns SJS/TEN. "
+                "Do not copy a cephalosporin table."
+            )
+        sources.append(
+            "Beutner Proc Soc Exp Biol Med 1964 PMID "
+            "14233481. Brenner Clin Dermatol 1998 PMID "
+            "9642533. Wolf Dermatologica 1991 PMID 1884854. "
+            "Brenner Clin Dermatol 2011 PMID 21679874. Wolf "
+            "Int J Dermatol 1991 PMID 1828061 is cephalexin "
+            "PV, loc-fit. Ruocco 1992 is ceftriaxone-triggered "
+            "pemphigus, loc-fit. Ghaedi 2021 is recency, not "
+            "this loc. Penicillamine and thiols are the "
+            "classic inducing class, not this loc. Human "
+            "chemistry is not canine incidence. Do not harvest "
+            "cephalosporin mg/kg. Skip horse."
+        )
+        if DEX_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no DexSP, including for cephalosporin pemphigus."
+            )
+        if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no NSAID, including for cephalosporin pemphigus."
             )
 
     gastritis_named = spec in {"dog", "cat"} and GASTRITIS_DX_RE.search(text)

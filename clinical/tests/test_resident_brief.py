@@ -18104,6 +18104,141 @@ class ResidentBriefTests(unittest.TestCase):
         )
         self.assertIsNone(b["mg_per_kg"])
 
+    def test_canine_cehpemph_is_not_an_allergy_alone(self):
+        b = analyze("dog", "ceftriaxone, pemphigus")
+        loc = b["localization"].lower()
+        self.assertIn("canine cephalosporin-associated pemphigus", loc)
+        self.assertIn("not an allergy-alone", loc)
+        joined = " ".join(b["hard_stops"] + b["do_not"] + b["do_next"]).lower()
+        self.assertIn(
+            "do not send cephalosporin pemphigus home as a simple blister",
+            joined,
+        )
+        self.assertIn("cephalosporin mg/kg", joined)
+        self.assertNotIn(
+            "canine cephalosporin-associated bullous pemphigoid", loc
+        )
+        self.assertNotIn("canine cephalosporin-associated sjs/ten", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephalexin_pemphigus_vulgaris_fires_cehpemph(self):
+        b = analyze("dog", "cephalexin, pemphigus vulgaris")
+        loc = b["localization"].lower()
+        self.assertIn("canine cephalosporin-associated pemphigus", loc)
+        self.assertIn("not an allergy-alone", loc)
+        self.assertNotIn(
+            "canine cephalosporin-associated bullous pemphigoid", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cefazolin_pemphigus_foliaceus_fires_cehpemph(self):
+        b = analyze("dog", "cefazolin, pemphigus foliaceus")
+        loc = b["localization"].lower()
+        self.assertIn("canine cephalosporin-associated pemphigus", loc)
+        self.assertNotIn("canine cephalosporin-associated sjs/ten", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_feline_cefovecin_pemphigus_fires_cehpemph(self):
+        b = analyze("cat", "cefovecin, pemphigus")
+        loc = b["localization"].lower()
+        self.assertIn("feline cephalosporin-associated pemphigus", loc)
+        self.assertIn("not an allergy-alone", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehbpem_concatenates_with_cehpemph(self):
+        b = analyze("dog", "cephalexin, pemphigoid, pemphigus")
+        loc = b["localization"].lower()
+        self.assertIn(
+            "canine cephalosporin-associated bullous pemphigoid", loc
+        )
+        self.assertIn("canine cephalosporin-associated pemphigus", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehbpem_is_not_cehpemph(self):
+        b = analyze("dog", "cephalexin, pemphigoid")
+        loc = (b["localization"] or "").lower()
+        self.assertIn(
+            "canine cephalosporin-associated bullous pemphigoid", loc
+        )
+        self.assertNotIn("canine cephalosporin-associated pemphigus", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehlabd_is_not_cehpemph(self):
+        b = analyze("dog", "cephalexin, LABD")
+        loc = (b["localization"] or "").lower()
+        self.assertIn(
+            "canine cephalosporin-associated linear iga bullous dermatosis", loc
+        )
+        self.assertNotIn("canine cephalosporin-associated pemphigus", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehvasc_is_not_cehpemph(self):
+        b = analyze("dog", "cephalexin, vasculitis")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated vasculitis", loc)
+        self.assertNotIn("canine cephalosporin-associated pemphigus", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehfde_is_not_cehpemph(self):
+        b = analyze("dog", "cephalexin, FDE")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated fixed drug eruption", loc)
+        self.assertNotIn("canine cephalosporin-associated pemphigus", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehagep_is_not_cehpemph(self):
+        b = analyze("dog", "cephalexin, AGEP")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated agep", loc)
+        self.assertNotIn("canine cephalosporin-associated pemphigus", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehsjs_is_not_cehpemph(self):
+        b = analyze("dog", "cephalexin, SJS")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated sjs/ten", loc)
+        self.assertNotIn("canine cephalosporin-associated pemphigus", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehdress_is_not_cehpemph(self):
+        b = analyze("dog", "ceftriaxone, DRESS")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated dress", loc)
+        self.assertNotIn("canine cephalosporin-associated pemphigus", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephcross_is_not_cehpemph(self):
+        b = analyze("dog", "cephalexin, penicillin allergy")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin penicillin cross-reactivity", loc)
+        self.assertNotIn("canine cephalosporin-associated pemphigus", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_bare_cephalexin_is_not_cehpemph(self):
+        b = analyze("dog", "cephalexin")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin-associated pemphigus", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_bare_blister_is_not_cehpemph(self):
+        b = analyze("dog", "blister")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin-associated pemphigus", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephalexin_blister_is_not_cehpemph(self):
+        b = analyze("dog", "cephalexin, blister")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin-associated pemphigus", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_horse_is_not_cehpemph(self):
+        b = analyze("horse", "ceftriaxone, pemphigus")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin-associated pemphigus", loc)
+        self.assertNotIn("feline cephalosporin-associated pemphigus", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
     def test_pancreatitis_jaundice_concatenates_not_mucocele(self):
         b = analyze("dog", "pancreatitis, jaundice")
         loc = (b["localization"] or "").lower()

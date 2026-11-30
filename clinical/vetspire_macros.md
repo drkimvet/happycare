@@ -359,6 +359,7 @@ Suggested names are short so they show up after three letters.
 | `ddx-cehvasc` | Assessment | Canine cephalosporin-associated vasculitis / not an allergy-alone |
 | `ddx-cehlabd` | Assessment | Canine cephalosporin-associated linear IgA / not an allergy-alone |
 | `ddx-cehbpem` | Assessment | Canine cephalosporin-associated bullous pemphigoid / not an allergy-alone |
+| `ddx-cehpemph` | Assessment | Canine cephalosporin-associated pemphigus / not an allergy-alone |
 | `ddx-uti` | Assessment | Sporadic cystitis |
 | `ddx-rabbit` | Assessment | Rabbit not eating |
 | `dc-master` | Discharge | Generic ER home |
@@ -471,6 +472,7 @@ Suggested names are short so they show up after three letters.
 | `dc-cehvasc` | Discharge | After cephalosporin / vasculitis talk |
 | `dc-cehlabd` | Discharge | After cephalosporin / linear-IgA talk |
 | `dc-cehbpem` | Discharge | After cephalosporin / bullous-pemphigoid talk |
+| `dc-cehpemph` | Discharge | After cephalosporin / pemphigus talk |
 | `dc-ahds` | Discharge | AHDS / bloody diarrhea |
 | `dc-parvo` | Discharge | Parvo isolation / decline |
 | `dc-eclampsia` | Discharge | Eclampsia / nursing tetany |
@@ -5396,6 +5398,21 @@ DDX:
 Do not: harvest a cephalosporin mg/kg table. Call this an allergy-alone. Treat leftover cephalexin plus a blister as this loc. Treat 421 linear IgA as this loc.
 Do next: Name canine cephalosporin-associated bullous pemphigoid. Not an allergy-alone. Stop the drug. △ Plumb. Packet 421 still owns linear IgA. Do not copy a cephalosporin table.
 
+### `ddx-cehpemph`
+
+Cephalosporin-associated pemphigus — {{patient.name}}
+Canine cephalosporin-associated pemphigus [yes / not]. Not an allergy-alone [yes / not]. Stop the drug [ ]. Packet 422 cehbpem [ ]. Packet 421 cehlabd [ ]. Packet 416 cehsjs [ ]. Bare blister [ ]. Pemphigoid [ ]. Bare cephalexin [ ].
+
+DDX:
+1. Named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus pemphigus / pemphigus vulgaris / pemphigus foliaceus — **Canine cephalosporin-associated pemphigus. Not an allergy-alone**
+2. Beutner Proc Soc Exp Biol Med 1964 PMID 14233481: pemphigus sera contain antibodies to the epithelial cell surface. Stop the drug. △ Plumb
+3. Packet 422 owns cephalosporin bullous pemphigoid. Packet 421 owns cephalosporin linear IgA. Packet 420 owns cephalosporin vasculitis. Packet 419 owns cephalosporin drug fever. Packet 418 owns cephalosporin FDE. Packet 417 owns cephalosporin AGEP. Packet 416 owns cephalosporin SJS/TEN. Packet 391 owns penicillin cross-reactivity. Bare blister is not this loc. Pemphigoid is not this loc
+4. Do not harvest a cephalosporin table. Brenner 1998 is drug-induced pemphigus. Wolf 1991 is induced vs triggered. Wolf 1991 Int J Dermatol is cephalexin PV. Ghaedi 2021 is recency, not this loc
+5. Dog or cat can fire. Horse does not fire. Bare cephalexin or bare blister stays dark. Dual pemphigoid plus pemphigus concatenates 422 then this loc. Dual SJS stays 416. Do not copy a cephalosporin table
+
+Do not: harvest a cephalosporin mg/kg table. Call this an allergy-alone. Treat leftover cephalexin plus a blister as this loc. Treat 422 pemphigoid as this loc.
+Do next: Name canine cephalosporin-associated pemphigus. Not an allergy-alone. Stop the drug. △ Plumb. Packet 422 still owns bullous pemphigoid. Do not copy a cephalosporin table.
+
 ### `ddx-uti`
 
 Lower urinary — {{patient.name}}
@@ -6301,6 +6318,14 @@ Return now for spreading blisters, peeling skin, fever, collapse, or if {{patien
 ### `dc-cehbpem`
 
 {{patient.name}} had a blistering drug reaction around a cephalosporin antibiotic, in the bullous-pemphigoid family. That is not a simple blister night and leftover cephalexin is not the treatment.
+
+We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cephalexin, cefazolin, or ceftriaxone from home.
+
+Return now for spreading blisters, peeling skin, fever, collapse, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
+
+### `dc-cehpemph`
+
+{{patient.name}} had a blistering drug reaction around a cephalosporin antibiotic, in the pemphigus family. That is not a simple blister night and leftover cephalexin is not the treatment.
 
 We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cephalexin, cefazolin, or ceftriaxone from home.
 
