@@ -19,8 +19,8 @@ export function JazzHome() {
         <a className="btn" href="#/jazz/book">
           Open the book
         </a>{' '}
-        <a className="btn ghost" href="./when-one-note-moves-vol1.pdf">
-          Download the PDF
+        <a className="btn ghost" href="./book.html">
+          Open as a web page
         </a>
       </p>
       <p>

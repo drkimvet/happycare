@@ -1,5 +1,5 @@
 const JAZZ_ITEMS = [
-  { href: '#/jazz', label: 'Book' },
+  { href: '#/', label: 'Book' },
   { href: '#/jazz/cory', label: 'Cory' },
   { href: '#/jazz/compose', label: 'Song' },
   { href: '#/method', label: 'Method' },
@@ -31,16 +31,16 @@ export function isViolinChrome(path: string): boolean {
 
 function itemOn(href: string, path: string): boolean {
   const id = href.slice(1) || '/'
-  if (href === '#/jazz') {
+  if (href === '#/') {
     return (
       path === '/' ||
       path === '/jazz' ||
+      path === '/jazz/book' ||
       path.startsWith('/jazz/grammar') ||
       path.startsWith('/jazz/artist') ||
       path.startsWith('/jazz/v/') ||
       path === '/jazz/atlas' ||
-      path === '/jazz/jury' ||
-      path === '/jazz/book'
+      path === '/jazz/jury'
     )
   }
   if (href === '#/jazz/cory') return path.startsWith('/jazz/cory')

@@ -83,16 +83,12 @@ export function JazzBook() {
     <div className="book">
       <div className="book-toolbar no-print">
         <p>
-          This is the book. Print it, or save as PDF from the print dialog. It is not a video and not a
-          website tour.
+          This is the book. Open it here. Use Print, then Save as PDF on your phone or computer.
         </p>
         <div className="row">
           <button className="btn" type="button" onClick={() => window.print()}>
             Print this book
           </button>
-          <a className="btn" href="./when-one-note-moves-vol1.pdf">
-            Download the PDF
-          </a>
           <a className="btn ghost" href="#/jazz">
             Desk
           </a>

@@ -45,7 +45,7 @@ export default function App() {
   const artistMatch = path.match(/^\/jazz\/artist\/([a-z0-9-]+)$/)
   const volumeMatch = path.match(/^\/jazz\/v\/([a-z0-9-]+)$/)
 
-  let page = <JazzHome />
+  let page = <JazzBook />
   if (path === '/studio') page = <StudioHome />
   else if (path === '/method') page = <StudioMethod />
   else if (path === '/practice' || path === '/studio/practice') page = <Practice a4={a4} />
@@ -55,7 +55,7 @@ export default function App() {
   else if (path === '/piano') page = <PianoPage />
   else if (path === '/piano/breath') page = <PianoBreath />
   else if (path === '/jazz') page = <JazzHome />
-  else if (path === '/jazz/book') page = <JazzBook />
+  else if (path === '/' || path === '/jazz/book') page = <JazzBook />
   else if (path === '/jazz/cory/print') page = <JazzCory mode="print" />
   else if (path === '/jazz/cory') page = <JazzCory />
   else if (path === '/jazz/compose') page = <JazzCompose />
