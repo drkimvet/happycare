@@ -7492,3 +7492,39 @@ Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / 
 - Attending: If the query is only “lichen planus,” why does this gate stay dark?
 - Attending: Horse ceftriaxone plus lichenoid — fire or skip?
 - Attending: Cat plus cefazolin plus lichen planus-like — which locs fire, and why?
+
+## 426. Canine cephalosporin-associated drug-induced lupus (Hess NEJM 1988)
+
+No dedicated Plunkett cephalosporin-DILE chapter in the owned SA EM splits. Hess *N Engl J Med* 1988 PMID 3259288 (181 cites, RCR 8.01, University of Cincinnati — loc-fit: drugs and other agents can produce a lupus-like syndrome, drug-related lupus, distinct from idiopathic SLE). Yung/Richardson *Rheum Dis Clin North Am* 1994 PMID 7512273 (146 cites, RCR 3.92, University of Michigan — loc-fit: DILE review). Borchers/Keen/Gershwin *Ann N Y Acad Sci* 2007 PMID 17893983 (141 cites, RCR 4.19, University of California Davis — loc-fit: DILE review). Rubin *Toxicology* 2005 PMID 15767026 (122 cites, RCR 3.11, University of New Mexico — loc-fit: DILE is not typical drug hypersensitivity; recovers after the drug is stopped). Totoritis *N Engl J Med* 1988 PMID 3259287 (92 cites, RCR 3.16) is procainamide histone H2A-H2B DILE, not this loc. Uz *J Natl Med Assoc* 2007 PMID 17913119 (2 cites) is cefuroxime DILE, not this loc. Pretel 2014 PMID 23164669 is recency, not this loc. PubMed weight (NIH iCite 2026-11-30; citations / journal / affiliation, not recency): loc-fit chemistry is Hess 1988 plus Yung 1994 plus Borchers 2007 plus Rubin 2005. Do not overweight Uz 2007 cefuroxime recency. Hydralazine and procainamide are classic DILE agents, not this loc. Human chemistry is not canine incidence. Packet 425 still owns cephalosporin lichenoid. Packet 424 still owns cephalosporin EBA. Packet 423 still owns cephalosporin pemphigus. Packet 422 still owns cephalosporin bullous pemphigoid. Packet 421 still owns cephalosporin linear IgA. Packet 420 still owns cephalosporin vasculitis. Packet 419 still owns cephalosporin drug fever. Packet 418 still owns cephalosporin FDE. Packet 416 still owns cephalosporin SJS/TEN. Packet 391 still owns penicillin cross-reactivity. Do not harvest a cephalosporin mg/kg table as lobby law. Do not fire on bare cephalexin. Do not fire on bare lupus. Do not fire on SLE without drug-induced language. Do not fire on lichenoid, pemphigus, pemphigoid, or EBA. Do not fire cefuroxime or cefepime. Dogs and cats. Skip horse.
+
+Agree with Hess / Yung: **named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus drug-induced lupus / DILE / lupus-like is not an allergy-alone.** Stop the drug. Printed cephalosporin mg/kg stay on the page (`△ Plumb`).
+
+Night split: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus drug-induced lupus / DILE / lupus-like is canine (or feline) cephalosporin-associated drug-induced lupus; not an allergy-alone. Bare cephalexin stays dark. Bare lupus stays dark. Dual lichenoid plus DILE concatenates 425 then 426. Dual FDE stays 418. Horse does not fire.
+
+Book/public traps:
+
+- Do not harvest a cephalosporin mg/kg table.
+- Do not call this an allergy-alone.
+- Do not send cephalosporin DILE home as a simple rash.
+- Do not treat cephalosporin lichenoid (425) as this loc.
+- Do not treat cephalosporin EBA (424) as this loc.
+- Do not treat cephalosporin pemphigus (423) as this loc.
+- Do not treat cephalosporin bullous pemphigoid (422) as this loc.
+- Do not treat cephalosporin linear IgA (421) as this loc.
+- Do not treat cephalosporin vasculitis (420) as this loc.
+- Do not treat cephalosporin drug fever (419) as this loc.
+- Do not treat cephalosporin FDE (418) as this loc.
+- Do not treat cephalosporin SJS/TEN (416) as this loc.
+- Do not treat penicillin cross-reactivity (391) as this loc.
+- Do not treat bare lupus or SLE without drug-induced / DILE / lupus-like language as this loc.
+
+Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus drug-induced lupus / DILE / lupus-like → **Canine cephalosporin-associated drug-induced lupus. Not an allergy-alone.** Stop the drug. △ Plumb.
+
+가채점 (original; not official NAVLE/board):
+- NAVLE 1: Why is ceftriaxone plus DILE not a diphenhydramine-and-home night?
+- NAVLE 2: Why does cephalexin plus lupus without drug-induced language stay dark?
+- NAVLE 3: Dual-named “cephalexin, lichenoid, DILE” — which locs should fire, and why?
+- Oral: How do you tell the owner that leftover cephalexin is not the lupus plan without inventing a mg/kg table?
+- Attending: If the query is only “SLE,” why does this gate stay dark?
+- Attending: Horse ceftriaxone plus DILE — fire or skip?
+- Attending: Cat plus cefazolin plus lupus-like — which locs fire, and why?

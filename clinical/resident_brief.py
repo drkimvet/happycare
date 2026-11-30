@@ -1721,6 +1721,42 @@ CEHLICH_SIGN_RE = re.compile(
 # pemphigoid, or EBA. Dogs and cats. Skip horse.
 # Halevy: lichenoid drug eruptions can mimic
 # idiopathic lichen planus. △ Plumb.
+CEHDILE_RE = re.compile(
+    r"cephalexin|"
+    r"cefazolin|"
+    r"cefaclor|"
+    r"cefpodoxime|"
+    r"cefovecin|"
+    r"ceftriaxone",
+    re.I,
+)
+CEHDILE_SIGN_RE = re.compile(
+    r"drug-induced lupus|"
+    r"drug induced lupus|"
+    r"\bdile\b|"
+    r"lupus-like|"
+    r"lupus like",
+    re.I,
+)
+# Packet 426: named cephalexin / cefazolin / cefaclor /
+# cefpodoxime / cefovecin / ceftriaxone plus
+# drug-induced lupus / DILE / lupus-like only. Do
+# not fire cephalosporin lichenoid (425). Do not
+# fire cephalosporin EBA (424). Do not fire
+# cephalosporin pemphigus (423). Do not fire
+# cephalosporin bullous pemphigoid (422). Do not
+# fire cephalosporin linear IgA (421). Do not fire
+# cephalosporin vasculitis (420). Do not fire
+# cephalosporin drug fever (419). Do not fire
+# cephalosporin FDE (418). Do not fire cephalosporin
+# SJS/TEN (416). Do not fire cephalosporin penicillin
+# cross-reactivity (391). Do not harvest a
+# cephalosporin mg/kg table. Do not fire on bare
+# cephalexin or bare lupus. Do not fire on SLE
+# without drug-induced language. Do not fire on
+# lichenoid, pemphigus, pemphigoid, or EBA. Dogs
+# and cats. Skip horse. Hess: drugs can produce a
+# lupus-like syndrome. △ Plumb.
 CPR_RE = re.compile(r"\b(cpr|cpa|arrest|asystole|pea|recover)\b", re.I)
 ANAPHYLAXIS_RE = re.compile(
     r"\banaphylax|\banaphyla|\ballergic shock\b|\bvaccine reaction\b|\bhymenoptera\b|"
@@ -8568,6 +8604,11 @@ def analyze(
         and CEHLICH_RE.search(text)
         and CEHLICH_SIGN_RE.search(text)
     )
+    steal_cehdile_dx = (
+        spec in {"dog", "cat"}
+        and CEHDILE_RE.search(text)
+        and CEHDILE_SIGN_RE.search(text)
+    )
     if fuo_named and not (
         steal_ie
         or steal_bart
@@ -8795,6 +8836,7 @@ def analyze(
         or steal_cehpemph_dx
         or steal_ceheba_dx
         or steal_cehlich_dx
+        or steal_cehdile_dx
     ):
         if spec == "cat":
             fuo_loc = (
@@ -25594,6 +25636,96 @@ def analyze(
         if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
             hard_stops.append(
                 "Azotemic: still no NSAID, including for cephalosporin lichenoid."
+            )
+
+    cehdile_named = (
+        spec in {"dog", "cat"}
+        and CEHDILE_RE.search(text)
+        and CEHDILE_SIGN_RE.search(text)
+    )
+    if cehdile_named:
+        if spec == "cat":
+            cehdile_loc = (
+                "Feline cephalosporin-associated drug-induced "
+                "lupus. Not an allergy-alone."
+            )
+        else:
+            cehdile_loc = (
+                "Canine cephalosporin-associated drug-induced "
+                "lupus. Not an allergy-alone."
+            )
+        localization = (
+            f"{localization} Also {cehdile_loc}"
+            if localization
+            else cehdile_loc
+        )
+        hard_stops.append(
+            "Do not send cephalosporin DILE home as a simple "
+            "rash. "
+            "Do not harvest a cephalosporin mg/kg table. "
+            "Hess: drugs can produce a lupus-like syndrome. "
+            "Stop the drug. "
+            "△ Plumb."
+        )
+        do_not.append(
+            "Do not call this an allergy-alone. "
+            "Do not copy a cephalosporin recipe as lobby law. "
+            "Packet 425 still owns cephalosporin lichenoid. "
+            "Packet 424 still owns cephalosporin EBA. "
+            "Packet 423 still owns cephalosporin pemphigus. "
+            "Packet 422 still owns cephalosporin bullous "
+            "pemphigoid. "
+            "Packet 421 still owns cephalosporin linear IgA. "
+            "Packet 420 still owns cephalosporin vasculitis. "
+            "Packet 419 still owns cephalosporin drug fever. "
+            "Packet 418 still owns cephalosporin FDE. "
+            "Packet 416 still owns cephalosporin SJS/TEN. "
+            "Packet 391 still owns cephalosporin penicillin "
+            "cross-reactivity. "
+            "Bare lupus without drug-induced lupus / DILE / "
+            "lupus-like language is not this loc. "
+            "Bare SLE without drug-induced language is not "
+            "this loc. "
+            "Bare cephalexin without DILE language is not "
+            "this loc. "
+            "Lichenoid, pemphigus, pemphigoid, or EBA "
+            "without DILE language is not this loc."
+        )
+        if spec == "cat":
+            do_next.append(
+                "Name feline cephalosporin-associated "
+                "drug-induced lupus. Not an allergy-alone. "
+                "Stop the drug. △ Plumb. Packet 425 still "
+                "owns lichenoid. Do not copy a cephalosporin "
+                "table."
+            )
+        else:
+            do_next.append(
+                "Name canine cephalosporin-associated "
+                "drug-induced lupus. Not an allergy-alone. "
+                "Stop the drug. △ Plumb. Packet 425 still "
+                "owns lichenoid. Packet 418 still owns FDE. "
+                "Do not copy a cephalosporin table."
+            )
+        sources.append(
+            "Hess N Engl J Med 1988 PMID 3259288. Yung Rheum "
+            "Dis Clin North Am 1994 PMID 7512273. Borchers "
+            "Ann N Y Acad Sci 2007 PMID 17893983. Rubin "
+            "Toxicology 2005 PMID 15767026. Totoritis 1988 is "
+            "procainamide histone DILE, not this loc. Uz 2007 "
+            "is cefuroxime DILE, not this loc. Hydralazine "
+            "and procainamide are classic DILE agents, not "
+            "this loc. Human chemistry is not canine "
+            "incidence. Do not harvest cephalosporin mg/kg. "
+            "Skip horse."
+        )
+        if DEX_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no DexSP, including for cephalosporin DILE."
+            )
+        if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no NSAID, including for cephalosporin DILE."
             )
 
     gastritis_named = spec in {"dog", "cat"} and GASTRITIS_DX_RE.search(text)
