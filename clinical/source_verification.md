@@ -7528,3 +7528,41 @@ Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / 
 - Attending: If the query is only “SLE,” why does this gate stay dark?
 - Attending: Horse ceftriaxone plus DILE — fire or skip?
 - Attending: Cat plus cefazolin plus lupus-like — which locs fire, and why?
+
+## 427. Canine cephalosporin-associated erythema multiforme (Bastuji-Garin Arch Dermatol 1993)
+
+No dedicated Plunkett cephalosporin-EM chapter in the owned SA EM splits. Bastuji-Garin/Rzany/Stern/Shear/Naldi/Roujeau *Arch Dermatol* 1993 PMID 8420497 (1072 cites, RCR 40.80, Department of Dermatology, Henri-Mondor Hospital / University of Paris XII, Créteil — loc-fit: clinical classification separates bullous erythema multiforme from Stevens-Johnson syndrome and toxic epidermal necrolysis). Huff/Weston/Tonnesen *J Am Acad Dermatol* 1983 PMID 6345608 (396 cites, RCR 22.44, University of Colorado School of Medicine — loc-fit: EM diagnostic criteria; HSV for EM minor, drugs may associate with EM major). Assier/Bastuji-Garin/Revuz/Roujeau *Arch Dermatol* 1995 PMID 7741539 (188 cites, RCR 9.14, Henri-Mondor / Paris XII — loc-fit: EM with mucous membrane involvement is not SJS; distinct causes). Léauté-Labrèze *Arch Dis Child* 2000 PMID 10999875 (146 cites, RCR 6.05) is EM vs SJS classification, loc-fit. PubMed weight (NIH iCite 2026-11-30; citations / journal / affiliation, not recency): loc-fit chemistry is Bastuji-Garin 1993 plus Huff 1983 plus Assier 1995 plus Léauté-Labrèze 2000. Do not overweight 2021/2023 ceftriaxone EM recency. HSV is classic EM minor, not this loc. Cephalexin SJS (Murray 1992 PMID 1421644) is 416, not this loc. Human chemistry is not canine incidence. Packet 426 still owns cephalosporin DILE. Packet 425 still owns cephalosporin lichenoid. Packet 424 still owns cephalosporin EBA. Packet 423 still owns cephalosporin pemphigus. Packet 422 still owns cephalosporin bullous pemphigoid. Packet 421 still owns cephalosporin linear IgA. Packet 420 still owns cephalosporin vasculitis. Packet 419 still owns cephalosporin drug fever. Packet 418 still owns cephalosporin FDE. Packet 416 still owns cephalosporin SJS/TEN. Packet 391 still owns penicillin cross-reactivity. Do not harvest a cephalosporin mg/kg table as lobby law. Do not fire on bare cephalexin. Do not fire on bare rash. Do not fire `\bEM\b` as emergency. Do not fire on DILE, lichenoid, pemphigus, pemphigoid, or EBA. Dogs and cats. Skip horse.
+
+Agree with Bastuji-Garin / Assier: **named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus erythema multiforme / EM is not an SJS/TEN-alone.** Stop the drug. Printed cephalosporin mg/kg stay on the page (`△ Plumb`).
+
+Night split: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus erythema multiforme / EM is canine (or feline) cephalosporin-associated erythema multiforme; not an SJS/TEN-alone. Bare cephalexin stays dark. Bare rash stays dark. Bare emergency stays dark. Dual SJS plus EM concatenates 416 then 427. Dual DILE stays 426. Horse does not fire.
+
+Book/public traps:
+
+- Do not harvest a cephalosporin mg/kg table.
+- Do not call this an SJS/TEN-alone.
+- Do not dump cephalosporin EM into SJS/TEN.
+- Do not send cephalosporin EM home as a simple rash.
+- Do not treat cephalosporin DILE (426) as this loc.
+- Do not treat cephalosporin lichenoid (425) as this loc.
+- Do not treat cephalosporin EBA (424) as this loc.
+- Do not treat cephalosporin pemphigus (423) as this loc.
+- Do not treat cephalosporin bullous pemphigoid (422) as this loc.
+- Do not treat cephalosporin linear IgA (421) as this loc.
+- Do not treat cephalosporin vasculitis (420) as this loc.
+- Do not treat cephalosporin drug fever (419) as this loc.
+- Do not treat cephalosporin FDE (418) as this loc.
+- Do not treat cephalosporin SJS/TEN (416) as this loc.
+- Do not treat penicillin cross-reactivity (391) as this loc.
+- Do not treat emergency without erythema multiforme language as this loc.
+
+Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus erythema multiforme / EM → **Canine cephalosporin-associated erythema multiforme. Not an SJS/TEN-alone.** Stop the drug. △ Plumb.
+
+가채점 (original; not official NAVLE/board):
+- NAVLE 1: Why is ceftriaxone plus erythema multiforme not an SJS/TEN-alone night?
+- NAVLE 2: Why does cephalexin plus emergency without erythema multiforme language stay dark?
+- NAVLE 3: Dual-named “cephalexin, SJS, erythema multiforme” — which locs should fire, and why?
+- Oral: How do you tell the owner that leftover cephalexin is not the target-lesion plan without inventing a mg/kg table?
+- Attending: If the query is only “rash,” why does this gate stay dark?
+- Attending: Horse ceftriaxone plus EM — fire or skip?
+- Attending: Cat plus cefazolin plus erythema multiforme — which locs fire, and why?

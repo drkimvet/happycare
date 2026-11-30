@@ -18713,6 +18713,175 @@ class ResidentBriefTests(unittest.TestCase):
         )
         self.assertIsNone(b["mg_per_kg"])
 
+    def test_canine_cehem_is_not_an_sjs_ten_alone(self):
+        b = analyze("dog", "ceftriaxone, erythema multiforme")
+        loc = b["localization"].lower()
+        self.assertIn(
+            "canine cephalosporin-associated erythema multiforme", loc
+        )
+        self.assertIn("not an sjs/ten-alone", loc)
+        joined = " ".join(b["hard_stops"] + b["do_not"] + b["do_next"]).lower()
+        self.assertIn(
+            "do not dump cephalosporin em into sjs/ten",
+            joined,
+        )
+        self.assertIn("cephalosporin mg/kg", joined)
+        self.assertNotIn("canine cephalosporin-associated sjs/ten", loc)
+        self.assertNotIn(
+            "canine cephalosporin-associated drug-induced lupus", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephalexin_em_fires_cehem(self):
+        b = analyze("dog", "cephalexin, EM")
+        loc = b["localization"].lower()
+        self.assertIn(
+            "canine cephalosporin-associated erythema multiforme", loc
+        )
+        self.assertIn("not an sjs/ten-alone", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cefazolin_erythema_multiforme_fires_cehem(self):
+        b = analyze("dog", "cefazolin, erythema multiforme")
+        loc = b["localization"].lower()
+        self.assertIn(
+            "canine cephalosporin-associated erythema multiforme", loc
+        )
+        self.assertNotIn("canine cephalosporin-associated sjs/ten", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_feline_cefovecin_em_fires_cehem(self):
+        b = analyze("cat", "cefovecin, EM")
+        loc = b["localization"].lower()
+        self.assertIn(
+            "feline cephalosporin-associated erythema multiforme", loc
+        )
+        self.assertIn("not an sjs/ten-alone", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehsjs_concatenates_with_cehem(self):
+        b = analyze("dog", "cephalexin, SJS, erythema multiforme")
+        loc = b["localization"].lower()
+        self.assertIn("canine cephalosporin-associated sjs/ten", loc)
+        self.assertIn(
+            "canine cephalosporin-associated erythema multiforme", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehsjs_is_not_cehem(self):
+        b = analyze("dog", "cephalexin, SJS")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated sjs/ten", loc)
+        self.assertNotIn(
+            "canine cephalosporin-associated erythema multiforme", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehdile_is_not_cehem(self):
+        b = analyze("dog", "cephalexin, DILE")
+        loc = (b["localization"] or "").lower()
+        self.assertIn(
+            "canine cephalosporin-associated drug-induced lupus", loc
+        )
+        self.assertNotIn(
+            "canine cephalosporin-associated erythema multiforme", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehlich_is_not_cehem(self):
+        b = analyze("dog", "cephalexin, lichenoid")
+        loc = (b["localization"] or "").lower()
+        self.assertIn(
+            "canine cephalosporin-associated lichenoid drug eruption", loc
+        )
+        self.assertNotIn(
+            "canine cephalosporin-associated erythema multiforme", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_ceheba_is_not_cehem(self):
+        b = analyze("dog", "cephalexin, EBA")
+        loc = (b["localization"] or "").lower()
+        self.assertIn(
+            "canine cephalosporin-associated epidermolysis bullosa acquisita", loc
+        )
+        self.assertNotIn(
+            "canine cephalosporin-associated erythema multiforme", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehpemph_is_not_cehem(self):
+        b = analyze("dog", "cephalexin, pemphigus")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated pemphigus", loc)
+        self.assertNotIn(
+            "canine cephalosporin-associated erythema multiforme", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehbpem_is_not_cehem(self):
+        b = analyze("dog", "cephalexin, pemphigoid")
+        loc = (b["localization"] or "").lower()
+        self.assertIn(
+            "canine cephalosporin-associated bullous pemphigoid", loc
+        )
+        self.assertNotIn(
+            "canine cephalosporin-associated erythema multiforme", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephcross_is_not_cehem(self):
+        b = analyze("dog", "cephalexin, penicillin allergy")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin penicillin cross-reactivity", loc)
+        self.assertNotIn(
+            "canine cephalosporin-associated erythema multiforme", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_bare_cephalexin_is_not_cehem(self):
+        b = analyze("dog", "cephalexin")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn(
+            "canine cephalosporin-associated erythema multiforme", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_bare_rash_is_not_cehem(self):
+        b = analyze("dog", "rash")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn(
+            "canine cephalosporin-associated erythema multiforme", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephalexin_rash_is_not_cehem(self):
+        b = analyze("dog", "cephalexin, rash")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn(
+            "canine cephalosporin-associated erythema multiforme", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephalexin_emergency_is_not_cehem(self):
+        b = analyze("dog", "cephalexin, emergency")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn(
+            "canine cephalosporin-associated erythema multiforme", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_horse_is_not_cehem(self):
+        b = analyze("horse", "ceftriaxone, erythema multiforme")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn(
+            "canine cephalosporin-associated erythema multiforme", loc
+        )
+        self.assertNotIn(
+            "feline cephalosporin-associated erythema multiforme", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
     def test_pancreatitis_jaundice_concatenates_not_mucocele(self):
         b = analyze("dog", "pancreatitis, jaundice")
         loc = (b["localization"] or "").lower()
