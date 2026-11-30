@@ -18239,6 +18239,153 @@ class ResidentBriefTests(unittest.TestCase):
         self.assertNotIn("feline cephalosporin-associated pemphigus", loc)
         self.assertIsNone(b["mg_per_kg"])
 
+    def test_canine_ceheba_is_not_an_allergy_alone(self):
+        b = analyze("dog", "ceftriaxone, EBA")
+        loc = b["localization"].lower()
+        self.assertIn(
+            "canine cephalosporin-associated epidermolysis bullosa acquisita", loc
+        )
+        self.assertIn("not an allergy-alone", loc)
+        joined = " ".join(b["hard_stops"] + b["do_not"] + b["do_next"]).lower()
+        self.assertIn(
+            "do not send cephalosporin eba home as a simple blister",
+            joined,
+        )
+        self.assertIn("cephalosporin mg/kg", joined)
+        self.assertNotIn("canine cephalosporin-associated pemphigus", loc)
+        self.assertNotIn(
+            "canine cephalosporin-associated bullous pemphigoid", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephalexin_epidermolysis_bullosa_acquisita_fires_ceheba(self):
+        b = analyze("dog", "cephalexin, epidermolysis bullosa acquisita")
+        loc = b["localization"].lower()
+        self.assertIn(
+            "canine cephalosporin-associated epidermolysis bullosa acquisita", loc
+        )
+        self.assertIn("not an allergy-alone", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cefazolin_acquired_epidermolysis_bullosa_fires_ceheba(self):
+        b = analyze("dog", "cefazolin, acquired epidermolysis bullosa")
+        loc = b["localization"].lower()
+        self.assertIn(
+            "canine cephalosporin-associated epidermolysis bullosa acquisita", loc
+        )
+        self.assertNotIn("canine cephalosporin-associated sjs/ten", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_feline_cefovecin_eba_fires_ceheba(self):
+        b = analyze("cat", "cefovecin, EBA")
+        loc = b["localization"].lower()
+        self.assertIn(
+            "feline cephalosporin-associated epidermolysis bullosa acquisita", loc
+        )
+        self.assertIn("not an allergy-alone", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehpemph_concatenates_with_ceheba(self):
+        b = analyze("dog", "cephalexin, pemphigus, EBA")
+        loc = b["localization"].lower()
+        self.assertIn("canine cephalosporin-associated pemphigus", loc)
+        self.assertIn(
+            "canine cephalosporin-associated epidermolysis bullosa acquisita", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehpemph_is_not_ceheba(self):
+        b = analyze("dog", "cephalexin, pemphigus")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated pemphigus", loc)
+        self.assertNotIn(
+            "canine cephalosporin-associated epidermolysis bullosa acquisita", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehbpem_is_not_ceheba(self):
+        b = analyze("dog", "cephalexin, pemphigoid")
+        loc = (b["localization"] or "").lower()
+        self.assertIn(
+            "canine cephalosporin-associated bullous pemphigoid", loc
+        )
+        self.assertNotIn(
+            "canine cephalosporin-associated epidermolysis bullosa acquisita", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehlabd_is_not_ceheba(self):
+        b = analyze("dog", "cephalexin, LABD")
+        loc = (b["localization"] or "").lower()
+        self.assertIn(
+            "canine cephalosporin-associated linear iga bullous dermatosis", loc
+        )
+        self.assertNotIn(
+            "canine cephalosporin-associated epidermolysis bullosa acquisita", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehsjs_is_not_ceheba(self):
+        b = analyze("dog", "cephalexin, SJS")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated sjs/ten", loc)
+        self.assertNotIn(
+            "canine cephalosporin-associated epidermolysis bullosa acquisita", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephcross_is_not_ceheba(self):
+        b = analyze("dog", "cephalexin, penicillin allergy")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin penicillin cross-reactivity", loc)
+        self.assertNotIn(
+            "canine cephalosporin-associated epidermolysis bullosa acquisita", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_bare_cephalexin_is_not_ceheba(self):
+        b = analyze("dog", "cephalexin")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn(
+            "canine cephalosporin-associated epidermolysis bullosa acquisita", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_bare_blister_is_not_ceheba(self):
+        b = analyze("dog", "blister")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn(
+            "canine cephalosporin-associated epidermolysis bullosa acquisita", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephalexin_blister_is_not_ceheba(self):
+        b = analyze("dog", "cephalexin, blister")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn(
+            "canine cephalosporin-associated epidermolysis bullosa acquisita", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephalexin_epidermolysis_bullosa_is_not_ceheba(self):
+        b = analyze("dog", "cephalexin, epidermolysis bullosa")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn(
+            "canine cephalosporin-associated epidermolysis bullosa acquisita", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_horse_is_not_ceheba(self):
+        b = analyze("horse", "ceftriaxone, EBA")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn(
+            "canine cephalosporin-associated epidermolysis bullosa acquisita", loc
+        )
+        self.assertNotIn(
+            "feline cephalosporin-associated epidermolysis bullosa acquisita", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
     def test_pancreatitis_jaundice_concatenates_not_mucocele(self):
         b = analyze("dog", "pancreatitis, jaundice")
         loc = (b["localization"] or "").lower()

@@ -7420,3 +7420,39 @@ Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / 
 - Attending: If the query is only “pemphigoid,” why does this gate stay dark?
 - Attending: Horse ceftriaxone plus pemphigus — fire or skip?
 - Attending: Cat plus cefazolin plus pemphigus vulgaris — which locs fire, and why?
+
+## 424. Canine cephalosporin-associated epidermolysis bullosa acquisita (Woodley NEJM 1984)
+
+No dedicated Plunkett cephalosporin-EBA chapter in the owned SA EM splits. Woodley/Briggaman/O'Keefe *N Engl J Med* 1984 PMID 6369131 (416 cites, RCR 14.07, University of North Carolina Chapel Hill — loc-fit: identification of the skin basement-membrane autoantigen in EBA). Gammon/Briggaman/Inman *J Invest Dermatol* 1984 PMID 6363567 (457 cites, RCR 20.48, UNC Chapel Hill — loc-fit: salt-split IIF distinguishes anti-lamina lucida from anti-sublamina densa BMZ antibodies). Roenigk/Ryan/Bergfeld *Arch Dermatol* 1971 PMID 4321800 (211 cites, RCR 7.14 — loc-fit: EBA is adult-onset nonhereditary blistering, not congenital dystrophic EB). Gammon/Briggaman/Woodley *J Am Acad Dermatol* 1984 PMID 6392361 (198 cites, RCR 9.18, UNC Chapel Hill — loc-fit: EBA as a pemphigoid-like disease). Gammon *J Am Acad Dermatol* 1990 PMID 2180996 (133 cites, RCR 5.80) is salt-split DIF dermal vs epidermal, loc-fit. Gupta/Woodley/Chen *Clin Dermatol* 2012 PMID 22137228 (113 cites, RCR 4.67) is an EBA review, loc-fit. Delbaldo *J Am Acad Dermatol* 2002 PMID 12004302 is vancomycin EBA with type VII antibodies, not this loc. Pathak 2026 pharmacovigilance is recency, not this loc. PubMed weight (NIH iCite 2026-11-29; citations / journal / affiliation, not recency): loc-fit chemistry is Woodley 1984 plus Gammon 1984 JID plus Roenigk 1971 plus Gammon 1984 JAAD. Do not overweight 2026 recency. Vancomycin is the classic drug-induced EBA agent, not this loc. Human chemistry is not canine incidence. Packet 423 still owns cephalosporin pemphigus. Packet 422 still owns cephalosporin bullous pemphigoid. Packet 421 still owns cephalosporin linear IgA. Packet 420 still owns cephalosporin vasculitis. Packet 419 still owns cephalosporin drug fever. Packet 418 still owns cephalosporin FDE. Packet 416 still owns cephalosporin SJS/TEN. Packet 391 still owns penicillin cross-reactivity. Do not harvest a cephalosporin mg/kg table as lobby law. Do not fire on bare cephalexin. Do not fire on bare blister. Do not fire on pemphigus or pemphigoid. Do not fire congenital epidermolysis bullosa without acquisita / EBA. Do not fire cefotetan. Dogs and cats. Skip horse.
+
+Agree with Woodley / Gammon / Roenigk: **named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus epidermolysis bullosa acquisita / EBA / acquired epidermolysis bullosa is not an allergy-alone.** Stop the drug. Printed cephalosporin mg/kg stay on the page (`△ Plumb`).
+
+Night split: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus epidermolysis bullosa acquisita / EBA / acquired epidermolysis bullosa is canine (or feline) cephalosporin-associated epidermolysis bullosa acquisita; not an allergy-alone. Bare cephalexin stays dark. Bare blister stays dark. Dual pemphigus plus EBA concatenates 423 then 424. Dual pemphigoid stays 422. Dual SJS stays 416. Horse does not fire.
+
+Book/public traps:
+
+- Do not harvest a cephalosporin mg/kg table.
+- Do not call this an allergy-alone.
+- Do not send cephalosporin EBA home as a simple blister.
+- Do not treat cephalosporin pemphigus (423) as this loc.
+- Do not treat cephalosporin bullous pemphigoid (422) as this loc.
+- Do not treat cephalosporin linear IgA (421) as this loc.
+- Do not treat cephalosporin vasculitis (420) as this loc.
+- Do not treat cephalosporin drug fever (419) as this loc.
+- Do not treat cephalosporin FDE (418) as this loc.
+- Do not treat cephalosporin SJS/TEN (416) as this loc.
+- Do not treat penicillin cross-reactivity (391) as this loc.
+- Do not treat vancomycin EBA as this loc.
+- Do not treat congenital epidermolysis bullosa without acquisita as this loc.
+- Do not treat blister without EBA language as this loc.
+
+Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus epidermolysis bullosa acquisita / EBA / acquired epidermolysis bullosa → **Canine cephalosporin-associated epidermolysis bullosa acquisita. Not an allergy-alone.** Stop the drug. △ Plumb.
+
+가채점 (original; not official NAVLE/board):
+- NAVLE 1: Why is ceftriaxone plus EBA not a diphenhydramine-and-home night?
+- NAVLE 2: Why does cephalexin plus blister without EBA language stay dark?
+- NAVLE 3: Dual-named “cephalexin, pemphigus, EBA” — which locs should fire, and why?
+- Oral: How do you tell the owner that leftover cephalexin is not the blister plan without inventing a mg/kg table?
+- Attending: If the query is only “epidermolysis bullosa,” why does this gate stay dark?
+- Attending: Horse ceftriaxone plus EBA — fire or skip?
+- Attending: Cat plus cefazolin plus acquired epidermolysis bullosa — which locs fire, and why?

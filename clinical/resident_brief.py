@@ -1655,6 +1655,39 @@ CEHPEMPH_SIGN_RE = re.compile(
 # pemphigoid. Dogs and cats. Skip horse. Beutner:
 # pemphigus sera contain antibodies to the epithelial
 # cell surface. △ Plumb.
+CEHEBA_RE = re.compile(
+    r"cephalexin|"
+    r"cefazolin|"
+    r"cefaclor|"
+    r"cefpodoxime|"
+    r"cefovecin|"
+    r"ceftriaxone",
+    re.I,
+)
+CEHEBA_SIGN_RE = re.compile(
+    r"epidermolysis bullosa acquisita|"
+    r"acquired epidermolysis bullosa|"
+    r"\beba\b",
+    re.I,
+)
+# Packet 424: named cephalexin / cefazolin / cefaclor /
+# cefpodoxime / cefovecin / ceftriaxone plus
+# epidermolysis bullosa acquisita / EBA / acquired
+# epidermolysis bullosa only. Do not fire
+# cephalosporin pemphigus (423). Do not fire
+# cephalosporin bullous pemphigoid (422). Do not
+# fire cephalosporin linear IgA (421). Do not fire
+# cephalosporin vasculitis (420). Do not fire
+# cephalosporin drug fever (419). Do not fire
+# cephalosporin FDE (418). Do not fire cephalosporin
+# SJS/TEN (416). Do not fire cephalosporin penicillin
+# cross-reactivity (391). Do not harvest a
+# cephalosporin mg/kg table. Do not fire on bare
+# cephalexin or bare blister. Do not fire on
+# pemphigus or pemphigoid. Do not fire congenital
+# epidermolysis bullosa without acquisita / EBA.
+# Dogs and cats. Skip horse. Woodley: EBA antigen is
+# the skin basement-membrane autoantigen. △ Plumb.
 CPR_RE = re.compile(r"\b(cpr|cpa|arrest|asystole|pea|recover)\b", re.I)
 ANAPHYLAXIS_RE = re.compile(
     r"\banaphylax|\banaphyla|\ballergic shock\b|\bvaccine reaction\b|\bhymenoptera\b|"
@@ -8492,6 +8525,11 @@ def analyze(
         and CEHPEMPH_RE.search(text)
         and CEHPEMPH_SIGN_RE.search(text)
     )
+    steal_ceheba_dx = (
+        spec in {"dog", "cat"}
+        and CEHEBA_RE.search(text)
+        and CEHEBA_SIGN_RE.search(text)
+    )
     if fuo_named and not (
         steal_ie
         or steal_bart
@@ -8717,6 +8755,7 @@ def analyze(
         or steal_cehlabd_dx
         or steal_cehbpem_dx
         or steal_cehpemph_dx
+        or steal_ceheba_dx
     ):
         if spec == "cat":
             fuo_loc = (
@@ -25338,6 +25377,95 @@ def analyze(
         if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
             hard_stops.append(
                 "Azotemic: still no NSAID, including for cephalosporin pemphigus."
+            )
+
+    ceheba_named = (
+        spec in {"dog", "cat"}
+        and CEHEBA_RE.search(text)
+        and CEHEBA_SIGN_RE.search(text)
+    )
+    if ceheba_named:
+        if spec == "cat":
+            ceheba_loc = (
+                "Feline cephalosporin-associated epidermolysis "
+                "bullosa acquisita. Not an allergy-alone."
+            )
+        else:
+            ceheba_loc = (
+                "Canine cephalosporin-associated epidermolysis "
+                "bullosa acquisita. Not an allergy-alone."
+            )
+        localization = (
+            f"{localization} Also {ceheba_loc}"
+            if localization
+            else ceheba_loc
+        )
+        hard_stops.append(
+            "Do not send cephalosporin EBA home as a simple "
+            "blister. "
+            "Do not harvest a cephalosporin mg/kg table. "
+            "Woodley: EBA antigen is the skin "
+            "basement-membrane autoantigen. Stop the drug. "
+            "△ Plumb."
+        )
+        do_not.append(
+            "Do not call this an allergy-alone. "
+            "Do not copy a cephalosporin recipe as lobby law. "
+            "Packet 423 still owns cephalosporin pemphigus. "
+            "Packet 422 still owns cephalosporin bullous "
+            "pemphigoid. "
+            "Packet 421 still owns cephalosporin linear IgA. "
+            "Packet 420 still owns cephalosporin vasculitis. "
+            "Packet 419 still owns cephalosporin drug fever. "
+            "Packet 418 still owns cephalosporin FDE. "
+            "Packet 416 still owns cephalosporin SJS/TEN. "
+            "Packet 391 still owns cephalosporin penicillin "
+            "cross-reactivity. "
+            "Bare blister without epidermolysis bullosa "
+            "acquisita / EBA / acquired epidermolysis bullosa "
+            "language is not this loc. "
+            "Bare cephalexin without EBA language is not this "
+            "loc. "
+            "Congenital epidermolysis bullosa without "
+            "acquisita / EBA language is not this loc. "
+            "Pemphigus or pemphigoid without EBA language is "
+            "not this loc."
+        )
+        if spec == "cat":
+            do_next.append(
+                "Name feline cephalosporin-associated "
+                "epidermolysis bullosa acquisita. Not an "
+                "allergy-alone. Stop the drug. △ Plumb. "
+                "Packet 423 still owns pemphigus. Do not copy "
+                "a cephalosporin table."
+            )
+        else:
+            do_next.append(
+                "Name canine cephalosporin-associated "
+                "epidermolysis bullosa acquisita. Not an "
+                "allergy-alone. Stop the drug. △ Plumb. "
+                "Packet 423 still owns pemphigus. Packet 422 "
+                "still owns bullous pemphigoid. Do not copy a "
+                "cephalosporin table."
+            )
+        sources.append(
+            "Woodley N Engl J Med 1984 PMID 6369131. Gammon J "
+            "Invest Dermatol 1984 PMID 6363567. Roenigk Arch "
+            "Dermatol 1971 PMID 4321800. Gammon J Am Acad "
+            "Dermatol 1984 PMID 6392361. Delbaldo 2002 is "
+            "vancomycin EBA, not this loc. Pathak 2026 is "
+            "recency, not this loc. Vancomycin is the classic "
+            "drug-induced EBA agent, not this loc. Human "
+            "chemistry is not canine incidence. Do not harvest "
+            "cephalosporin mg/kg. Skip horse."
+        )
+        if DEX_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no DexSP, including for cephalosporin EBA."
+            )
+        if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no NSAID, including for cephalosporin EBA."
             )
 
     gastritis_named = spec in {"dog", "cat"} and GASTRITIS_DX_RE.search(text)
