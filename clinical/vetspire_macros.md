@@ -361,6 +361,7 @@ Suggested names are short so they show up after three letters.
 | `ddx-cehbpem` | Assessment | Canine cephalosporin-associated bullous pemphigoid / not an allergy-alone |
 | `ddx-cehpemph` | Assessment | Canine cephalosporin-associated pemphigus / not an allergy-alone |
 | `ddx-ceheba` | Assessment | Canine cephalosporin-associated EBA / not an allergy-alone |
+| `ddx-cehlich` | Assessment | Canine cephalosporin-associated lichenoid / not an allergy-alone |
 | `ddx-uti` | Assessment | Sporadic cystitis |
 | `ddx-rabbit` | Assessment | Rabbit not eating |
 | `dc-master` | Discharge | Generic ER home |
@@ -475,6 +476,7 @@ Suggested names are short so they show up after three letters.
 | `dc-cehbpem` | Discharge | After cephalosporin / bullous-pemphigoid talk |
 | `dc-cehpemph` | Discharge | After cephalosporin / pemphigus talk |
 | `dc-ceheba` | Discharge | After cephalosporin / EBA talk |
+| `dc-cehlich` | Discharge | After cephalosporin / lichenoid talk |
 | `dc-ahds` | Discharge | AHDS / bloody diarrhea |
 | `dc-parvo` | Discharge | Parvo isolation / decline |
 | `dc-eclampsia` | Discharge | Eclampsia / nursing tetany |
@@ -5430,6 +5432,21 @@ DDX:
 Do not: harvest a cephalosporin mg/kg table. Call this an allergy-alone. Treat leftover cephalexin plus a blister as this loc. Treat 423 pemphigus as this loc.
 Do next: Name canine cephalosporin-associated epidermolysis bullosa acquisita. Not an allergy-alone. Stop the drug. △ Plumb. Packet 423 still owns pemphigus. Do not copy a cephalosporin table.
 
+### `ddx-cehlich`
+
+Cephalosporin-associated lichenoid — {{patient.name}}
+Canine cephalosporin-associated lichenoid drug eruption [yes / not]. Not an allergy-alone [yes / not]. Stop the drug [ ]. Packet 424 ceheba [ ]. Packet 418 cehfde [ ]. Packet 416 cehsjs [ ]. Bare rash [ ]. Lichen planus without -like [ ]. Bare cephalexin [ ].
+
+DDX:
+1. Named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus lichenoid / lichenoid drug / lichen planus-like — **Canine cephalosporin-associated lichenoid drug eruption. Not an allergy-alone**
+2. Halevy J Am Acad Dermatol 1993 PMID 8335745: lichenoid drug eruptions can mimic idiopathic lichen planus. Stop the drug. △ Plumb
+3. Packet 424 owns cephalosporin EBA. Packet 423 owns cephalosporin pemphigus. Packet 422 owns cephalosporin bullous pemphigoid. Packet 421 owns cephalosporin linear IgA. Packet 420 owns cephalosporin vasculitis. Packet 419 owns cephalosporin drug fever. Packet 418 owns cephalosporin FDE. Packet 416 owns cephalosporin SJS/TEN. Packet 391 owns penicillin cross-reactivity. Bare rash is not this loc. Idiopathic lichen planus is not this loc
+4. Do not harvest a cephalosporin table. Van den Haute 1989 is LDE vs LP histopath. Lage 2012 is LDE vs LP histology. Agarwala 2021 is cephalexin pityriasis lichenoides-like. 2024 ceftriaxone FDE is recency, not this loc
+5. Dog or cat can fire. Horse does not fire. Bare cephalexin or bare rash stays dark. Dual EBA plus lichenoid concatenates 424 then this loc. Dual FDE stays 418. Do not copy a cephalosporin table
+
+Do not: harvest a cephalosporin mg/kg table. Call this an allergy-alone. Treat leftover cephalexin plus a rash as this loc. Treat 418 FDE as this loc.
+Do next: Name canine cephalosporin-associated lichenoid drug eruption. Not an allergy-alone. Stop the drug. △ Plumb. Packet 424 still owns EBA. Do not copy a cephalosporin table.
+
 ### `ddx-uti`
 
 Lower urinary — {{patient.name}}
@@ -6355,6 +6372,14 @@ Return now for spreading blisters, peeling skin, fever, collapse, or if {{patien
 We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cephalexin, cefazolin, or ceftriaxone from home.
 
 Return now for spreading blisters, peeling skin, fever, collapse, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
+
+### `dc-cehlich`
+
+{{patient.name}} had a lichenoid drug reaction around a cephalosporin antibiotic, in the lichen-planus-like family. That is not a simple rash night and leftover cephalexin is not the treatment.
+
+We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cephalexin, cefazolin, or ceftriaxone from home.
+
+Return now for spreading rash, blistering, fever, collapse, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
 
 ### `dc-ahds`
 

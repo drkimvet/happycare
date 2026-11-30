@@ -7456,3 +7456,39 @@ Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / 
 - Attending: If the query is only “epidermolysis bullosa,” why does this gate stay dark?
 - Attending: Horse ceftriaxone plus EBA — fire or skip?
 - Attending: Cat plus cefazolin plus acquired epidermolysis bullosa — which locs fire, and why?
+
+## 425. Canine cephalosporin-associated lichenoid drug eruption (Halevy JAAD 1993)
+
+No dedicated Plunkett cephalosporin-lichenoid chapter in the owned SA EM splits. Halevy/Shai *J Am Acad Dermatol* 1993 PMID 8335745 (162 cites, RCR 9.08, Department of Dermatology, Soroka Medical Center / Ben-Gurion University of the Negev, Beer-Sheva — loc-fit: lichen planus-like or lichenoid eruptions from drugs can closely mimic idiopathic lichen planus; history and histopathology help identify the offending drug). Van den Haute/Antoine/Lachapelle *Dermatologica* 1989 PMID 2527767 (101 cites, RCR 7.02, Catholic University Louvain — loc-fit: histopath discriminant criteria between LDE and idiopathic LP; focal parakeratosis and cytoid bodies in the cornified layer favor drug). Lage *Int J Dermatol* 2012 PMID 22416968 (49 cites) is LDE vs LP histology, loc-fit. Agarwala/Hafeez *Int J Clin Exp Pathol* 2021 PMID 34646420 (3 cites, Temple/St. Luke’s) is cephalexin pityriasis lichenoides-like drug reaction, loc-fit named drug. 2024 ceftriaxone FDE is recency, not this loc (418). PubMed weight (NIH iCite 2026-11-30; citations / journal / affiliation, not recency): loc-fit chemistry is Halevy 1993 plus Van den Haute 1989 plus Lage 2012 plus Agarwala 2021 named cephalexin. Do not overweight 2024 FDE recency. Gold and antimalarials are classic LDE agents, not this loc. Human chemistry is not canine incidence. Packet 424 still owns cephalosporin EBA. Packet 423 still owns cephalosporin pemphigus. Packet 422 still owns cephalosporin bullous pemphigoid. Packet 421 still owns cephalosporin linear IgA. Packet 420 still owns cephalosporin vasculitis. Packet 419 still owns cephalosporin drug fever. Packet 418 still owns cephalosporin FDE. Packet 416 still owns cephalosporin SJS/TEN. Packet 391 still owns penicillin cross-reactivity. Do not harvest a cephalosporin mg/kg table as lobby law. Do not fire on bare cephalexin. Do not fire on bare rash. Do not fire on idiopathic lichen planus without -like / lichenoid language. Do not fire on pemphigus, pemphigoid, or EBA. Do not fire cefotetan. Dogs and cats. Skip horse.
+
+Agree with Halevy / Van den Haute: **named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus lichenoid / lichenoid drug / lichen planus-like is not an allergy-alone.** Stop the drug. Printed cephalosporin mg/kg stay on the page (`△ Plumb`).
+
+Night split: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus lichenoid / lichenoid drug / lichen planus-like is canine (or feline) cephalosporin-associated lichenoid drug eruption; not an allergy-alone. Bare cephalexin stays dark. Bare rash stays dark. Dual EBA plus lichenoid concatenates 424 then 425. Dual FDE stays 418. Dual SJS stays 416. Horse does not fire.
+
+Book/public traps:
+
+- Do not harvest a cephalosporin mg/kg table.
+- Do not call this an allergy-alone.
+- Do not send cephalosporin lichenoid home as a simple rash.
+- Do not treat cephalosporin EBA (424) as this loc.
+- Do not treat cephalosporin pemphigus (423) as this loc.
+- Do not treat cephalosporin bullous pemphigoid (422) as this loc.
+- Do not treat cephalosporin linear IgA (421) as this loc.
+- Do not treat cephalosporin vasculitis (420) as this loc.
+- Do not treat cephalosporin drug fever (419) as this loc.
+- Do not treat cephalosporin FDE (418) as this loc.
+- Do not treat cephalosporin SJS/TEN (416) as this loc.
+- Do not treat penicillin cross-reactivity (391) as this loc.
+- Do not treat idiopathic lichen planus without -like / lichenoid language as this loc.
+- Do not treat rash without lichenoid language as this loc.
+
+Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus lichenoid / lichenoid drug / lichen planus-like → **Canine cephalosporin-associated lichenoid drug eruption. Not an allergy-alone.** Stop the drug. △ Plumb.
+
+가채점 (original; not official NAVLE/board):
+- NAVLE 1: Why is ceftriaxone plus lichenoid not a diphenhydramine-and-home night?
+- NAVLE 2: Why does cephalexin plus rash without lichenoid language stay dark?
+- NAVLE 3: Dual-named “cephalexin, EBA, lichenoid” — which locs should fire, and why?
+- Oral: How do you tell the owner that leftover cephalexin is not the rash plan without inventing a mg/kg table?
+- Attending: If the query is only “lichen planus,” why does this gate stay dark?
+- Attending: Horse ceftriaxone plus lichenoid — fire or skip?
+- Attending: Cat plus cefazolin plus lichen planus-like — which locs fire, and why?

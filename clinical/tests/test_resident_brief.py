@@ -18386,6 +18386,164 @@ class ResidentBriefTests(unittest.TestCase):
         )
         self.assertIsNone(b["mg_per_kg"])
 
+    def test_canine_cehlich_is_not_an_allergy_alone(self):
+        b = analyze("dog", "ceftriaxone, lichenoid")
+        loc = b["localization"].lower()
+        self.assertIn(
+            "canine cephalosporin-associated lichenoid drug eruption", loc
+        )
+        self.assertIn("not an allergy-alone", loc)
+        joined = " ".join(b["hard_stops"] + b["do_not"] + b["do_next"]).lower()
+        self.assertIn(
+            "do not send cephalosporin lichenoid home as a simple rash",
+            joined,
+        )
+        self.assertIn("cephalosporin mg/kg", joined)
+        self.assertNotIn(
+            "canine cephalosporin-associated epidermolysis bullosa acquisita", loc
+        )
+        self.assertNotIn("canine cephalosporin-associated sjs/ten", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephalexin_lichenoid_drug_fires_cehlich(self):
+        b = analyze("dog", "cephalexin, lichenoid drug")
+        loc = b["localization"].lower()
+        self.assertIn(
+            "canine cephalosporin-associated lichenoid drug eruption", loc
+        )
+        self.assertIn("not an allergy-alone", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cefazolin_lichen_planus_like_fires_cehlich(self):
+        b = analyze("dog", "cefazolin, lichen planus-like")
+        loc = b["localization"].lower()
+        self.assertIn(
+            "canine cephalosporin-associated lichenoid drug eruption", loc
+        )
+        self.assertNotIn("canine cephalosporin-associated sjs/ten", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_feline_cefovecin_lichenoid_fires_cehlich(self):
+        b = analyze("cat", "cefovecin, lichenoid")
+        loc = b["localization"].lower()
+        self.assertIn(
+            "feline cephalosporin-associated lichenoid drug eruption", loc
+        )
+        self.assertIn("not an allergy-alone", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_ceheba_concatenates_with_cehlich(self):
+        b = analyze("dog", "cephalexin, EBA, lichenoid")
+        loc = b["localization"].lower()
+        self.assertIn(
+            "canine cephalosporin-associated epidermolysis bullosa acquisita", loc
+        )
+        self.assertIn(
+            "canine cephalosporin-associated lichenoid drug eruption", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_ceheba_is_not_cehlich(self):
+        b = analyze("dog", "cephalexin, EBA")
+        loc = (b["localization"] or "").lower()
+        self.assertIn(
+            "canine cephalosporin-associated epidermolysis bullosa acquisita", loc
+        )
+        self.assertNotIn(
+            "canine cephalosporin-associated lichenoid drug eruption", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehpemph_is_not_cehlich(self):
+        b = analyze("dog", "cephalexin, pemphigus")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated pemphigus", loc)
+        self.assertNotIn(
+            "canine cephalosporin-associated lichenoid drug eruption", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehbpem_is_not_cehlich(self):
+        b = analyze("dog", "cephalexin, pemphigoid")
+        loc = (b["localization"] or "").lower()
+        self.assertIn(
+            "canine cephalosporin-associated bullous pemphigoid", loc
+        )
+        self.assertNotIn(
+            "canine cephalosporin-associated lichenoid drug eruption", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehfde_is_not_cehlich(self):
+        b = analyze("dog", "cephalexin, FDE")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated fixed drug eruption", loc)
+        self.assertNotIn(
+            "canine cephalosporin-associated lichenoid drug eruption", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehsjs_is_not_cehlich(self):
+        b = analyze("dog", "cephalexin, SJS")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated sjs/ten", loc)
+        self.assertNotIn(
+            "canine cephalosporin-associated lichenoid drug eruption", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephcross_is_not_cehlich(self):
+        b = analyze("dog", "cephalexin, penicillin allergy")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin penicillin cross-reactivity", loc)
+        self.assertNotIn(
+            "canine cephalosporin-associated lichenoid drug eruption", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_bare_cephalexin_is_not_cehlich(self):
+        b = analyze("dog", "cephalexin")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn(
+            "canine cephalosporin-associated lichenoid drug eruption", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_bare_rash_is_not_cehlich(self):
+        b = analyze("dog", "rash")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn(
+            "canine cephalosporin-associated lichenoid drug eruption", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephalexin_rash_is_not_cehlich(self):
+        b = analyze("dog", "cephalexin, rash")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn(
+            "canine cephalosporin-associated lichenoid drug eruption", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephalexin_lichen_planus_is_not_cehlich(self):
+        b = analyze("dog", "cephalexin, lichen planus")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn(
+            "canine cephalosporin-associated lichenoid drug eruption", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_horse_is_not_cehlich(self):
+        b = analyze("horse", "ceftriaxone, lichenoid")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn(
+            "canine cephalosporin-associated lichenoid drug eruption", loc
+        )
+        self.assertNotIn(
+            "feline cephalosporin-associated lichenoid drug eruption", loc
+        )
+        self.assertIsNone(b["mg_per_kg"])
+
     def test_pancreatitis_jaundice_concatenates_not_mucocele(self):
         b = analyze("dog", "pancreatitis, jaundice")
         loc = (b["localization"] or "").lower()

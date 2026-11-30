@@ -1688,6 +1688,39 @@ CEHEBA_SIGN_RE = re.compile(
 # epidermolysis bullosa without acquisita / EBA.
 # Dogs and cats. Skip horse. Woodley: EBA antigen is
 # the skin basement-membrane autoantigen. △ Plumb.
+CEHLICH_RE = re.compile(
+    r"cephalexin|"
+    r"cefazolin|"
+    r"cefaclor|"
+    r"cefpodoxime|"
+    r"cefovecin|"
+    r"ceftriaxone",
+    re.I,
+)
+CEHLICH_SIGN_RE = re.compile(
+    r"lichenoid drug|"
+    r"lichen planus-like|"
+    r"lichen planus like|"
+    r"\blichenoid\b",
+    re.I,
+)
+# Packet 425: named cephalexin / cefazolin / cefaclor /
+# cefpodoxime / cefovecin / ceftriaxone plus lichenoid /
+# lichenoid drug / lichen planus-like only. Do not
+# fire cephalosporin EBA (424). Do not fire
+# cephalosporin pemphigus (423). Do not fire
+# cephalosporin bullous pemphigoid (422). Do not
+# fire cephalosporin linear IgA (421). Do not fire
+# cephalosporin vasculitis (420). Do not fire
+# cephalosporin drug fever (419). Do not fire
+# cephalosporin FDE (418). Do not fire cephalosporin
+# SJS/TEN (416). Do not fire cephalosporin penicillin
+# cross-reactivity (391). Do not harvest a
+# cephalosporin mg/kg table. Do not fire on bare
+# cephalexin or bare rash. Do not fire on pemphigus,
+# pemphigoid, or EBA. Dogs and cats. Skip horse.
+# Halevy: lichenoid drug eruptions can mimic
+# idiopathic lichen planus. △ Plumb.
 CPR_RE = re.compile(r"\b(cpr|cpa|arrest|asystole|pea|recover)\b", re.I)
 ANAPHYLAXIS_RE = re.compile(
     r"\banaphylax|\banaphyla|\ballergic shock\b|\bvaccine reaction\b|\bhymenoptera\b|"
@@ -8530,6 +8563,11 @@ def analyze(
         and CEHEBA_RE.search(text)
         and CEHEBA_SIGN_RE.search(text)
     )
+    steal_cehlich_dx = (
+        spec in {"dog", "cat"}
+        and CEHLICH_RE.search(text)
+        and CEHLICH_SIGN_RE.search(text)
+    )
     if fuo_named and not (
         steal_ie
         or steal_bart
@@ -8756,6 +8794,7 @@ def analyze(
         or steal_cehbpem_dx
         or steal_cehpemph_dx
         or steal_ceheba_dx
+        or steal_cehlich_dx
     ):
         if spec == "cat":
             fuo_loc = (
@@ -25466,6 +25505,95 @@ def analyze(
         if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
             hard_stops.append(
                 "Azotemic: still no NSAID, including for cephalosporin EBA."
+            )
+
+    cehlich_named = (
+        spec in {"dog", "cat"}
+        and CEHLICH_RE.search(text)
+        and CEHLICH_SIGN_RE.search(text)
+    )
+    if cehlich_named:
+        if spec == "cat":
+            cehlich_loc = (
+                "Feline cephalosporin-associated lichenoid "
+                "drug eruption. Not an allergy-alone."
+            )
+        else:
+            cehlich_loc = (
+                "Canine cephalosporin-associated lichenoid "
+                "drug eruption. Not an allergy-alone."
+            )
+        localization = (
+            f"{localization} Also {cehlich_loc}"
+            if localization
+            else cehlich_loc
+        )
+        hard_stops.append(
+            "Do not send cephalosporin lichenoid home as a "
+            "simple rash. "
+            "Do not harvest a cephalosporin mg/kg table. "
+            "Halevy: lichenoid drug eruptions can mimic "
+            "idiopathic lichen planus. Stop the drug. "
+            "△ Plumb."
+        )
+        do_not.append(
+            "Do not call this an allergy-alone. "
+            "Do not copy a cephalosporin recipe as lobby law. "
+            "Packet 424 still owns cephalosporin EBA. "
+            "Packet 423 still owns cephalosporin pemphigus. "
+            "Packet 422 still owns cephalosporin bullous "
+            "pemphigoid. "
+            "Packet 421 still owns cephalosporin linear IgA. "
+            "Packet 420 still owns cephalosporin vasculitis. "
+            "Packet 419 still owns cephalosporin drug fever. "
+            "Packet 418 still owns cephalosporin FDE. "
+            "Packet 416 still owns cephalosporin SJS/TEN. "
+            "Packet 391 still owns cephalosporin penicillin "
+            "cross-reactivity. "
+            "Bare rash without lichenoid / lichenoid drug / "
+            "lichen planus-like language is not this loc. "
+            "Bare cephalexin without lichenoid language is "
+            "not this loc. "
+            "Idiopathic lichen planus without -like / "
+            "lichenoid language is not this loc. "
+            "Pemphigus, pemphigoid, or EBA without lichenoid "
+            "language is not this loc."
+        )
+        if spec == "cat":
+            do_next.append(
+                "Name feline cephalosporin-associated "
+                "lichenoid drug eruption. Not an "
+                "allergy-alone. Stop the drug. △ Plumb. "
+                "Packet 424 still owns EBA. Do not copy a "
+                "cephalosporin table."
+            )
+        else:
+            do_next.append(
+                "Name canine cephalosporin-associated "
+                "lichenoid drug eruption. Not an "
+                "allergy-alone. Stop the drug. △ Plumb. "
+                "Packet 424 still owns EBA. Packet 418 still "
+                "owns FDE. Do not copy a cephalosporin table."
+            )
+        sources.append(
+            "Halevy J Am Acad Dermatol 1993 PMID 8335745. "
+            "Van den Haute Dermatologica 1989 PMID 2527767. "
+            "Lage Int J Dermatol 2012 PMID 22416968. "
+            "Agarwala Int J Clin Exp Pathol 2021 PMID "
+            "34646420 is cephalexin pityriasis "
+            "lichenoides-like, loc-fit. 2024 ceftriaxone FDE "
+            "is recency, not this loc. Gold and antimalarials "
+            "are classic LDE agents, not this loc. Human "
+            "chemistry is not canine incidence. Do not harvest "
+            "cephalosporin mg/kg. Skip horse."
+        )
+        if DEX_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no DexSP, including for cephalosporin lichenoid."
+            )
+        if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no NSAID, including for cephalosporin lichenoid."
             )
 
     gastritis_named = spec in {"dog", "cat"} and GASTRITIS_DX_RE.search(text)
