@@ -12,10 +12,22 @@ export function JazzHome() {
       <h1>{VOLUME.title}</h1>
       <p className="lede">{VOLUME.claim}</p>
       <p>
-        This book is a course, not a museum. You hear one note move. You learn five Monk
-        operations. You take four bars of the studio chorus — {SHARED_CHORUS.symbols} — and run
-        thirteen artist choices through them. Then you write alone. Famous records are named so
-        you will buy them and transcribe them. The playable pages are original studio etudes.
+        This is a book. Open the volume as pages, print it, or save it as a PDF. It is not a
+        video.
+      </p>
+      <p>
+        <a className="btn" href="#/jazz/book">
+          Open the book
+        </a>{' '}
+        <a className="btn ghost" href="./when-one-note-moves-vol1.pdf">
+          Download the PDF
+        </a>
+      </p>
+      <p>
+        You hear one note move. You learn five Monk operations. You take four bars of the studio
+        chorus — {SHARED_CHORUS.symbols} — and run thirteen artist choices through them. Then you
+        write alone. Famous records are named so you will buy them and transcribe them. The
+        playable pages are original studio etudes.
       </p>
 
       {['Start at the keyboard', 'Monk studies', 'Comparative listening', 'Shared chorus', 'Artist workshops', 'Independent miniature'].map(

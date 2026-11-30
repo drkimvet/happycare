@@ -10,6 +10,7 @@ import { JazzCompose } from './pages/JazzCompose'
 import { JazzGrammar } from './pages/JazzGrammar'
 import { JazzCory } from './pages/JazzCory'
 import { JazzAtlas } from './pages/JazzAtlas'
+import { JazzBook } from './pages/JazzBook'
 import { JazzHome } from './pages/JazzHome'
 import { JazzJury } from './pages/JazzJury'
 import { JazzLesson } from './pages/JazzLesson'
@@ -54,6 +55,7 @@ export default function App() {
   else if (path === '/piano') page = <PianoPage />
   else if (path === '/piano/breath') page = <PianoBreath />
   else if (path === '/jazz') page = <JazzHome />
+  else if (path === '/jazz/book') page = <JazzBook />
   else if (path === '/jazz/cory/print') page = <JazzCory mode="print" />
   else if (path === '/jazz/cory') page = <JazzCory />
   else if (path === '/jazz/compose') page = <JazzCompose />
@@ -70,7 +72,7 @@ export default function App() {
   }
 
   return (
-    <div className="app">
+    <div className={path === '/jazz/book' ? 'app book-mode' : 'app'}>
       <header className="top">
         <a className="brand" href={violin ? '#/studio' : '#/'}>
           {violin ? 'Studio Kim' : 'Artist Harmony'}

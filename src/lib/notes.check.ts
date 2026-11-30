@@ -79,4 +79,5 @@ if (LESSONS.find((l) => l.id === 'work-of-art')?.nextHref !== '#/jazz/jury') thr
 if (isViolinChrome('/jazz/v/hear') || isViolinChrome('/jazz/atlas') || isViolinChrome('/jazz/jury')) {
   throw new Error('volume chrome')
 }
+if (isViolinChrome('/jazz/book')) throw new Error('book chrome')
 console.log('notes.check ok')

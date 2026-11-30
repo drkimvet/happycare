@@ -39,7 +39,8 @@ function itemOn(href: string, path: string): boolean {
       path.startsWith('/jazz/artist') ||
       path.startsWith('/jazz/v/') ||
       path === '/jazz/atlas' ||
-      path === '/jazz/jury'
+      path === '/jazz/jury' ||
+      path === '/jazz/book'
     )
   }
   if (href === '#/jazz/cory') return path.startsWith('/jazz/cory')

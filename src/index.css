@@ -597,20 +597,184 @@ svg.diagram {
   }
 }
 
+.book-mode {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.book-mode .top,
+.book-mode .nav {
+  display: none;
+}
+
+.book {
+  background: #cfc4b6;
+  padding: 1rem 0.5rem 2rem;
+}
+
+.book-toolbar {
+  max-width: 42rem;
+  margin: 0 auto 1rem;
+  background: var(--card);
+  border: 1px solid var(--ink);
+  padding: 0.9rem 1rem;
+}
+
+.book-leaf {
+  background: #faf7f0;
+  width: min(8.5in, 100%);
+  min-height: 11in;
+  margin: 0 auto 1.15rem;
+  padding: 0.65in 0.7in 0.7in;
+  box-shadow: 0 2px 14px rgba(28, 22, 18, 0.22);
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.book-running {
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rule);
+  font-weight: 600;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 0.35rem;
+  margin-bottom: 0.85rem;
+}
+
+.book-folio {
+  margin-top: auto;
+  padding-top: 1.1rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+}
+
+@media print {
+  .book-folio {
+    margin-top: 1.4rem;
+  }
+}
+
+.book-title {
+  font-size: 3rem;
+  margin-top: 1.4rem;
+}
+
+.book-volume {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  margin-bottom: 1.4rem;
+}
+
+.book-keys {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem 0.75rem;
+}
+
+.book-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem 1rem;
+}
+
+.book-toc {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.book-toc li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px dotted var(--paper-2);
+  padding: 0.4rem 0;
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+}
+
+.book .kb-figure svg.diagram {
+  max-height: 5.2rem;
+}
+
+.book .lede {
+  font-size: 1.12rem;
+}
+
+.book h1 {
+  font-size: 1.7rem;
+}
+
+.book h2 {
+  font-size: 1.15rem;
+  margin-top: 0.55rem;
+}
+
+.book h3 {
+  font-size: 1.05rem;
+  margin: 0.4rem 0 0.2rem;
+}
+
+@media (max-width: 720px) {
+  .book-keys,
+  .book-cols {
+    grid-template-columns: 1fr;
+  }
+
+  .book-leaf {
+    min-height: 0;
+    padding: 1.1rem 1rem 2.2rem;
+  }
+
+  .book-title {
+    font-size: 2.2rem;
+  }
+}
+
 @media print {
   .nav,
   .a4,
-  .no-print {
+  .no-print,
+  .top {
     display: none !important;
   }
 
-  .app {
+  .app,
+  .book-mode {
     max-width: none;
     padding: 0;
+    margin: 0;
   }
 
   body {
     background: white;
+  }
+
+  .book {
+    background: white;
+    padding: 0;
+  }
+
+  .book-leaf {
+    box-shadow: none;
+    width: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0 0 0.35in;
+    break-after: page;
+    page-break-after: always;
+    display: block;
+  }
+
+  .book-leaf:last-child {
+    break-after: auto;
+    page-break-after: auto;
   }
 
   .card {
@@ -631,4 +795,9 @@ svg.diagram {
     color: inherit;
     text-decoration: none;
   }
+}
+
+@page {
+  size: letter portrait;
+  margin: 0.55in 0.65in 0.7in;
 }
