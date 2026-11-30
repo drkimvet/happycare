@@ -13,6 +13,8 @@ import {
 } from '../data/coryBallad.ts'
 import { isViolinChrome } from '../components/Nav.tsx'
 import { normalizePc, spellingFor } from '../components/Keyboard.tsx'
+import { ATLAS, ATLAS_GROUPS } from '../data/harmonyAtlas.ts'
+import { JURY, LESSONS, SHARED_CHORUS } from '../data/volume1.ts'
 import { describePitch, freqToMidi, midiToFreq } from './notes.ts'
 
 const a4 = 440
@@ -60,4 +62,21 @@ if (isViolinChrome('/practice')) throw new Error('jazz practice')
 if (HOW_THEY_BUILD.length !== 3) throw new Error(`builders ${HOW_THEY_BUILD.length}`)
 if (HOW_YOU.length !== 5) throw new Error(`how you ${HOW_YOU.length}`)
 if (FAIL.length < 4) throw new Error('fail list')
+if (normalizePc('E♯') !== 'F') throw new Error('E♯')
+if (normalizePc('C♭') !== 'B') throw new Error('C♭')
+if (LESSONS.length < 30) throw new Error(`lessons ${LESSONS.length}`)
+if (LESSONS.filter((l) => l.workshopN).length !== 13) throw new Error('workshops')
+if (new Set(LESSONS.map((l) => l.id)).size !== LESSONS.length) throw new Error('lesson ids')
+if (SHARED_CHORUS.bars[0].join(' ') !== 'Gmaj9 D/F♯ Aadd9 E9') throw new Error('chorus')
+if (ATLAS.length !== 50) throw new Error(`atlas ${ATLAS.length}`)
+if (ATLAS_GROUPS.length !== 10) throw new Error('atlas groups')
+if (ATLAS.some((a, i) => a.n !== i + 1)) throw new Error('atlas numbering')
+if (JURY.areas.length !== 5) throw new Error('jury')
+const park = LESSONS.find((l) => l.id === 'ws-park')
+if (!park || park.hear.some((h) => /Girl from Ipanema/i.test(h))) throw new Error('park title')
+if (!park.hear.some((h) => /Boy From Ipanema/.test(h))) throw new Error('park hear')
+if (LESSONS.find((l) => l.id === 'work-of-art')?.nextHref !== '#/jazz/jury') throw new Error('jury next')
+if (isViolinChrome('/jazz/v/hear') || isViolinChrome('/jazz/atlas') || isViolinChrome('/jazz/jury')) {
+  throw new Error('volume chrome')
+}
 console.log('notes.check ok')

@@ -22,14 +22,18 @@ const ALIASES: Record<string, string> = {
 
 export function normalizePc(n: string): string {
   const u = n.replace('b', '♭').replace('#', '♯').toUpperCase()
-  const flatToSharp: Record<string, string> = {
+  const enharmonic: Record<string, string> = {
     'D♭': 'C♯',
     'E♭': 'D♯',
     'G♭': 'F♯',
     'A♭': 'G♯',
     'B♭': 'A♯',
+    'E♯': 'F',
+    'B♯': 'C',
+    'C♭': 'B',
+    'F♭': 'E',
   }
-  if (flatToSharp[u]) return flatToSharp[u]
+  if (enharmonic[u]) return enharmonic[u]
   return ALIASES[u] || u
 }
 

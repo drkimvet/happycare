@@ -32,7 +32,15 @@ export function isViolinChrome(path: string): boolean {
 function itemOn(href: string, path: string): boolean {
   const id = href.slice(1) || '/'
   if (href === '#/jazz') {
-    return path === '/' || path === '/jazz' || path.startsWith('/jazz/grammar') || path.startsWith('/jazz/artist')
+    return (
+      path === '/' ||
+      path === '/jazz' ||
+      path.startsWith('/jazz/grammar') ||
+      path.startsWith('/jazz/artist') ||
+      path.startsWith('/jazz/v/') ||
+      path === '/jazz/atlas' ||
+      path === '/jazz/jury'
+    )
   }
   if (href === '#/jazz/cory') return path.startsWith('/jazz/cory')
   if (href === '#/path') return path === '/path' || path.startsWith('/chapter/')

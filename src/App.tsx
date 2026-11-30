@@ -9,7 +9,10 @@ import { JazzArtist } from './pages/JazzArtist'
 import { JazzCompose } from './pages/JazzCompose'
 import { JazzGrammar } from './pages/JazzGrammar'
 import { JazzCory } from './pages/JazzCory'
+import { JazzAtlas } from './pages/JazzAtlas'
 import { JazzHome } from './pages/JazzHome'
+import { JazzJury } from './pages/JazzJury'
+import { JazzLesson } from './pages/JazzLesson'
 import { PianoBreath } from './pages/PianoBreath'
 import { PianoPage } from './pages/PianoPage'
 import { Practice } from './pages/Practice'
@@ -39,6 +42,7 @@ export default function App() {
   const chapterN = chapterMatch ? Number(chapterMatch[1]) : null
   const grammarMatch = path.match(/^\/jazz\/grammar\/([a-z0-9-]+)$/)
   const artistMatch = path.match(/^\/jazz\/artist\/([a-z0-9-]+)$/)
+  const volumeMatch = path.match(/^\/jazz\/v\/([a-z0-9-]+)$/)
 
   let page = <JazzHome />
   if (path === '/studio') page = <StudioHome />
@@ -53,6 +57,9 @@ export default function App() {
   else if (path === '/jazz/cory/print') page = <JazzCory mode="print" />
   else if (path === '/jazz/cory') page = <JazzCory />
   else if (path === '/jazz/compose') page = <JazzCompose />
+  else if (path === '/jazz/atlas') page = <JazzAtlas />
+  else if (path === '/jazz/jury') page = <JazzJury />
+  else if (volumeMatch) page = <JazzLesson id={volumeMatch[1]} />
   else if (grammarMatch) page = <JazzGrammar id={grammarMatch[1]} />
   else if (artistMatch) page = <JazzArtist id={artistMatch[1]} />
   else if (chapterN) page = <ChapterPage n={chapterN} />
@@ -67,7 +74,7 @@ export default function App() {
       <header className="top">
         <a className="brand" href={violin ? '#/studio' : '#/'}>
           {violin ? 'Studio Kim' : 'Artist Harmony'}
-          <small>{violin ? 'Violin · LISMA' : 'Jazz harmony · student book'}</small>
+          <small>{violin ? 'Violin · LISMA' : 'When One Note Moves · Vol. I'}</small>
         </a>
         <div className="a4" role="group" aria-label="A4 reference">
           <button type="button" className={a4 === 440 ? 'on' : ''} onClick={() => pickA4(440)}>

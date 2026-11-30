@@ -1,109 +1,171 @@
 import { ARTISTS } from '../data/jazzArtists'
 import { GRAMMAR } from '../data/jazzGrammar'
+import { CORY_META } from '../data/coryBallad'
+import { SHARED_CHORUS, VOLUME, lessonsByPart } from '../data/volume1'
 
 export function JazzHome() {
   return (
     <article>
-      <p className="kicker">Artist Harmony · student book</p>
-      <h1>The languages. One keyboard.</h1>
-      <p className="lede">
-        Berklee already teaches the grammar. Fake books teach other people’s songs. This is the missing studio: how Gryce,
-        Waller, Johnson — and the rest — build a song, so a student can write one that is theirs. Not a mutation of
-        everybody.
+      <p className="kicker">
+        {VOLUME.studio} · {VOLUME.volume}
       </p>
-      <div className="card">
-        <h2>The desk behind the book</h2>
-        <p className="note">
-          Boulanger: fluency first, then the voice that is actually there. Artist Harmony is the grammar and the
-          languages. Cory’s ballad is the Piazzolla test — do not upgrade him out of the song.
-        </p>
-        <a className="list-link" href="#/method">
-          <strong>Studio method — Nadia Boulanger</strong>
-          <br />
-          <span className="note">Four pillars · bottleneck diagnosis · Wednesday salon · Cory’s three hours</span>
-        </a>
-      </div>
-      <div className="card">
-        <h2>How this book is used</h2>
-        <ol className="steps">
-          <li>Grammar first. If you skip to Hancock, you will steal shapes and call them thoughts.</li>
-          <li>Each artist chapter: listen (buy the record), skeleton, angular melody, original etude, compose, arrange.</li>
+      <h1>{VOLUME.title}</h1>
+      <p className="lede">{VOLUME.claim}</p>
+      <p>
+        This book is a course, not a museum. You hear one note move. You learn five Monk
+        operations. You take four bars of the studio chorus — {SHARED_CHORUS.symbols} — and run
+        thirteen artist choices through them. Then you write alone. Famous records are named so
+        you will buy them and transcribe them. The playable pages are original studio etudes.
+      </p>
+
+      {['Start at the keyboard', 'Monk studies', 'Comparative listening', 'Shared chorus', 'Artist workshops', 'Independent miniature'].map(
+        (part) => {
+          const items = lessonsByPart(part)
+          return (
+            <section key={part}>
+              <h2>{part}</h2>
+              <ol className="toc">
+                {items.map((l) => (
+                  <li key={l.id}>
+                    <a href={`#/jazz/v/${l.id}`}>
+                      <span className="toc-n">p. {l.page}</span>
+                      {l.workshopN ? `${l.workshopN}. ` : ''}
+                      {l.title}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )
+        },
+      )}
+
+      <section>
+        <h2>Paired score study</h2>
+        <ol className="toc">
+          {lessonsByPart('Paired score study')
+            .filter((l) => l.page < 30)
+            .map((l) => (
+              <li key={l.id}>
+                <a href={`#/jazz/v/${l.id}`}>
+                  <span className="toc-n">p. {l.page}</span>
+                  {l.title}
+                </a>
+              </li>
+            ))}
+        </ol>
+      </section>
+
+      <section>
+        <h2>Studio jury and atlas</h2>
+        <ol className="toc">
           <li>
-            We name the famous tunes so you know what to study. We do not reprint those lead sheets. You buy licensed
-            charts or transcribe. The playable charts here are studio etudes — original, in the language.
+            <a href="#/jazz/jury">
+              <span className="toc-n">p. 29</span>
+              Can you write it alone?
+            </a>
           </li>
           <li>
-            Pass test, craft: the teacher can name one maker from your 16 bars. Pass test, voice: the teacher says your
-            name. If they say “that’s everybody,” you failed.
+            <a href="#/jazz/atlas">
+              <span className="toc-n">pp. 30–39</span>
+              50 jazz and cabaret chord progressions
+            </a>
           </li>
         </ol>
-      </div>
-      <div className="card">
-        <h2>Part I — Grammar</h2>
-        {GRAMMAR.map((g) => (
-          <a className="list-link" key={g.id} href={`#/jazz/grammar/${g.id}`}>
-            <span className="note">Chapter {g.n}</span>
-            <br />
-            <strong>{g.title}</strong>
-          </a>
-        ))}
-      </div>
-      <div className="card">
-        <h2>Part II — Pantheon</h2>
-        <p className="note">The languages the students inherited, refused, or blessed.</p>
-        {ARTISTS.filter((a) => a.role.startsWith('Pantheon')).map((a) => (
-          <a className="list-link" key={a.id} href={`#/jazz/artist/${a.id}`}>
-            <strong>{a.name}</strong>
-            <br />
-            <span className="note">{a.role}</span>
-          </a>
-        ))}
-      </div>
-      <div className="card">
-        <h2>Part III — Famous students who became gods</h2>
-        <p className="note">Miles’s classroom, Coltrane’s pianist, Evans’s hallway. This is the book that did not exist: harmony as apprenticeship.</p>
-        {ARTISTS.filter((a) => a.role.startsWith('Famous')).map((a) => (
-          <a className="list-link" key={a.id} href={`#/jazz/artist/${a.id}`}>
-            <strong>{a.name}</strong>
-            <br />
-            <span className="note">{a.role}</span>
-          </a>
-        ))}
-      </div>
-      <div className="card">
-        <h2>Part IV — Scores on the stand</h2>
-        <p className="note">
-          The paper you photographed stays on the piano. Copyrighted 1935–1953. This book names the devices and writes
-          original etudes. It does not typeset those pages.
+      </section>
+
+      <section>
+        <h2>Gryce, Jones and Farmer at the piano</h2>
+        <ol className="toc">
+          {lessonsByPart('Paired score study')
+            .filter((l) => l.page >= 40)
+            .map((l) => (
+              <li key={l.id}>
+                <a href={`#/jazz/v/${l.id}`}>
+                  <span className="toc-n">p. {l.page}</span>
+                  {l.title}
+                </a>
+              </li>
+            ))}
+          {lessonsByPart('Original study').map((l) => (
+            <li key={l.id}>
+              <a href={`#/jazz/v/${l.id}`}>
+                <span className="toc-n">p. {l.page}</span>
+                {l.title}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section>
+        <h2>The studio chorus in full</h2>
+        <p>
+          {CORY_META.student} wrote the 72-bar D-major ballad this volume keeps returning to. Gm6
+          seven times is the same door. After the four-bar workshop, write melody and voicing — not
+          denser chords.
         </p>
-        {ARTISTS.filter((a) => a.role.startsWith('Stand')).map((a) => (
-          <a className="list-link" key={a.id} href={`#/jazz/artist/${a.id}`}>
-            <strong>{a.name}</strong>
-            <br />
-            <span className="note">{a.role}</span>
+        <p>
+          <a className="btn" href="#/jazz/cory">
+            Open the ballad
+          </a>{' '}
+          <a className="btn ghost" href="#/jazz/v/chorus">
+            Four bars, thirteen choices
           </a>
-        ))}
-      </div>
-      <div className="card">
-        <h2>Part V — Live student score</h2>
-        <p className="note">
-          The book is not finished until a student writes. Cory’s 72-bar ballad in D is the first full case: modal
-          interchange, secondary dominants, chromatic passing, extended harmony — then melody, not more chords.
         </p>
-        <a className="list-link" href="#/jazz/cory">
-          <strong>Cory — Ballad in D</strong>
-          <br />
-          <span className="note">72 bars · three-page chart · studio voicings · melody lab · Gm6 seven times</span>
-        </a>
-      </div>
-      <div className="row">
-        <a className="btn" href="#/jazz/cory">
-          Open Cory’s lesson
-        </a>
-        <a className="btn ghost" href="#/jazz/compose">
-          Write a song
-        </a>
-      </div>
+      </section>
+
+      <section>
+        <h2>Own voice</h2>
+        <p>
+          The workshops teach how a composer builds. They do not ask you to become a mutation of
+          thirteen pianists. Song lab is where you keep a landing tone and refuse the extra chord.
+        </p>
+        <p>
+          <a className="btn" href="#/jazz/compose">
+            Song lab
+          </a>{' '}
+          <a className="btn ghost" href="#/method">
+            Boulanger desk
+          </a>
+        </p>
+      </section>
+
+      <section>
+        <h2>Grammar desk</h2>
+        <p>
+          If a workshop names a cadence you cannot hear yet, sit here. Then go back to the four
+          bars. Grammar is the dictionary. The volume is the week.
+        </p>
+        <ol className="toc">
+          {GRAMMAR.map((g) => (
+            <li key={g.id}>
+              <a href={`#/jazz/grammar/${g.id}`}>
+                <span className="toc-n">{g.n}</span>
+                {g.title}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section>
+        <h2>Artist rooms</h2>
+        <p>
+          Longer DNA, characteristic cells, and original etudes. Use them after the matching
+          workshop — not as a playlist of styles to imitate.
+        </p>
+        <ol className="toc">
+          {ARTISTS.map((a, i) => (
+            <li key={a.id}>
+              <a href={`#/jazz/artist/${a.id}`}>
+                <span className="toc-n">{i + 1}</span>
+                {a.name}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
     </article>
   )
 }

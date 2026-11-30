@@ -8,6 +8,10 @@ export function JazzCompose() {
       <h1>{SONG.title}</h1>
       <p className="lede">{SONG.thesis}</p>
       <p>{SONG.boulanger}</p>
+      <p>
+        After the thirteen workshops, this is the desk where you close the models. The{' '}
+        <a href="#/jazz/jury">studio jury</a> scores whether you can write it alone.
+      </p>
 
       <div className="card">
         <h2>Debussy, Piazzolla, Cory</h2>

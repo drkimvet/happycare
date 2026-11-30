@@ -1,0 +1,86 @@
+export type AtlasItem = {
+  n: number
+  title: string
+  symbols: string
+  hear: string
+  keys?: { notes: string[]; label: string; caption: string }
+}
+
+export const ATLAS_GROUPS: { id: string; title: string; from: number; to: number }[] = [
+  { id: 'cadences', title: 'Cadences in C', from: 1, to: 5 },
+  { id: 'circles', title: 'Circles and pedals', from: 6, to: 10 },
+  { id: 'borrowed', title: 'Borrowed colors', from: 11, to: 15 },
+  { id: 'chromatic', title: 'Chromatic approaches', from: 16, to: 20 },
+  { id: 'dimaug', title: 'Diminished and augmented', from: 21, to: 25 },
+  { id: 'temp', title: 'Temporary destinations', from: 26, to: 30 },
+  { id: 'cmin', title: 'Cadences in C minor', from: 31, to: 35 },
+  { id: 'mincolor', title: 'Minor-key color', from: 36, to: 40 },
+  { id: 'cabaret', title: 'Cabaret accompaniment', from: 41, to: 45 },
+  { id: 'blues', title: 'Blues and curtain calls', from: 46, to: 50 },
+]
+
+export const ATLAS: AtlasItem[] = [
+  { n: 1, title: 'Major ii–V–I', symbols: 'Dm7 → G7 → Cmaj7', hear: 'Sing F through the first two chords, then E.' },
+  { n: 2, title: 'Added color at home', symbols: 'Dm9 → G13 → Cmaj9', hear: 'Hold E: ninth, thirteenth, then third.' },
+  { n: 3, title: 'Tonic turnaround', symbols: 'Cmaj7 → Am7 → Dm7 → G7', hear: 'Loop back to C and sing B rising to C.' },
+  { n: 4, title: 'From the mediant', symbols: 'Em7 → Am7 → Dm7 → G7 → C6', hear: 'Trace the roots while the melody takes one breath.' },
+  { n: 5, title: 'Secondary VI7', symbols: 'C6 → A7 → Dm7 → G7 → C6', hear: 'Hear C rise to C♯ and resolve to D.' },
+  { n: 6, title: 'A chain to V', symbols: 'Cmaj7 → D7 → G7 → Cmaj7', hear: 'Descend F♯–F–E through the last three chords.' },
+  { n: 7, title: 'Suspended cadence', symbols: 'Dm7 → G7sus4 → G7 → Cmaj7', hear: 'Delay C falling to B until the suspension releases.' },
+  { n: 8, title: 'The long circle', symbols: 'Cmaj7 → Fmaj7 → Bm7♭5 → Em7 → Am7 → Dm7 → G7 → Cmaj7', hear: 'Sing the roots before adding the chord tones.' },
+  { n: 9, title: 'Plagal close', symbols: 'C6 → F6 → C6', hear: 'Keep C above the move to F and back.' },
+  { n: 10, title: 'Tonic pedal', symbols: 'C → Dm7/C → F/C → C', hear: 'Shape the phrase above a sustained C bass.' },
+  { n: 11, title: 'Backdoor cadence', symbols: 'Fm7 → B♭7 → Cmaj7', hear: 'Sing A♭–A♭–G.' },
+  { n: 12, title: 'Borrowed minor iv', symbols: 'Cmaj7 → Fmaj7 → Fm6 → C6', hear: 'Follow A–A♭–G over the final changes.' },
+  { n: 13, title: 'A flat-six detour', symbols: 'C → A♭maj7 → G7 → C', hear: 'Keep C through the first change.' },
+  { n: 14, title: 'Parallel minor', symbols: 'Cmaj7 → Cm7 → F7 → Fm7 → G7 → Cmaj7', hear: 'Hear E fall to E♭, then A fall to A♭.' },
+  { n: 15, title: 'Minor plagal approach', symbols: 'Dm7 → Fm6 → C/E → C', hear: 'Set A–A♭–G against the bass.' },
+  { n: 16, title: 'Tritone substitution', symbols: 'Dm7 → D♭7 → Cmaj7', hear: 'Walk D–D♭–C in the bass.' },
+  { n: 17, title: 'Backdoor after IV', symbols: 'C6 → Fmaj7 → Fm7 → B♭7 → C6', hear: 'Sing the point where IV darkens.' },
+  { n: 18, title: 'Dameron turnaround', symbols: 'Cmaj7 → E♭maj7 → A♭maj7 → D♭maj7 → Cmaj7', hear: 'Hold C across the last change.' },
+  { n: 19, title: 'Chromatic mediant', symbols: 'Cmaj7 → E♭maj7 → Dm7 → G7 → Cmaj7', hear: 'Try G above the first three chords.' },
+  { n: 20, title: 'Borrowed flat seventh', symbols: 'C → B♭ → F/A → C/G → G7 → C', hear: 'Sing the bass B♭–A–G after the opening.' },
+  { n: 21, title: 'Ascending diminished chord', symbols: 'C6 → C♯°7 → Dm7 → G7 → C6', hear: 'Trace C–C♯–D under the upper voices.' },
+  { n: 22, title: 'Descending diminished chord', symbols: 'C/E → E♭°7 → Dm7 → G7 → C', hear: 'Play E–E♭–D first with the left hand alone.' },
+  { n: 23, title: 'Common-tone diminished', symbols: 'C → C°7 → C', hear: 'Keep C while E and G dip to E♭ and G♭.' },
+  { n: 24, title: 'Augmented approach', symbols: 'C → Caug → F → G7 → C', hear: 'Follow G–G♯–A.' },
+  { n: 25, title: 'A seven with a flatted fifth', symbols: 'C7(♭5) → Fmaj7 → Dm7 → G7 → C6', hear: 'Move G♭ to F and B♭ to A.' },
+  { n: 26, title: 'Dominant chain', symbols: 'E7 → A7 → D7 → G7 → C6', hear: 'Sing the roots; then add thirds and sevenths.' },
+  { n: 27, title: 'Visit the relative minor', symbols: 'Cmaj7 → Bm7♭5 → E7 → Am7 → Dm7 → G7 → C', hear: 'Let A minor rest briefly.' },
+  { n: 28, title: 'Visit the subdominant', symbols: 'Cmaj7 → Gm7 → C7 → Fmaj7 → G7 → C', hear: 'Listen for B♭ on the approach to F.' },
+  { n: 29, title: 'Lead into G', symbols: 'C → F♯°7 → G7 → C', hear: 'Retain C, then let it fall to B over G7.' },
+  { n: 30, title: 'Hold the dominant bass', symbols: 'C/G → A♭/G → G7 → C', hear: 'Leave G in place while the upper voices move.' },
+  { n: 31, title: 'Minor ii–V–i', symbols: 'Dm7♭5 → G7 → Cm', hear: 'Sing A♭–G–G.' },
+  { n: 32, title: 'Flat-nine cadence', symbols: 'Dm7♭5 → G7(♭9) → Cm6', hear: 'Let A♭ over G7 resolve to G.' },
+  { n: 33, title: 'Minor line cliché', symbols: 'Cm → Cm(maj7) → Cm7 → Cm6', hear: 'Follow C–B–B♭–A over the tonic.' },
+  { n: 34, title: 'Chromatic cabaret bass', symbols: 'Cm → Cm/B → Cm/B♭ → F/A → A♭ → G7 → Cm', hear: 'Give each bass step a syllable.' },
+  { n: 35, title: 'Minor lament', symbols: 'Cm → B♭ → A♭ → G7 → Cm', hear: 'Hear B natural over G7.' },
+  { n: 36, title: 'Minor iv cadence', symbols: 'Cm → Fm → G7 → Cm', hear: 'Place A♭ over Fm, then sing G.' },
+  { n: 37, title: 'Dorian color', symbols: 'Cm7 → F7 → Fm7 → G7 → Cm', hear: 'Compare A natural with A♭ over F.' },
+  { n: 38, title: 'Relative-major window', symbols: 'Cm → Fm7 → B♭7 → E♭maj7 → G7 → Cm', hear: 'Let E♭ major settle before returning.' },
+  { n: 39, title: 'Neapolitan approach', symbols: 'Cm → D♭/F → G7 → Cm', hear: 'Sing D♭–D above the approach to G7.' },
+  { n: 40, title: 'Minor plagal close', symbols: 'Cm → A♭maj7 → Fm6 → Cm/G → Cm', hear: 'Thread C through every change.' },
+  { n: 41, title: 'Major bass staircase', symbols: 'C → G/B → Am7 → C/G → Fmaj7 → C/E → Dm7 → G7 → C', hear: 'Sing the descending bass to D before the cadence.' },
+  { n: 42, title: 'Cabaret vamp', symbols: 'C6 → Dm7/G → C6 → G7(♭9) → C6', hear: 'Leave space after each answer for a spoken line.' },
+  { n: 43, title: 'Torch-song pedal tone', symbols: 'Cmaj9 → Am9 → Fmaj7 → Fm(maj7) → Cmaj7', hear: 'Keep E above the changing chords.' },
+  { n: 44, title: 'Entrance in three', symbols: 'C6 → E7/B → Am → A7/G → Dm/F → G7 → C', hear: 'Give each chord a bar of slow triple time.' },
+  { n: 45, title: 'Quick-change blues opening', symbols: 'C7 → F7 → C7', hear: 'Allow one, one and two measures respectively.' },
+  { n: 46, title: 'Blues middle four', symbols: 'F7 → F♯°7 → C7/G → A7', hear: 'Rise F–F♯–G, then point A7 toward Dm7.' },
+  { n: 47, title: 'Jazz-blues last four', symbols: 'Dm7 → G7 → C7 → A7 → Dm7 → G7', hear: 'Give the first two chords a bar each and the last four two beats each.' },
+  { n: 48, title: 'Stop-time punch line', symbols: 'Cm6 → A♭7 → G7 → Cm6', hear: 'Cut off each chord together and count the silence.' },
+  { n: 49, title: 'Delayed curtain call', symbols: 'C6 → Fm6 → C/G → G7sus4 → G7 → C6/9', hear: 'Wait an extra beat before resolving the suspension.' },
+  { n: 50, title: 'Major ending in a minor song', symbols: 'Cm → Fm6 → G7(♭9) → C6/9', hear: 'Sing the final E natural and hear the change of mode.' },
+]
+
+export const ATLAS_KEYS: Record<number, { notes: string[]; label: string; caption: string }> = {
+  5: { notes: ['G', 'B', 'D', 'F'], label: 'G7', caption: 'The cadence still turns on this tritone.' },
+  7: { notes: ['G', 'C', 'D', 'F'], label: 'G7sus4', caption: 'C has not yet fallen to B.' },
+  15: { notes: ['F', 'A♭', 'C', 'D'], label: 'Fm6', caption: 'Borrowed iv with a sixth. A♭ is the color.' },
+  16: { notes: ['D♭', 'F', 'A♭', 'C♭'], label: 'D♭7', caption: 'Tritone sub for G7. Bass walks D–D♭–C.' },
+  25: { notes: ['C', 'E', 'G♭', 'B♭'], label: 'C7(♭5)', caption: 'G♭ wants F. B♭ wants A.' },
+  29: { notes: ['F♯', 'A', 'C', 'E♭'], label: 'F♯°7', caption: 'Leading-tone diminished into G7.' },
+  32: { notes: ['C', 'E♭', 'G', 'A'], label: 'Cm6', caption: 'Tonic minor with a sixth. Not a random add.' },
+  39: { notes: ['F', 'A♭', 'D♭'], label: 'D♭/F', caption: 'Neapolitan in first inversion. D♭ wants D over G7.' },
+  43: { notes: ['F', 'A♭', 'C', 'E'], label: 'Fm(maj7)', caption: 'Torch color. The major seventh over minor iv.' },
+  50: { notes: ['C', 'E', 'G', 'A', 'D'], label: 'C6/9', caption: 'Major ending of a minor song. E natural is the news.' },
+}

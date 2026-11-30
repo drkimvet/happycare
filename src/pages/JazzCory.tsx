@@ -42,7 +42,7 @@ export function JazzCory({ mode }: { mode?: 'print' }) {
 
   return (
     <article>
-      <p className="kicker">Part IV · student case study · age 17</p>
+      <p className="kicker">Volume I · studio chorus in full · age 17</p>
       <h1>
         {CORY_META.student} — {CORY_META.title}
       </h1>
@@ -51,10 +51,17 @@ export function JazzCory({ mode }: { mode?: 'print' }) {
         chords. Make the ones you wrote speak.
       </p>
       <p>
+        Volume I uses bars 17–20 — Gmaj9 | D/F♯ | Aadd9 | E9 — as the shared chorus for thirteen artist workshops. Gm6
+        at bar 21 is the next door. Work the four bars first, then come back here for voicing and melody.
+      </p>
+      <p>
         Key {CORY_META.key}. {CORY_META.meter}. {CORY_META.pages} pages. Form {CORY_META.form}. Language:{' '}
         {CORY_META.language.toLowerCase()}.
       </p>
       <div className="row no-print">
+        <a className="btn ghost" href="#/jazz/v/chorus">
+          Four bars, thirteen choices
+        </a>
         <a className="btn" href="#/jazz/cory/print">
           Three-page chart
         </a>
