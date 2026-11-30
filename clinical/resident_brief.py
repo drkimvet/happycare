@@ -1902,6 +1902,45 @@ CEHDILI_SIGN_RE = re.compile(
 # sludge. Packet 384 still owns tetracycline
 # hepatotoxicity. Dogs and cats. Skip horse. Danan:
 # DILI is a diagnosis of exclusion. △ Plumb.
+CEHPANC_RE = re.compile(
+    r"cephalexin|"
+    r"cefazolin|"
+    r"cefaclor|"
+    r"cefpodoxime|"
+    r"cefovecin|"
+    r"ceftriaxone",
+    re.I,
+)
+CEHPANC_SIGN_RE = re.compile(
+    r"\bpancreatitis\b|"
+    r"\bpancreatic\b",
+    re.I,
+)
+# Packet 431: named cephalexin / cefazolin / cefaclor /
+# cefpodoxime / cefovecin / ceftriaxone plus
+# pancreatitis / pancreatic only. Do not fire
+# cephalosporin DILI (430). Do not fire
+# cephalosporin PG (429). Do not fire
+# cephalosporin Sweet (428). Do not fire
+# cephalosporin EM (427). Do not fire cephalosporin
+# DILE (426). Do not fire cephalosporin lichenoid
+# (425). Do not fire cephalosporin EBA (424). Do
+# not fire cephalosporin pemphigus (423). Do not
+# fire cephalosporin bullous pemphigoid (422). Do
+# not fire cephalosporin linear IgA (421). Do not
+# fire cephalosporin vasculitis (420). Do not fire
+# cephalosporin drug fever (419). Do not fire
+# cephalosporin FDE (418). Do not fire cephalosporin
+# SJS/TEN (416). Do not fire cephalosporin penicillin
+# cross-reactivity (391). Do not harvest a
+# cephalosporin mg/kg table. Do not fire on bare
+# cephalexin or bare vomiting. Do not fire on DILI,
+# PG, Sweet, EM, DILE, lichenoid, pemphigus,
+# pemphigoid, or EBA. Packet 316 still owns named
+# pancreatitis. Packet 405 still owns ceftriaxone
+# biliary sludge. Dogs and cats. Skip horse.
+# Mallory: drug-induced pancreatitis is a diagnosis
+# of exclusion. △ Plumb.
 CPR_RE = re.compile(r"\b(cpr|cpa|arrest|asystole|pea|recover)\b", re.I)
 ANAPHYLAXIS_RE = re.compile(
     r"\banaphylax|\banaphyla|\ballergic shock\b|\bvaccine reaction\b|\bhymenoptera\b|"
@@ -8774,6 +8813,11 @@ def analyze(
         and CEHDILI_RE.search(text)
         and CEHDILI_SIGN_RE.search(text)
     )
+    steal_cehpanc_dx = (
+        spec in {"dog", "cat"}
+        and CEHPANC_RE.search(text)
+        and CEHPANC_SIGN_RE.search(text)
+    )
     if fuo_named and not (
         steal_ie
         or steal_bart
@@ -9006,6 +9050,7 @@ def analyze(
         or steal_cehsweet_dx
         or steal_cehpg_dx
         or steal_cehdili_dx
+        or steal_cehpanc_dx
     ):
         if spec == "cat":
             fuo_loc = (
@@ -26270,6 +26315,104 @@ def analyze(
         if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
             hard_stops.append(
                 "Azotemic: still no NSAID, including for cephalosporin DILI."
+            )
+
+    cehpanc_named = (
+        spec in {"dog", "cat"}
+        and CEHPANC_RE.search(text)
+        and CEHPANC_SIGN_RE.search(text)
+    )
+    if cehpanc_named:
+        if spec == "cat":
+            cehpanc_loc = (
+                "Feline cephalosporin-associated pancreatitis. "
+                "Not a GI-alone."
+            )
+        else:
+            cehpanc_loc = (
+                "Canine cephalosporin-associated pancreatitis. "
+                "Not a GI-alone."
+            )
+        localization = (
+            f"{localization} Also {cehpanc_loc}"
+            if localization
+            else cehpanc_loc
+        )
+        hard_stops.append(
+            "Do not send cephalosporin pancreatitis home as "
+            "leftover vomiting. "
+            "Do not harvest a cephalosporin mg/kg table. "
+            "Mallory: drug-induced pancreatitis is a "
+            "diagnosis of exclusion. Stop the drug. "
+            "△ Plumb."
+        )
+        do_not.append(
+            "Do not call this a GI-alone. "
+            "Do not copy a cephalosporin recipe as lobby law. "
+            "Packet 430 still owns cephalosporin DILI. "
+            "Packet 429 still owns cephalosporin PG. "
+            "Packet 428 still owns cephalosporin Sweet. "
+            "Packet 427 still owns cephalosporin EM. "
+            "Packet 426 still owns cephalosporin DILE. "
+            "Packet 425 still owns cephalosporin lichenoid. "
+            "Packet 424 still owns cephalosporin EBA. "
+            "Packet 423 still owns cephalosporin pemphigus. "
+            "Packet 422 still owns cephalosporin bullous "
+            "pemphigoid. "
+            "Packet 421 still owns cephalosporin linear IgA. "
+            "Packet 420 still owns cephalosporin vasculitis. "
+            "Packet 419 still owns cephalosporin drug fever. "
+            "Packet 418 still owns cephalosporin FDE. "
+            "Packet 416 still owns cephalosporin SJS/TEN. "
+            "Packet 405 still owns ceftriaxone biliary "
+            "sludge. "
+            "Packet 391 still owns cephalosporin penicillin "
+            "cross-reactivity. "
+            "Packet 316 still owns named pancreatitis. "
+            "Bare vomiting without pancreatitis / pancreatic "
+            "language is not this loc. "
+            "Bare cephalexin without pancreatitis language "
+            "is not this loc. "
+            "DILI, PG, Sweet, EM, DILE, lichenoid, "
+            "pemphigus, pemphigoid, or EBA without "
+            "pancreatitis language is not this loc."
+        )
+        if spec == "cat":
+            do_next.append(
+                "Name feline cephalosporin-associated "
+                "pancreatitis. Not a GI-alone. Stop the "
+                "drug. △ Plumb. Packet 430 still owns DILI. "
+                "Packet 316 still owns named pancreatitis. "
+                "Do not copy a cephalosporin table."
+            )
+        else:
+            do_next.append(
+                "Name canine cephalosporin-associated "
+                "pancreatitis. Not a GI-alone. Stop the "
+                "drug. △ Plumb. Packet 430 still owns DILI. "
+                "Packet 316 still owns named pancreatitis. "
+                "Do not copy a cephalosporin table."
+            )
+        sources.append(
+            "Mallory Gastroenterology 1980 PMID 6986321. "
+            "Badalov Clin Gastroenterol Hepatol 2007 PMID "
+            "17395548. Trivedi J Clin Gastroenterol 2005 "
+            "PMID 16082282. Tenner 2013 is AP management, "
+            "not this loc. 2025 ceftriaxone pancreatitis "
+            "via sludge is recency, not this loc. 2017 "
+            "cephalexin AP case is recency, not this loc. "
+            "Packet 405 still owns sludge. Packet 316 still "
+            "owns named pancreatitis. Human chemistry is "
+            "not canine incidence. Do not harvest "
+            "cephalosporin mg/kg. Skip horse."
+        )
+        if DEX_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no DexSP, including for cephalosporin pancreatitis."
+            )
+        if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no NSAID, including for cephalosporin pancreatitis."
             )
 
     gastritis_named = spec in {"dog", "cat"} and GASTRITIS_DX_RE.search(text)

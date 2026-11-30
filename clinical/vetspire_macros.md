@@ -367,6 +367,7 @@ Suggested names are short so they show up after three letters.
 | `ddx-cehsweet` | Assessment | Canine cephalosporin-associated Sweet / not an allergy-alone |
 | `ddx-cehpg` | Assessment | Canine cephalosporin-associated PG / not an allergy-alone |
 | `ddx-cehdili` | Assessment | Canine cephalosporin-associated DILI / not a sepsis-alone |
+| `ddx-cehpanc` | Assessment | Canine cephalosporin-associated pancreatitis / not a GI-alone |
 | `ddx-uti` | Assessment | Sporadic cystitis |
 | `ddx-rabbit` | Assessment | Rabbit not eating |
 | `dc-master` | Discharge | Generic ER home |
@@ -487,6 +488,7 @@ Suggested names are short so they show up after three letters.
 | `dc-cehsweet` | Discharge | After cephalosporin / Sweet talk |
 | `dc-cehpg` | Discharge | After cephalosporin / PG talk |
 | `dc-cehdili` | Discharge | After cephalosporin / DILI talk |
+| `dc-cehpanc` | Discharge | After cephalosporin / pancreatitis talk |
 | `dc-ahds` | Discharge | AHDS / bloody diarrhea |
 | `dc-parvo` | Discharge | Parvo isolation / decline |
 | `dc-eclampsia` | Discharge | Eclampsia / nursing tetany |
@@ -5532,6 +5534,21 @@ DDX:
 Do not: harvest a cephalosporin mg/kg table. Call this a sepsis-alone. Treat leftover cephalexin plus an ALT as this loc. Treat 405 sludge as this loc.
 Do next: Name canine cephalosporin-associated DILI. Not a sepsis-alone. Stop the drug. △ Plumb. Packet 429 still owns PG. Packet 405 still owns sludge. Do not copy a cephalosporin table.
 
+### `ddx-cehpanc`
+
+Cephalosporin-associated pancreatitis — {{patient.name}}
+Canine cephalosporin-associated pancreatitis [yes / not]. Not a GI-alone [yes / not]. Stop the drug [ ]. Packet 430 cehdili [ ]. Packet 316 panc [ ]. Packet 405 sludge [ ]. Bare vomiting [ ]. Bare cephalexin [ ].
+
+DDX:
+1. Named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus pancreatitis / pancreatic — **Canine cephalosporin-associated pancreatitis. Not a GI-alone**
+2. Mallory Gastroenterology 1980 PMID 6986321: drug-induced pancreatitis is a diagnosis of exclusion. Stop the drug. △ Plumb
+3. Packet 430 owns cephalosporin DILI. Packet 429 owns cephalosporin PG. Packet 428 owns cephalosporin Sweet. Packet 427 owns cephalosporin EM. Packet 426 owns cephalosporin DILE. Packet 425 owns cephalosporin lichenoid. Packet 424 owns cephalosporin EBA. Packet 423 owns cephalosporin pemphigus. Packet 422 owns cephalosporin bullous pemphigoid. Packet 421 owns cephalosporin linear IgA. Packet 420 owns cephalosporin vasculitis. Packet 419 owns cephalosporin drug fever. Packet 418 owns cephalosporin FDE. Packet 416 owns cephalosporin SJS/TEN. Packet 405 owns ceftriaxone biliary sludge. Packet 391 owns penicillin cross-reactivity. Packet 316 owns named pancreatitis. Bare vomiting is not this loc
+4. Do not harvest a cephalosporin table. Badalov 2007 is Class I–IV DIP. Trivedi 2005 is cephalosporins not Class I. Tenner 2013 is AP management, not this loc. 2025 ceftriaxone pancreatitis via sludge is recency, not this loc
+5. Dog or cat can fire. Horse does not fire. Bare cephalexin or bare vomiting stays dark. Dual DILI plus pancreatitis concatenates 430 then this loc. Dual named pancreatitis concatenates 316 then this loc. Dual sludge stays 405. Do not copy a cephalosporin table
+
+Do not: harvest a cephalosporin mg/kg table. Call this a GI-alone. Treat leftover cephalexin plus vomiting as this loc. Treat 316 named pancreatitis as this loc.
+Do next: Name canine cephalosporin-associated pancreatitis. Not a GI-alone. Stop the drug. △ Plumb. Packet 430 still owns DILI. Packet 316 still owns named pancreatitis. Do not copy a cephalosporin table.
+
 ### `ddx-uti`
 
 Lower urinary — {{patient.name}}
@@ -6505,6 +6522,14 @@ Return now for a spreading painful ulcer, fever, collapse, or if {{patient.prono
 We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cephalexin, cefazolin, or ceftriaxone from home.
 
 Return now for yellow gums, vomiting, collapse, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
+
+### `dc-cehpanc`
+
+{{patient.name}} had pancreatitis around a cephalosporin antibiotic. That is not leftover-vomiting night and leftover cephalexin is not the treatment.
+
+We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cephalexin, cefazolin, or ceftriaxone from home.
+
+Return now for a painful belly, repeated vomiting, collapse, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
 
 ### `dc-ahds`
 

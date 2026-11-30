@@ -19348,6 +19348,133 @@ class ResidentBriefTests(unittest.TestCase):
         self.assertNotIn("feline cephalosporin-associated dili", loc)
         self.assertIsNone(b["mg_per_kg"])
 
+    def test_canine_cehpanc_is_not_a_gi_alone(self):
+        b = analyze("dog", "ceftriaxone, pancreatitis")
+        loc = b["localization"].lower()
+        self.assertIn("canine cephalosporin-associated pancreatitis", loc)
+        self.assertIn("not a gi-alone", loc)
+        joined = " ".join(b["hard_stops"] + b["do_not"] + b["do_next"]).lower()
+        self.assertIn(
+            "do not send cephalosporin pancreatitis home as leftover vomiting",
+            joined,
+        )
+        self.assertIn("cephalosporin mg/kg", joined)
+        self.assertNotIn("canine cephalosporin-associated dili", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephalexin_pancreatic_fires_cehpanc(self):
+        b = analyze("dog", "cephalexin, pancreatic")
+        loc = b["localization"].lower()
+        self.assertIn("canine cephalosporin-associated pancreatitis", loc)
+        self.assertIn("not a gi-alone", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cefazolin_pancreatitis_fires_cehpanc(self):
+        b = analyze("dog", "cefazolin, pancreatitis")
+        loc = b["localization"].lower()
+        self.assertIn("canine cephalosporin-associated pancreatitis", loc)
+        self.assertNotIn("canine cephalosporin-associated dili", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_feline_cefovecin_pancreatitis_fires_cehpanc(self):
+        b = analyze("cat", "cefovecin, pancreatitis")
+        loc = b["localization"].lower()
+        self.assertIn("feline cephalosporin-associated pancreatitis", loc)
+        self.assertIn("not a gi-alone", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehdili_concatenates_with_cehpanc(self):
+        b = analyze("dog", "cephalexin, DILI, pancreatitis")
+        loc = b["localization"].lower()
+        self.assertIn("canine cephalosporin-associated dili", loc)
+        self.assertIn("canine cephalosporin-associated pancreatitis", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_named_pancreatitis_concatenates_with_cehpanc(self):
+        b = analyze("dog", "cephalexin, pancreatitis")
+        loc = b["localization"].lower()
+        self.assertIn("canine pancreatitis", loc)
+        self.assertIn("canine cephalosporin-associated pancreatitis", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehdili_is_not_cehpanc(self):
+        b = analyze("dog", "cephalexin, DILI")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated dili", loc)
+        self.assertNotIn("canine cephalosporin-associated pancreatitis", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehpg_is_not_cehpanc(self):
+        b = analyze("dog", "cephalexin, pyoderma gangrenosum")
+        loc = (b["localization"] or "").lower()
+        self.assertIn(
+            "canine cephalosporin-associated pyoderma gangrenosum", loc
+        )
+        self.assertNotIn("canine cephalosporin-associated pancreatitis", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehsweet_is_not_cehpanc(self):
+        b = analyze("dog", "cephalexin, Sweet syndrome")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated sweet syndrome", loc)
+        self.assertNotIn("canine cephalosporin-associated pancreatitis", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehem_is_not_cehpanc(self):
+        b = analyze("dog", "cephalexin, erythema multiforme")
+        loc = (b["localization"] or "").lower()
+        self.assertIn(
+            "canine cephalosporin-associated erythema multiforme", loc
+        )
+        self.assertNotIn("canine cephalosporin-associated pancreatitis", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_ceftriaxone_sludge_is_not_cehpanc(self):
+        b = analyze("dog", "ceftriaxone, biliary sludge")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine ceftriaxone biliary sludge", loc)
+        self.assertNotIn("canine cephalosporin-associated pancreatitis", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_named_pancreatitis_without_ceph_is_not_cehpanc(self):
+        b = analyze("dog", "pancreatitis")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine pancreatitis", loc)
+        self.assertNotIn("canine cephalosporin-associated pancreatitis", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephcross_is_not_cehpanc(self):
+        b = analyze("dog", "cephalexin, penicillin allergy")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin penicillin cross-reactivity", loc)
+        self.assertNotIn("canine cephalosporin-associated pancreatitis", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_bare_cephalexin_is_not_cehpanc(self):
+        b = analyze("dog", "cephalexin")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin-associated pancreatitis", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_bare_vomiting_is_not_cehpanc(self):
+        b = analyze("dog", "vomiting")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin-associated pancreatitis", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephalexin_vomiting_is_not_cehpanc(self):
+        b = analyze("dog", "cephalexin, vomiting")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin-associated pancreatitis", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_horse_is_not_cehpanc(self):
+        b = analyze("horse", "ceftriaxone, pancreatitis")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin-associated pancreatitis", loc)
+        self.assertNotIn("feline cephalosporin-associated pancreatitis", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
     def test_pancreatitis_jaundice_concatenates_not_mucocele(self):
         b = analyze("dog", "pancreatitis, jaundice")
         loc = (b["localization"] or "").lower()
