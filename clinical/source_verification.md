@@ -7728,3 +7728,46 @@ Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / 
 - Attending: If the query is “ceftriaxone, biliary sludge,” why does 405 fire and this gate stay dark?
 - Attending: Horse ceftriaxone plus pancreatitis — fire or skip?
 - Attending: Cat plus cefazolin plus pancreatic — which locs fire, and why?
+
+## 432. Canine cephalosporin-associated eosinophilic pneumonia (Carrington NEJM 1969)
+
+No dedicated Plunkett cephalosporin-eosinophilic-pneumonia chapter in the owned SA EM splits. Carrington/Addington/Gaensler *N Engl J Med* 1969 PMID 5773637 (400 cites, Boston University / Yale — loc-fit: chronic eosinophilic pneumonia; photographic-negative peripheral infiltrate; rapid steroid response). Allen/Davis *Am J Respir Crit Care Med* 1994 PMID 7952571 (294 cites, RCR 10.54, Ohio State University — loc-fit: eosinophilic lung diseases). Solomon/Schwarz *Semin Respir Crit Care Med* 2006 PMID 16612770 (78 cites, RCR 2.57 — loc-fit: antibiotics and NSAIDs are the most commonly reported drugs; indistinguishable from idiopathic EP; stop the agent). Allen *Clin Chest Med* 2004 PMID 15062599 (81 cites, RCR 2.78, Ohio State — loc-fit: drug-induced eosinophilic lung disease is a diagnosis of exclusion). Bartal *Medicine* 2018 PMID 29369189 is recency, not this loc. 2021 cefepime EP is recency, not this loc. Smith/Weinstein *BMJ* 1987 cephalexin PIE is loc-fit named-drug, low-cite, do not overweight. PubMed weight (NIH iCite 2026-11-30; citations / journal / affiliation, not recency): loc-fit chemistry is Carrington 1969 plus Allen 1994 plus Solomon 2006. Do not overweight 2018/2021 recency. Packet 410 still owns cefepime neurotoxicity, not this loc. Packet 431 still owns cephalosporin pancreatitis. Packet 430 still owns cephalosporin DILI. Human chemistry is not canine incidence. Packet 429 still owns cephalosporin PG. Packet 428 still owns cephalosporin Sweet. Packet 427 still owns cephalosporin EM. Packet 426 still owns cephalosporin DILE. Packet 425 still owns cephalosporin lichenoid. Packet 424 still owns cephalosporin EBA. Packet 423 still owns cephalosporin pemphigus. Packet 422 still owns cephalosporin bullous pemphigoid. Packet 421 still owns cephalosporin linear IgA. Packet 420 still owns cephalosporin vasculitis. Packet 419 still owns cephalosporin drug fever. Packet 418 still owns cephalosporin FDE. Packet 416 still owns cephalosporin SJS/TEN. Packet 391 still owns penicillin cross-reactivity. Do not harvest a cephalosporin mg/kg table as lobby law. Do not fire on bare cephalexin. Do not fire on bare cough. Do not fire `\bPIE\b` as leftover pie. Do not fire on pancreatitis, DILI, PG, Sweet, EM, DILE, lichenoid, pemphigus, pemphigoid, or EBA. Dogs and cats. Skip horse.
+
+Agree with Carrington / Allen: **named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus eosinophilic pneumonia / PIE / pulmonary infiltrates with eosinophilia is not a pneumonia-alone.** Stop the drug. Printed cephalosporin mg/kg stay on the page (`△ Plumb`).
+
+Night split: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus eosinophilic pneumonia / PIE / pulmonary infiltrates with eosinophilia is canine (or feline) cephalosporin-associated eosinophilic pneumonia; not a pneumonia-alone. Bare cephalexin stays dark. Bare cough stays dark. Leftover pie stays dark. Dual pancreatitis plus PIE concatenates 431 then 432. Dual DILI stays 430. Horse does not fire.
+
+Book/public traps:
+
+- Do not harvest a cephalosporin mg/kg table.
+- Do not call this a pneumonia-alone.
+- Do not send cephalosporin PIE home as leftover cough.
+- Do not treat leftover pie as this loc.
+- Do not treat cephalosporin pancreatitis (431) as this loc.
+- Do not treat cephalosporin DILI (430) as this loc.
+- Do not treat cephalosporin PG (429) as this loc.
+- Do not treat cephalosporin Sweet (428) as this loc.
+- Do not treat cephalosporin EM (427) as this loc.
+- Do not treat cephalosporin DILE (426) as this loc.
+- Do not treat cephalosporin lichenoid (425) as this loc.
+- Do not treat cephalosporin EBA (424) as this loc.
+- Do not treat cephalosporin pemphigus (423) as this loc.
+- Do not treat cephalosporin bullous pemphigoid (422) as this loc.
+- Do not treat cephalosporin linear IgA (421) as this loc.
+- Do not treat cephalosporin vasculitis (420) as this loc.
+- Do not treat cephalosporin drug fever (419) as this loc.
+- Do not treat cephalosporin FDE (418) as this loc.
+- Do not treat cephalosporin SJS/TEN (416) as this loc.
+- Do not treat penicillin cross-reactivity (391) as this loc.
+- Do not treat cefepime neurotoxicity (410) as this loc.
+
+Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus eosinophilic pneumonia / PIE / pulmonary infiltrates with eosinophilia → **Canine cephalosporin-associated eosinophilic pneumonia. Not a pneumonia-alone.** Stop the drug. △ Plumb.
+
+가채점 (original; not official NAVLE/board):
+- NAVLE 1: Why is ceftriaxone plus eosinophilic pneumonia not a leftover-cephalexin cough night?
+- NAVLE 2: Why does cephalexin plus leftover pie stay dark?
+- NAVLE 3: Dual-named “cephalexin, pancreatitis, eosinophilic pneumonia” — which locs should fire, and why?
+- Oral: How do you tell the owner that leftover cephalexin is not the cough plan without inventing a mg/kg table?
+- Attending: If the query is “cephalexin, cough,” why does this gate stay dark?
+- Attending: Horse ceftriaxone plus PIE — fire or skip?
+- Attending: Cat plus cefazolin plus pulmonary infiltrates with eosinophilia — which locs fire, and why?

@@ -1941,6 +1941,51 @@ CEHPANC_SIGN_RE = re.compile(
 # biliary sludge. Dogs and cats. Skip horse.
 # Mallory: drug-induced pancreatitis is a diagnosis
 # of exclusion. △ Plumb.
+CEHPIE_RE = re.compile(
+    r"cephalexin|"
+    r"cefazolin|"
+    r"cefaclor|"
+    r"cefpodoxime|"
+    r"cefovecin|"
+    r"ceftriaxone",
+    re.I,
+)
+CEHPIE_SIGN_RE = re.compile(
+    r"eosinophilic pneumonia|"
+    r"pulmonary infiltrates? with eosinophilia|"
+    r"(?<!leftover )(?<!ate )(?<!eating )(?<!pumpkin )"
+    r"(?<!apple )(?<!cherry )(?<!meat )"
+    r"\bpie\b(?!\s*(chart|crust|filling|slice|pumpkin|"
+    r"apple|cherry|meat|a\s+la))",
+    re.I,
+)
+# Packet 432: named cephalexin / cefazolin / cefaclor /
+# cefpodoxime / cefovecin / ceftriaxone plus
+# eosinophilic pneumonia / PIE / pulmonary
+# infiltrates with eosinophilia only. Do not fire
+# \bPIE\b as leftover pie. Do not fire
+# cephalosporin pancreatitis (431). Do not fire
+# cephalosporin DILI (430). Do not fire
+# cephalosporin PG (429). Do not fire
+# cephalosporin Sweet (428). Do not fire
+# cephalosporin EM (427). Do not fire cephalosporin
+# DILE (426). Do not fire cephalosporin lichenoid
+# (425). Do not fire cephalosporin EBA (424). Do
+# not fire cephalosporin pemphigus (423). Do not
+# fire cephalosporin bullous pemphigoid (422). Do
+# not fire cephalosporin linear IgA (421). Do not
+# fire cephalosporin vasculitis (420). Do not fire
+# cephalosporin drug fever (419). Do not fire
+# cephalosporin FDE (418). Do not fire cephalosporin
+# SJS/TEN (416). Do not fire cephalosporin penicillin
+# cross-reactivity (391). Do not harvest a
+# cephalosporin mg/kg table. Do not fire on bare
+# cephalexin or bare cough. Do not fire on
+# pancreatitis, DILI, PG, Sweet, EM, DILE,
+# lichenoid, pemphigus, pemphigoid, or EBA. Dogs
+# and cats. Skip horse. Carrington: eosinophilic
+# pneumonia has a distinctive peripheral infiltrate.
+# △ Plumb.
 CPR_RE = re.compile(r"\b(cpr|cpa|arrest|asystole|pea|recover)\b", re.I)
 ANAPHYLAXIS_RE = re.compile(
     r"\banaphylax|\banaphyla|\ballergic shock\b|\bvaccine reaction\b|\bhymenoptera\b|"
@@ -8818,6 +8863,11 @@ def analyze(
         and CEHPANC_RE.search(text)
         and CEHPANC_SIGN_RE.search(text)
     )
+    steal_cehpie_dx = (
+        spec in {"dog", "cat"}
+        and CEHPIE_RE.search(text)
+        and CEHPIE_SIGN_RE.search(text)
+    )
     if fuo_named and not (
         steal_ie
         or steal_bart
@@ -9051,6 +9101,7 @@ def analyze(
         or steal_cehpg_dx
         or steal_cehdili_dx
         or steal_cehpanc_dx
+        or steal_cehpie_dx
     ):
         if spec == "cat":
             fuo_loc = (
@@ -26413,6 +26464,105 @@ def analyze(
         if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
             hard_stops.append(
                 "Azotemic: still no NSAID, including for cephalosporin pancreatitis."
+            )
+
+    cehpie_named = (
+        spec in {"dog", "cat"}
+        and CEHPIE_RE.search(text)
+        and CEHPIE_SIGN_RE.search(text)
+    )
+    if cehpie_named:
+        if spec == "cat":
+            cehpie_loc = (
+                "Feline cephalosporin-associated eosinophilic "
+                "pneumonia. Not a pneumonia-alone."
+            )
+        else:
+            cehpie_loc = (
+                "Canine cephalosporin-associated eosinophilic "
+                "pneumonia. Not a pneumonia-alone."
+            )
+        localization = (
+            f"{localization} Also {cehpie_loc}"
+            if localization
+            else cehpie_loc
+        )
+        hard_stops.append(
+            "Do not send cephalosporin PIE home as leftover "
+            "cough. "
+            "Do not harvest a cephalosporin mg/kg table. "
+            "Carrington: eosinophilic pneumonia has a "
+            "distinctive peripheral infiltrate. Stop the "
+            "drug. "
+            "△ Plumb."
+        )
+        do_not.append(
+            "Do not call this a pneumonia-alone. "
+            "Do not copy a cephalosporin recipe as lobby law. "
+            "Packet 431 still owns cephalosporin "
+            "pancreatitis. "
+            "Packet 430 still owns cephalosporin DILI. "
+            "Packet 429 still owns cephalosporin PG. "
+            "Packet 428 still owns cephalosporin Sweet. "
+            "Packet 427 still owns cephalosporin EM. "
+            "Packet 426 still owns cephalosporin DILE. "
+            "Packet 425 still owns cephalosporin lichenoid. "
+            "Packet 424 still owns cephalosporin EBA. "
+            "Packet 423 still owns cephalosporin pemphigus. "
+            "Packet 422 still owns cephalosporin bullous "
+            "pemphigoid. "
+            "Packet 421 still owns cephalosporin linear IgA. "
+            "Packet 420 still owns cephalosporin vasculitis. "
+            "Packet 419 still owns cephalosporin drug fever. "
+            "Packet 418 still owns cephalosporin FDE. "
+            "Packet 416 still owns cephalosporin SJS/TEN. "
+            "Packet 391 still owns cephalosporin penicillin "
+            "cross-reactivity. "
+            "Bare cough without eosinophilic pneumonia / "
+            "PIE / pulmonary infiltrates with eosinophilia "
+            "language is not this loc. "
+            "Bare PIE as leftover pie is not this loc. "
+            "Bare cephalexin without PIE language is not "
+            "this loc. "
+            "Pancreatitis, DILI, PG, Sweet, EM, DILE, "
+            "lichenoid, pemphigus, pemphigoid, or EBA "
+            "without PIE language is not this loc."
+        )
+        if spec == "cat":
+            do_next.append(
+                "Name feline cephalosporin-associated "
+                "eosinophilic pneumonia. Not a "
+                "pneumonia-alone. Stop the drug. △ Plumb. "
+                "Packet 431 still owns pancreatitis. Do not "
+                "copy a cephalosporin table."
+            )
+        else:
+            do_next.append(
+                "Name canine cephalosporin-associated "
+                "eosinophilic pneumonia. Not a "
+                "pneumonia-alone. Stop the drug. △ Plumb. "
+                "Packet 431 still owns pancreatitis. Do not "
+                "copy a cephalosporin table."
+            )
+        sources.append(
+            "Carrington N Engl J Med 1969 PMID 5773637. "
+            "Allen Am J Respir Crit Care Med 1994 PMID "
+            "7952571. Solomon Semin Respir Crit Care Med "
+            "2006 PMID 16612770. Allen Clin Chest Med 2004 "
+            "PMID 15062599. Bartal 2018 is recency, not "
+            "this loc. 2021 cefepime EP is recency, not "
+            "this loc. Packet 410 still owns cefepime "
+            "neurotoxicity. Human chemistry is not canine "
+            "incidence. Do not harvest cephalosporin "
+            "mg/kg. Skip horse."
+        )
+        if DEX_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no DexSP, including for cephalosporin PIE."
+            )
+        if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no NSAID, including for cephalosporin PIE."
             )
 
     gastritis_named = spec in {"dog", "cat"} and GASTRITIS_DX_RE.search(text)
