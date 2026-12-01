@@ -379,6 +379,7 @@ Suggested names are short so they show up after three letters.
 | `ddx-cehadem` | Assessment | Canine cephalosporin-associated ADEM / not a seizure-alone |
 | `ddx-cehgbs` | Assessment | Canine cephalosporin-associated Guillain-Barré / not a seizure-alone |
 | `ddx-cehcidp` | Assessment | Canine cephalosporin-associated CIDP / not a seizure-alone |
+| `ddx-cehmfs` | Assessment | Canine cephalosporin-associated Miller Fisher / not a seizure-alone |
 | `ddx-uti` | Assessment | Sporadic cystitis |
 | `ddx-rabbit` | Assessment | Rabbit not eating |
 | `dc-master` | Discharge | Generic ER home |
@@ -511,6 +512,7 @@ Suggested names are short so they show up after three letters.
 | `dc-cehadem` | Discharge | After cephalosporin / ADEM talk |
 | `dc-cehgbs` | Discharge | After cephalosporin / Guillain-Barré talk |
 | `dc-cehcidp` | Discharge | After cephalosporin / CIDP talk |
+| `dc-cehmfs` | Discharge | After cephalosporin / Miller Fisher talk |
 | `dc-ahds` | Discharge | AHDS / bloody diarrhea |
 | `dc-parvo` | Discharge | Parvo isolation / decline |
 | `dc-eclampsia` | Discharge | Eclampsia / nursing tetany |
@@ -5736,6 +5738,21 @@ DDX:
 Do not: harvest a cephalosporin mg/kg table. Call this a seizure-alone. Treat leftover Guillain-Barré as this loc. Treat 441 Guillain-Barré as this loc. Treat 440 ADEM as this loc.
 Do next: Name canine cephalosporin-associated CIDP. Not a seizure-alone. Stop the drug. △ Plumb. Packet 441 still owns Guillain-Barré. Packet 440 still owns ADEM. Do not copy a cephalosporin table.
 
+### `ddx-cehmfs`
+
+Cephalosporin-associated Miller Fisher — {{patient.name}}
+Canine cephalosporin-associated Miller Fisher [yes / not]. Not a seizure-alone [yes / not]. Stop the drug [ ]. Packet 442 cehcidp [ ]. Packet 441 cehgbs [ ]. Packet 440 cehadem [ ]. Packet 401 cehcsf [ ]. Bare seizure [ ]. Empiric ceftriaxone [ ]. Bare cephalexin [ ].
+
+DDX:
+1. Named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus Miller Fisher / Miller-Fisher / anti-GQ1b — **Canine cephalosporin-associated Miller Fisher. Not a seizure-alone**
+2. Fisher N Engl J Med 1956 PMID 13334797: Miller Fisher is ophthalmoplegia, ataxia, and areflexia, not leftover GBS. Stop the drug. △ Plumb
+3. Packet 442 owns cephalosporin CIDP. Packet 441 owns cephalosporin Guillain-Barré. Packet 440 owns cephalosporin ADEM. Packet 439 owns cephalosporin myelitis. Packet 438 owns cephalosporin encephalitis. Packet 437 owns cephalosporin aseptic meningitis. Packet 401 owns cephalosporin poor CSF. Packet 402 owns cephalosporin seizures. Packet 410 owns cefepime neurotoxicity. Packet 436 owns cephalosporin pericarditis. Packet 435 owns cephalosporin myocarditis. Packet 434 owns cephalosporin BOOP. Packet 433 owns cephalosporin HP. Packet 432 owns cephalosporin PIE. Packet 431 owns cephalosporin pancreatitis. Packet 430 owns cephalosporin DILI. Packet 429 owns cephalosporin PG. Packet 428 owns cephalosporin Sweet. Packet 427 owns cephalosporin EM. Packet 426 owns cephalosporin DILE. Packet 425 owns cephalosporin lichenoid. Packet 424 owns cephalosporin EBA. Packet 423 owns cephalosporin pemphigus. Packet 422 owns cephalosporin bullous pemphigoid. Packet 421 owns cephalosporin linear IgA. Packet 420 owns cephalosporin vasculitis. Packet 419 owns cephalosporin drug fever. Packet 418 owns cephalosporin FDE. Packet 416 owns cephalosporin SJS/TEN. Packet 415 owns cephalosporin DRESS. Packet 391 owns penicillin cross-reactivity. Bare seizure is not this loc. CIDP without Miller Fisher language is not this loc. Guillain-Barré without Miller Fisher language is not this loc. Empiric ceftriaxone for Campylobacter / Lyme Miller Fisher is leftover-infectious treatment, not this loc
+4. Do not harvest a cephalosporin table. Chiba 1993 is anti-GQ1b ophthalmoplegia chemistry. Chiba 1992 is anti-GQ1b as a Miller Fisher marker. Empiric-ceftriaxone Campylobacter recency is not this loc
+5. Dog or cat can fire. Horse does not fire. Bare cephalexin or bare seizure stays dark. Dual Miller Fisher without CSF / encephalitis language fires this loc without 401. Dual CIDP stays 442. Dual GBS stays 441. Dual ADEM stays 440. Dual empiric-ceftriaxone as leftover-infectious Campylobacter coverage is not this loc. Do not copy a cephalosporin table
+
+Do not: harvest a cephalosporin mg/kg table. Call this a seizure-alone. Treat leftover Guillain-Barré as this loc. Treat 442 CIDP as this loc. Treat 441 Guillain-Barré as this loc.
+Do next: Name canine cephalosporin-associated Miller Fisher. Not a seizure-alone. Stop the drug. △ Plumb. Packet 442 still owns CIDP. Packet 441 still owns Guillain-Barré. Do not copy a cephalosporin table.
+
 ### `ddx-uti`
 
 Lower urinary — {{patient.name}}
@@ -6801,6 +6818,14 @@ Return now for collapse, worse weakness, inability to walk, or if {{patient.pron
 ### `dc-cehcidp`
 
 {{patient.name}} had CIDP around a cephalosporin antibiotic. That is not leftover-Guillain-Barré night and leftover cephalexin is not the treatment.
+
+We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cephalexin, cefazolin, or ceftriaxone from home.
+
+Return now for collapse, worse weakness, inability to walk, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
+
+### `dc-cehmfs`
+
+{{patient.name}} had Miller Fisher around a cephalosporin antibiotic. That is not leftover-Guillain-Barré night and leftover cephalexin is not the treatment.
 
 We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cephalexin, cefazolin, or ceftriaxone from home.
 
