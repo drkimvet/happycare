@@ -7954,3 +7954,54 @@ Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / 
 - Attending: If the query is “ceftriaxone, Kounis,” why does this gate stay dark?
 - Attending: Horse ceftriaxone plus pericarditis — fire or skip?
 - Attending: Cat plus cefazolin plus pericardial inflammation — which locs fire, and why?
+
+## 437. Canine cephalosporin-associated aseptic meningitis (Moris 1999)
+
+No dedicated Plunkett cephalosporin-aseptic-meningitis chapter in the owned SA EM splits. Moris/Garcia-Monco *Arch Intern Med* 1999 PMID 10371226 (135 cites, RCR 4.82 — loc-fit: DIAM is a diagnosis of exclusion; NSAIDs, antimicrobials, IVIG, OKT3; CSF cannot distinguish DIAM from infectious meningitis). Jolles/Sewell/Leighton *Drug Saf* 2000 PMID 10738845 (111 cites, RCR 3.50 — loc-fit: DIAM diagnosis and management). Marinac *Ann Pharmacother* 1992 PMID 1611165 (71 cites, RCR 3.93 — loc-fit: drug- and chemical-induced aseptic meningitis; delayed hypersensitivity vs direct irritation). Creel/Hurtt *Ann Neurol* 1995 PMID 7778857 (29 cites, RCR 1.38 — loc-fit named-drug: recurrent aseptic meningitis with cephalexin, cefazolin, and ceftazidime). Nakajima *J Child Neurol* 2007 PMID 17641271 is recency, do not overweight. Bihan *Br J Clin Pharmacol* 2019 PMID 31318079 is recency pharmacovigilance, do not overweight. PubMed weight (NIH iCite 2026-11-30; citations / journal / affiliation, not recency): loc-fit chemistry is Moris 1999 plus Jolles 2000 plus Marinac 1992. Do not overweight 2019 recency. Packet 401 still owns cephalosporin poor CSF penetration (infectious meningitis / encephalitis / CSF / blood-brain without aseptic language). Packet 402 still owns cephalosporin seizures. Packet 410 still owns cefepime neurotoxicity. Packet 436 still owns pericarditis. Packet 435 still owns myocarditis. Packet 415 still owns DRESS. Human chemistry is not canine incidence. Packet 434 still owns BOOP. Packet 433 still owns HP. Packet 432 still owns PIE. Packet 431 still owns pancreatitis. Packet 430 still owns DILI. Packet 429 still owns PG. Packet 428 still owns Sweet. Packet 427 still owns EM. Packet 426 still owns DILE. Packet 425 still owns lichenoid. Packet 424 still owns EBA. Packet 423 still owns pemphigus. Packet 422 still owns bullous pemphigoid. Packet 421 still owns linear IgA. Packet 420 still owns vasculitis. Packet 419 still owns drug fever. Packet 418 still owns FDE. Packet 416 still owns SJS/TEN. Packet 391 still owns penicillin cross-reactivity. Do not harvest a cephalosporin mg/kg table as lobby law. Do not fire on bare cephalexin. Do not fire on bare neck pain. Do not fire on infectious meningitis without aseptic / chemical / sterile language. Do not fire on pericarditis, myocarditis, BOOP, HP, PIE, pancreatitis, DILI, PG, Sweet, EM, DILE, lichenoid, pemphigus, pemphigoid, or EBA. Dogs and cats. Skip horse.
+
+Agree with Moris / Jolles / Marinac: **named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus aseptic meningitis / chemical meningitis / sterile meningitis is not a meningitis-alone.** Stop the drug. Printed cephalosporin mg/kg stay on the page (`△ Plumb`).
+
+Night split: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus aseptic meningitis / chemical meningitis / sterile meningitis is canine (or feline) cephalosporin-associated aseptic meningitis; not a meningitis-alone. Bare cephalexin stays dark. Bare neck pain stays dark. Dual first-generation plus aseptic meningitis concatenates 401 then 437. Dual infectious meningitis without aseptic language stays 401. Dual ceftriaxone plus aseptic meningitis fires 437 without 401 (ceftriaxone is not a 401 drug). Horse does not fire.
+
+Book/public traps:
+
+- Do not harvest a cephalosporin mg/kg table.
+- Do not call this a meningitis-alone.
+- Do not send cephalosporin aseptic meningitis home as leftover infectious meningitis.
+- Do not treat infectious meningitis without aseptic / chemical / sterile language as this loc.
+- Do not treat cephalosporin poor CSF (401) as this loc.
+- Do not treat cephalosporin seizures (402) as this loc.
+- Do not treat cefepime neurotoxicity (410) as this loc.
+- Do not treat cephalosporin pericarditis (436) as this loc.
+- Do not treat cephalosporin myocarditis (435) as this loc.
+- Do not treat cephalosporin DRESS (415) as this loc.
+- Do not treat cephalosporin BOOP (434) as this loc.
+- Do not treat cephalosporin HP (433) as this loc.
+- Do not treat cephalosporin PIE (432) as this loc.
+- Do not treat cephalosporin pancreatitis (431) as this loc.
+- Do not treat cephalosporin DILI (430) as this loc.
+- Do not treat cephalosporin PG (429) as this loc.
+- Do not treat cephalosporin Sweet (428) as this loc.
+- Do not treat cephalosporin EM (427) as this loc.
+- Do not treat cephalosporin DILE (426) as this loc.
+- Do not treat cephalosporin lichenoid (425) as this loc.
+- Do not treat cephalosporin EBA (424) as this loc.
+- Do not treat cephalosporin pemphigus (423) as this loc.
+- Do not treat cephalosporin bullous pemphigoid (422) as this loc.
+- Do not treat cephalosporin linear IgA (421) as this loc.
+- Do not treat cephalosporin vasculitis (420) as this loc.
+- Do not treat cephalosporin drug fever (419) as this loc.
+- Do not treat cephalosporin FDE (418) as this loc.
+- Do not treat cephalosporin SJS/TEN (416) as this loc.
+- Do not treat penicillin cross-reactivity (391) as this loc.
+
+Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus aseptic meningitis / chemical meningitis / sterile meningitis → **Canine cephalosporin-associated aseptic meningitis. Not a meningitis-alone.** Stop the drug. △ Plumb.
+
+가채점 (original; not official NAVLE/board):
+- NAVLE 1: Why is ceftriaxone plus aseptic meningitis not leftover-cephalexin infectious-meningitis night?
+- NAVLE 2: Why does cephalexin plus meningitis without aseptic / chemical / sterile language stay 401, not this loc?
+- NAVLE 3: Dual-named “cephalexin, aseptic meningitis” — which locs should fire, and why?
+- Oral: How do you tell the owner that leftover cephalexin is not the meningitis plan without inventing a mg/kg table?
+- Attending: If the query is “cephalexin, neck pain,” why does this gate stay dark?
+- Attending: Horse ceftriaxone plus aseptic meningitis — fire or skip?
+- Attending: Cat plus cefazolin plus chemical meningitis — which locs fire, and why?
