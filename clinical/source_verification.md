@@ -8226,3 +8226,63 @@ Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / 
 - Attending: If the query is “ceftriaxone, myelitis,” why does this gate stay dark?
 - Attending: Horse ceftriaxone plus Guillain-Barré — fire or skip?
 - Attending: Cat plus cefazolin plus acute polyradiculoneuritis — which loc fires, and why?
+
+## 442. Canine cephalosporin-associated CIDP (Van den Bergh 2010)
+
+No dedicated Plunkett cephalosporin-CIDP chapter in the owned SA EM splits. Dyck et al. *Mayo Clin Proc* 1975 PMID 1186294 (724 cites, RCR 26.24 — loc-fit: coined chronic inflammatory polyradiculoneuropathy). Van den Bergh et al. *J Peripher Nerv Syst* 2010 PMID 20433600 (435 cites, RCR 15.50 — loc-fit: EFNS/PNS first-revision CIDP guideline; typical CIDP is a progressive or relapsing symmetrical polyradiculoneuropathy over more than 2 months). Empiric ceftriaxone for nocardiosis on CIDP immunosuppression (Yan 2024 PMID 38875438) is leftover-infectious treatment, not this loc — leftover ceftriaxone is the antimicrobial, not the cause. Ceftriaxone encephalopathy recency is 410-adjacent, not CIDP. PubMed weight (NIH iCite 2026-12-01; citations / journal / affiliation, not recency): loc-fit chemistry is Dyck 1975 plus Van den Bergh 2010. Do not overweight leftover-ceftriaxone-as-nocardiosis-treatment recency. Packet 441 still owns Guillain-Barré. Packet 440 still owns ADEM. Packet 439 still owns myelitis. Packet 438 still owns encephalitis. Packet 437 still owns aseptic meningitis. Packet 401 still owns cephalosporin poor CSF penetration. Dual CIDP without CSF / encephalitis / meningitis language fires 442 without 401. Dual GBS stays 441, not this loc. Dual ADEM stays 440, not this loc. Dual myelitis stays 439, not this loc. Dual first-generation plus encephalitis stays 401 then 438, not this loc. Packet 402 still owns cephalosporin seizures. Packet 410 still owns cefepime neurotoxicity. Packet 436 still owns pericarditis. Packet 435 still owns myocarditis. Packet 415 still owns DRESS. Human chemistry is not canine incidence. Packet 434 still owns BOOP. Packet 433 still owns HP. Packet 432 still owns PIE. Packet 431 still owns pancreatitis. Packet 430 still owns DILI. Packet 429 still owns PG. Packet 428 still owns Sweet. Packet 427 still owns EM. Packet 426 still owns DILE. Packet 425 still owns lichenoid. Packet 424 still owns EBA. Packet 423 still owns pemphigus. Packet 422 still owns bullous pemphigoid. Packet 421 still owns linear IgA. Packet 420 still owns vasculitis. Packet 419 still owns drug fever. Packet 418 still owns FDE. Packet 416 still owns SJS/TEN. Packet 391 still owns penicillin cross-reactivity. Do not harvest a cephalosporin mg/kg table as lobby law. Do not fire on bare cephalexin. Do not fire on bare seizure. Do not fire on Guillain-Barré without CIDP language. Do not fire on ADEM without CIDP language. Do not fire on myelitis without CIDP language. Do not fire on encephalitis without CIDP language. Do not fire on aseptic meningitis, pericarditis, myocarditis, BOOP, HP, PIE, pancreatitis, DILI, PG, Sweet, EM, DILE, lichenoid, pemphigus, pemphigoid, or EBA. Dogs and cats. Skip horse.
+
+Agree with Dyck / Van den Bergh: **named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus CIDP / chronic inflammatory demyelinating polyneuropathy / chronic inflammatory demyelinating polyradiculoneuropathy is not a seizure-alone.** Stop the drug. Printed cephalosporin mg/kg stay on the page (`△ Plumb`).
+
+Night split: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus CIDP / chronic inflammatory demyelinating polyneuropathy / chronic inflammatory demyelinating polyradiculoneuropathy is canine (or feline) cephalosporin-associated CIDP; not a seizure-alone. Bare cephalexin stays dark. Bare seizure stays dark. Dual CIDP without CSF / encephalitis language fires 442 without 401. Dual GBS stays 441, not this loc. Dual ADEM stays 440, not this loc. Dual myelitis stays 439, not this loc. Dual empiric-ceftriaxone for nocardiosis on CIDP immunosuppression is leftover-infectious treatment, not this loc. Horse does not fire.
+
+Book/public traps:
+
+- Do not harvest a cephalosporin mg/kg table.
+- Do not call this a seizure-alone.
+- Do not send cephalosporin CIDP home as leftover Guillain-Barré.
+- Do not treat leftover ceftriaxone as the infectious-nocardiosis plan on this loc.
+- Do not treat Guillain-Barré without CIDP language as this loc.
+- Do not treat ADEM without CIDP language as this loc.
+- Do not treat myelitis without CIDP language as this loc.
+- Do not treat encephalitis without CIDP language as this loc.
+- Do not treat cephalosporin Guillain-Barré (441) as this loc.
+- Do not treat cephalosporin ADEM (440) as this loc.
+- Do not treat cephalosporin myelitis (439) as this loc.
+- Do not treat cephalosporin encephalitis (438) as this loc.
+- Do not treat cephalosporin aseptic meningitis (437) as this loc.
+- Do not treat cephalosporin poor CSF (401) as this loc.
+- Do not treat cephalosporin seizures (402) as this loc.
+- Do not treat cefepime neurotoxicity (410) as this loc.
+- Do not treat cephalosporin pericarditis (436) as this loc.
+- Do not treat cephalosporin myocarditis (435) as this loc.
+- Do not treat cephalosporin DRESS (415) as this loc.
+- Do not treat cephalosporin BOOP (434) as this loc.
+- Do not treat cephalosporin HP (433) as this loc.
+- Do not treat cephalosporin PIE (432) as this loc.
+- Do not treat cephalosporin pancreatitis (431) as this loc.
+- Do not treat cephalosporin DILI (430) as this loc.
+- Do not treat cephalosporin PG (429) as this loc.
+- Do not treat cephalosporin Sweet (428) as this loc.
+- Do not treat cephalosporin EM (427) as this loc.
+- Do not treat cephalosporin DILE (426) as this loc.
+- Do not treat cephalosporin lichenoid (425) as this loc.
+- Do not treat cephalosporin EBA (424) as this loc.
+- Do not treat cephalosporin pemphigus (423) as this loc.
+- Do not treat cephalosporin bullous pemphigoid (422) as this loc.
+- Do not treat cephalosporin linear IgA (421) as this loc.
+- Do not treat cephalosporin vasculitis (420) as this loc.
+- Do not treat cephalosporin drug fever (419) as this loc.
+- Do not treat cephalosporin FDE (418) as this loc.
+- Do not treat cephalosporin SJS/TEN (416) as this loc.
+- Do not treat penicillin cross-reactivity (391) as this loc.
+
+Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus CIDP / chronic inflammatory demyelinating polyneuropathy / chronic inflammatory demyelinating polyradiculoneuropathy → **Canine cephalosporin-associated CIDP. Not a seizure-alone.** Stop the drug. △ Plumb.
+
+가채점 (original; not official NAVLE/board):
+- NAVLE 1: Why is ceftriaxone plus CIDP not leftover-Guillain-Barré night?
+- NAVLE 2: Why does cephalexin plus GBS without CIDP language stay 441, not this loc?
+- NAVLE 3: Dual-named “cephalexin, CIDP” — which loc should fire, and why does 401 stay dark?
+- Oral: How do you tell the owner that leftover cephalexin is not the chronic-nerve plan without inventing a mg/kg table?
+- Attending: If the query is “ceftriaxone, Guillain-Barre,” why does this gate stay dark?
+- Attending: Horse ceftriaxone plus CIDP — fire or skip?
+- Attending: Cat plus cefazolin plus chronic inflammatory demyelinating polyneuropathy — which loc fires, and why?

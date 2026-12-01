@@ -20798,6 +20798,131 @@ class ResidentBriefTests(unittest.TestCase):
         self.assertNotIn("feline cephalosporin-associated guillain-barr", loc)
         self.assertIsNone(b["mg_per_kg"])
 
+    def test_canine_cehcidp_is_not_a_seizure_alone(self):
+        b = analyze("dog", "ceftriaxone, CIDP")
+        loc = b["localization"].lower()
+        self.assertIn("canine cephalosporin-associated cidp", loc)
+        self.assertIn("not a seizure-alone", loc)
+        joined = " ".join(b["hard_stops"] + b["do_not"] + b["do_next"]).lower()
+        self.assertIn(
+            "do not send cephalosporin cidp home as leftover guillain-barr",
+            joined,
+        )
+        self.assertIn("cephalosporin mg/kg", joined)
+        self.assertNotIn("canine cephalosporin poor csf penetration", loc)
+        self.assertNotIn("canine cephalosporin-associated guillain-barr", loc)
+        self.assertNotIn("canine cephalosporin-associated adem", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephalexin_chronic_inflammatory_demyelinating_polyneuropathy_fires_cehcidp(self):
+        b = analyze(
+            "dog",
+            "cephalexin, chronic inflammatory demyelinating polyneuropathy",
+        )
+        loc = b["localization"].lower()
+        self.assertIn("canine cephalosporin-associated cidp", loc)
+        self.assertIn("not a seizure-alone", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cefazolin_chronic_inflammatory_demyelinating_polyradiculoneuropathy_fires_cehcidp(self):
+        b = analyze(
+            "dog",
+            "cefazolin, chronic inflammatory demyelinating polyradiculoneuropathy",
+        )
+        loc = b["localization"].lower()
+        self.assertIn("canine cephalosporin-associated cidp", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_feline_cefovecin_cidp_fires_cehcidp(self):
+        b = analyze("cat", "cefovecin, CIDP")
+        loc = b["localization"].lower()
+        self.assertIn("feline cephalosporin-associated cidp", loc)
+        self.assertIn("not a seizure-alone", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehgbs_is_not_cehcidp(self):
+        b = analyze("dog", "ceftriaxone, Guillain-Barre")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated guillain-barr", loc)
+        self.assertNotIn("canine cephalosporin-associated cidp", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehadem_is_not_cehcidp(self):
+        b = analyze("dog", "ceftriaxone, ADEM")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated adem", loc)
+        self.assertNotIn("canine cephalosporin-associated cidp", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehmyel_is_not_cehcidp(self):
+        b = analyze("dog", "ceftriaxone, myelitis")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated myelitis", loc)
+        self.assertNotIn("canine cephalosporin-associated cidp", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehenc_is_not_cehcidp(self):
+        b = analyze("dog", "ceftriaxone, encephalitis")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated encephalitis", loc)
+        self.assertNotIn("canine cephalosporin-associated cidp", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehasep_is_not_cehcidp(self):
+        b = analyze("dog", "ceftriaxone, aseptic meningitis")
+        loc = (b["localization"] or "").lower()
+        self.assertIn(
+            "canine cephalosporin-associated aseptic meningitis", loc
+        )
+        self.assertNotIn("canine cephalosporin-associated cidp", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehperi_is_not_cehcidp(self):
+        b = analyze("dog", "cephalexin, pericarditis")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated pericarditis", loc)
+        self.assertNotIn("canine cephalosporin-associated cidp", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehdress_is_not_cehcidp(self):
+        b = analyze("dog", "cephalexin, DRESS")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated dress", loc)
+        self.assertNotIn("canine cephalosporin-associated cidp", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephcross_is_not_cehcidp(self):
+        b = analyze("dog", "cephalexin, penicillin allergy")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin penicillin cross-reactivity", loc)
+        self.assertNotIn("canine cephalosporin-associated cidp", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_bare_cephalexin_is_not_cehcidp(self):
+        b = analyze("dog", "cephalexin")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin-associated cidp", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_bare_seizure_is_not_cehcidp(self):
+        b = analyze("dog", "seizure")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin-associated cidp", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephalexin_seizure_is_not_cehcidp(self):
+        b = analyze("dog", "cephalexin, seizure")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin-associated cidp", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_horse_is_not_cehcidp(self):
+        b = analyze("horse", "ceftriaxone, CIDP")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin-associated cidp", loc)
+        self.assertNotIn("feline cephalosporin-associated cidp", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
     def test_pancreatitis_jaundice_concatenates_not_mucocele(self):
         b = analyze("dog", "pancreatitis, jaundice")
         loc = (b["localization"] or "").lower()
