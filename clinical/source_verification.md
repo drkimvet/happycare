@@ -8168,3 +8168,61 @@ Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / 
 - Attending: If the query is “ceftriaxone, myelitis,” why does this gate stay dark?
 - Attending: Horse ceftriaxone plus acute disseminated encephalomyelitis — fire or skip?
 - Attending: Cat plus cefazolin plus postinfectious encephalomyelitis — which loc fires, and why?
+
+## 441. Canine cephalosporin-associated Guillain-Barré (Asbury 1990)
+
+No dedicated Plunkett cephalosporin-GBS chapter in the owned SA EM splits. Asbury and Cornblath *Ann Neurol* 1990 PMID 2194422 (1458 cites, RCR 49.93 — loc-fit: NINDS/Asbury diagnostic criteria; progressive bilateral weakness of the limbs and areflexia in affected limbs). Willison, Jacobs, and van Doorn *Lancet* 2016 PMID 26948435 (1047 cites, RCR 44.18 — loc-fit: GBS is an acute peripheral-nerve disorder, not leftover myelitis). Leonhard et al. *Nat Rev Neurol* 2019 PMID 31541214 (662 cites, RCR 36.25 — loc-fit: ten-step GBS diagnosis and NINDS features). Sejvar et al. *Vaccine* 2011 PMID 20600491 (515 cites, RCR 17.20 — loc-fit: Brighton Collaboration GBS case definition). Empiric ceftriaxone for Campylobacter / E. coli UTI / Lyme / Salmonella GBS (Jo 2017 PMID 29318796 and later recency) is leftover-infectious treatment, not this loc — leftover ceftriaxone is the antimicrobial, not the cause. Lacroix 2019 PMID 30683462 is cephalosporin encephalopathy / seizure pharmacovigilance, not GBS. PubMed weight (NIH iCite 2026-12-01; citations / journal / affiliation, not recency): loc-fit chemistry is Asbury 1990 plus Willison 2016 plus Leonhard 2019. Do not overweight leftover-ceftriaxone-as-GBS-treatment recency. Packet 440 still owns ADEM. Packet 439 still owns myelitis. Packet 438 still owns encephalitis. Packet 437 still owns aseptic meningitis. Packet 401 still owns cephalosporin poor CSF penetration. Dual GBS without CSF / encephalitis / meningitis language fires 441 without 401. Dual first-generation plus encephalitis stays 401 then 438, not this loc. Dual myelitis stays 439, not this loc. Dual ADEM stays 440, not this loc. Packet 402 still owns cephalosporin seizures. Packet 410 still owns cefepime neurotoxicity. Packet 436 still owns pericarditis. Packet 435 still owns myocarditis. Packet 415 still owns DRESS. Human chemistry is not canine incidence. Packet 434 still owns BOOP. Packet 433 still owns HP. Packet 432 still owns PIE. Packet 431 still owns pancreatitis. Packet 430 still owns DILI. Packet 429 still owns PG. Packet 428 still owns Sweet. Packet 427 still owns EM. Packet 426 still owns DILE. Packet 425 still owns lichenoid. Packet 424 still owns EBA. Packet 423 still owns pemphigus. Packet 422 still owns bullous pemphigoid. Packet 421 still owns linear IgA. Packet 420 still owns vasculitis. Packet 419 still owns drug fever. Packet 418 still owns FDE. Packet 416 still owns SJS/TEN. Packet 391 still owns penicillin cross-reactivity. Do not harvest a cephalosporin mg/kg table as lobby law. Do not fire on bare cephalexin. Do not fire on bare seizure. Do not fire on ADEM without GBS language. Do not fire on myelitis without GBS language. Do not fire on encephalitis without GBS language. Do not fire on aseptic meningitis, pericarditis, myocarditis, BOOP, HP, PIE, pancreatitis, DILI, PG, Sweet, EM, DILE, lichenoid, pemphigus, pemphigoid, or EBA. Dogs and cats. Skip horse.
+
+Agree with Asbury / Willison: **named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus Guillain-Barré / Guillain-Barre / GBS / acute polyradiculoneuritis is not a seizure-alone.** Stop the drug. Printed cephalosporin mg/kg stay on the page (`△ Plumb`).
+
+Night split: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus Guillain-Barré / Guillain-Barre / GBS / acute polyradiculoneuritis is canine (or feline) cephalosporin-associated Guillain-Barré; not a seizure-alone. Bare cephalexin stays dark. Bare seizure stays dark. Dual GBS without CSF / encephalitis language fires 441 without 401. Dual first-generation plus encephalitis stays 401 then 438, not this loc. Dual myelitis stays 439, not this loc. Dual ADEM stays 440, not this loc. Dual empiric-ceftriaxone for Campylobacter / E. coli / Lyme GBS is leftover-infectious treatment, not this loc. Horse does not fire.
+
+Book/public traps:
+
+- Do not harvest a cephalosporin mg/kg table.
+- Do not call this a seizure-alone.
+- Do not send cephalosporin Guillain-Barré home as leftover myelitis or leftover-infectious ceftriaxone.
+- Do not treat leftover ceftriaxone as the infectious-GBS plan on this loc.
+- Do not treat ADEM without GBS language as this loc.
+- Do not treat myelitis without GBS language as this loc.
+- Do not treat encephalitis without GBS language as this loc.
+- Do not treat cephalosporin ADEM (440) as this loc.
+- Do not treat cephalosporin myelitis (439) as this loc.
+- Do not treat cephalosporin encephalitis (438) as this loc.
+- Do not treat cephalosporin aseptic meningitis (437) as this loc.
+- Do not treat cephalosporin poor CSF (401) as this loc.
+- Do not treat cephalosporin seizures (402) as this loc.
+- Do not treat cefepime neurotoxicity (410) as this loc.
+- Do not treat cephalosporin pericarditis (436) as this loc.
+- Do not treat cephalosporin myocarditis (435) as this loc.
+- Do not treat cephalosporin DRESS (415) as this loc.
+- Do not treat cephalosporin BOOP (434) as this loc.
+- Do not treat cephalosporin HP (433) as this loc.
+- Do not treat cephalosporin PIE (432) as this loc.
+- Do not treat cephalosporin pancreatitis (431) as this loc.
+- Do not treat cephalosporin DILI (430) as this loc.
+- Do not treat cephalosporin PG (429) as this loc.
+- Do not treat cephalosporin Sweet (428) as this loc.
+- Do not treat cephalosporin EM (427) as this loc.
+- Do not treat cephalosporin DILE (426) as this loc.
+- Do not treat cephalosporin lichenoid (425) as this loc.
+- Do not treat cephalosporin EBA (424) as this loc.
+- Do not treat cephalosporin pemphigus (423) as this loc.
+- Do not treat cephalosporin bullous pemphigoid (422) as this loc.
+- Do not treat cephalosporin linear IgA (421) as this loc.
+- Do not treat cephalosporin vasculitis (420) as this loc.
+- Do not treat cephalosporin drug fever (419) as this loc.
+- Do not treat cephalosporin FDE (418) as this loc.
+- Do not treat cephalosporin SJS/TEN (416) as this loc.
+- Do not treat penicillin cross-reactivity (391) as this loc.
+
+Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus Guillain-Barré / Guillain-Barre / GBS / acute polyradiculoneuritis → **Canine cephalosporin-associated Guillain-Barré. Not a seizure-alone.** Stop the drug. △ Plumb.
+
+가채점 (original; not official NAVLE/board):
+- NAVLE 1: Why is ceftriaxone plus Guillain-Barré not leftover-myelitis night?
+- NAVLE 2: Why does cephalexin plus ADEM without GBS language stay 440, not this loc?
+- NAVLE 3: Dual-named “cephalexin, GBS” — which loc should fire, and why does 401 stay dark?
+- Oral: How do you tell the owner that leftover cephalexin is not the nerve plan without inventing a mg/kg table?
+- Attending: If the query is “ceftriaxone, myelitis,” why does this gate stay dark?
+- Attending: Horse ceftriaxone plus Guillain-Barré — fire or skip?
+- Attending: Cat plus cefazolin plus acute polyradiculoneuritis — which loc fires, and why?
