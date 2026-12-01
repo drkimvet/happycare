@@ -20360,6 +20360,115 @@ class ResidentBriefTests(unittest.TestCase):
         )
         self.assertIsNone(b["mg_per_kg"])
 
+    def test_canine_cehenc_is_not_a_seizure_alone(self):
+        b = analyze("dog", "ceftriaxone, encephalitis")
+        loc = b["localization"].lower()
+        self.assertIn("canine cephalosporin-associated encephalitis", loc)
+        self.assertIn("not a seizure-alone", loc)
+        joined = " ".join(b["hard_stops"] + b["do_not"] + b["do_next"]).lower()
+        self.assertIn(
+            "do not send cephalosporin encephalitis home as leftover encephalopathy",
+            joined,
+        )
+        self.assertIn("cephalosporin mg/kg", joined)
+        self.assertNotIn("canine cephalosporin poor csf penetration", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephalexin_encephalitic_fires_cehenc(self):
+        b = analyze("dog", "cephalexin, encephalitic")
+        loc = b["localization"].lower()
+        self.assertIn("canine cephalosporin-associated encephalitis", loc)
+        self.assertIn("not a seizure-alone", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cefazolin_meningoencephalitis_fires_cehenc(self):
+        b = analyze("dog", "cefazolin, meningoencephalitis")
+        loc = b["localization"].lower()
+        self.assertIn("canine cephalosporin-associated encephalitis", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_feline_cefovecin_encephalitis_fires_cehenc(self):
+        b = analyze("cat", "cefovecin, encephalitis")
+        loc = b["localization"].lower()
+        self.assertIn("feline cephalosporin-associated encephalitis", loc)
+        self.assertIn("not a seizure-alone", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehcsf_concatenates_with_cehenc(self):
+        b = analyze("dog", "cephalexin, encephalitis")
+        loc = b["localization"].lower()
+        self.assertIn("canine cephalosporin poor csf penetration", loc)
+        self.assertIn("canine cephalosporin-associated encephalitis", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehcsf_is_not_cehenc(self):
+        b = analyze("dog", "cephalexin, CSF")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin poor csf penetration", loc)
+        self.assertNotIn("canine cephalosporin-associated encephalitis", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehasep_is_not_cehenc(self):
+        b = analyze("dog", "ceftriaxone, aseptic meningitis")
+        loc = (b["localization"] or "").lower()
+        self.assertIn(
+            "canine cephalosporin-associated aseptic meningitis", loc
+        )
+        self.assertNotIn("canine cephalosporin-associated encephalitis", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehperi_is_not_cehenc(self):
+        b = analyze("dog", "cephalexin, pericarditis")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated pericarditis", loc)
+        self.assertNotIn("canine cephalosporin-associated encephalitis", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehdress_is_not_cehenc(self):
+        b = analyze("dog", "cephalexin, DRESS")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated dress", loc)
+        self.assertNotIn("canine cephalosporin-associated encephalitis", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephcross_is_not_cehenc(self):
+        b = analyze("dog", "cephalexin, penicillin allergy")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin penicillin cross-reactivity", loc)
+        self.assertNotIn("canine cephalosporin-associated encephalitis", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_bare_cephalexin_is_not_cehenc(self):
+        b = analyze("dog", "cephalexin")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin-associated encephalitis", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_bare_seizure_is_not_cehenc(self):
+        b = analyze("dog", "seizure")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin-associated encephalitis", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephalexin_seizure_is_not_cehenc(self):
+        b = analyze("dog", "cephalexin, seizure")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin-associated encephalitis", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_ceftriaxone_encephalopathy_is_not_cehenc(self):
+        b = analyze("dog", "ceftriaxone, encephalopathy")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin-associated encephalitis", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_horse_is_not_cehenc(self):
+        b = analyze("horse", "ceftriaxone, encephalitis")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin-associated encephalitis", loc)
+        self.assertNotIn("feline cephalosporin-associated encephalitis", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
     def test_pancreatitis_jaundice_concatenates_not_mucocele(self):
         b = analyze("dog", "pancreatitis, jaundice")
         loc = (b["localization"] or "").lower()

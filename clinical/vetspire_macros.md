@@ -374,6 +374,7 @@ Suggested names are short so they show up after three letters.
 | `ddx-cehmyo` | Assessment | Canine cephalosporin-associated myocarditis / not a sepsis-alone |
 | `ddx-cehperi` | Assessment | Canine cephalosporin-associated pericarditis / not a sepsis-alone |
 | `ddx-cehasep` | Assessment | Canine cephalosporin-associated aseptic meningitis / not a meningitis-alone |
+| `ddx-cehenc` | Assessment | Canine cephalosporin-associated encephalitis / not a seizure-alone |
 | `ddx-uti` | Assessment | Sporadic cystitis |
 | `ddx-rabbit` | Assessment | Rabbit not eating |
 | `dc-master` | Discharge | Generic ER home |
@@ -501,6 +502,7 @@ Suggested names are short so they show up after three letters.
 | `dc-cehmyo` | Discharge | After cephalosporin / myocarditis talk |
 | `dc-cehperi` | Discharge | After cephalosporin / pericarditis talk |
 | `dc-cehasep` | Discharge | After cephalosporin / aseptic meningitis talk |
+| `dc-cehenc` | Discharge | After cephalosporin / encephalitis talk |
 | `dc-ahds` | Discharge | AHDS / bloody diarrhea |
 | `dc-parvo` | Discharge | Parvo isolation / decline |
 | `dc-eclampsia` | Discharge | Eclampsia / nursing tetany |
@@ -5651,6 +5653,21 @@ DDX:
 Do not: harvest a cephalosporin mg/kg table. Call this a meningitis-alone. Treat leftover cephalexin plus neck pain as this loc. Treat 401 poor CSF as this loc. Treat infectious meningitis without aseptic language as this loc.
 Do next: Name canine cephalosporin-associated aseptic meningitis. Not a meningitis-alone. Stop the drug. △ Plumb. Packet 401 still owns poor CSF. Packet 436 still owns pericarditis. Do not copy a cephalosporin table.
 
+### `ddx-cehenc`
+
+Cephalosporin-associated encephalitis — {{patient.name}}
+Canine cephalosporin-associated encephalitis [yes / not]. Not a seizure-alone [yes / not]. Stop the drug [ ]. Packet 401 cehcsf [ ]. Packet 410 cehfep [ ]. Packet 437 cehasep [ ]. Packet 402 cehsz [ ]. Bare seizure [ ]. Encephalopathy without encephalitis [ ]. Bare cephalexin [ ].
+
+DDX:
+1. Named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus encephalitis / encephalitic / meningoencephalitis — **Canine cephalosporin-associated encephalitis. Not a seizure-alone**
+2. Venkatesan Clin Infect Dis 2013 PMID 23861361: encephalitis is brain-parenchyma inflammation, not leftover encephalopathy. Stop the drug. △ Plumb
+3. Packet 401 owns cephalosporin poor CSF. Packet 402 owns cephalosporin seizures. Packet 410 owns cefepime neurotoxicity. Packet 437 owns cephalosporin aseptic meningitis. Packet 436 owns cephalosporin pericarditis. Packet 435 owns cephalosporin myocarditis. Packet 434 owns cephalosporin BOOP. Packet 433 owns cephalosporin HP. Packet 432 owns cephalosporin PIE. Packet 431 owns cephalosporin pancreatitis. Packet 430 owns cephalosporin DILI. Packet 429 owns cephalosporin PG. Packet 428 owns cephalosporin Sweet. Packet 427 owns cephalosporin EM. Packet 426 owns cephalosporin DILE. Packet 425 owns cephalosporin lichenoid. Packet 424 owns cephalosporin EBA. Packet 423 owns cephalosporin pemphigus. Packet 422 owns cephalosporin bullous pemphigoid. Packet 421 owns cephalosporin linear IgA. Packet 420 owns cephalosporin vasculitis. Packet 419 owns cephalosporin drug fever. Packet 418 owns cephalosporin FDE. Packet 416 owns cephalosporin SJS/TEN. Packet 415 owns cephalosporin DRESS. Packet 391 owns penicillin cross-reactivity. Bare seizure is not this loc. Encephalopathy without encephalitis language is not this loc. CSF without encephalitis is not this loc
+4. Do not harvest a cephalosporin table. Tunkel 2008 is IDSA encephalitis guidelines. Graus 2016 is autoimmune encephalitis, not this loc. Roncon-Albuquerque 2009 is ceftriaxone encephalopathy, not this loc
+5. Dog or cat can fire. Horse does not fire. Bare cephalexin or bare seizure stays dark. Dual first-generation plus encephalitis concatenates 401 then this loc. Dual CSF without encephalitis stays 401. Dual ceftriaxone plus encephalitis fires this loc without 401. Dual encephalopathy stays 410-adjacent. Do not copy a cephalosporin table
+
+Do not: harvest a cephalosporin mg/kg table. Call this a seizure-alone. Treat leftover cephalexin plus seizure as this loc. Treat 401 poor CSF as this loc. Treat 410 cefepime encephalopathy as this loc. Treat 437 aseptic meningitis as this loc.
+Do next: Name canine cephalosporin-associated encephalitis. Not a seizure-alone. Stop the drug. △ Plumb. Packet 401 still owns poor CSF. Packet 410 still owns cefepime. Packet 437 still owns aseptic meningitis. Do not copy a cephalosporin table.
+
 ### `ddx-uti`
 
 Lower urinary — {{patient.name}}
@@ -6680,6 +6697,14 @@ Return now for collapse, worse breathing, a racing heart, or if {{patient.pronou
 We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cephalexin, cefazolin, or ceftriaxone from home.
 
 Return now for collapse, worse neck pain, a fever that comes back, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
+
+### `dc-cehenc`
+
+{{patient.name}} had encephalitis around a cephalosporin antibiotic. That is not leftover-encephalopathy night and leftover cephalexin is not the treatment.
+
+We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cephalexin, cefazolin, or ceftriaxone from home.
+
+Return now for collapse, a seizure, worse dullness, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
 
 ### `dc-ahds`
 

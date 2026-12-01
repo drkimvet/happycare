@@ -8005,3 +8005,56 @@ Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / 
 - Attending: If the query is “cephalexin, neck pain,” why does this gate stay dark?
 - Attending: Horse ceftriaxone plus aseptic meningitis — fire or skip?
 - Attending: Cat plus cefazolin plus chemical meningitis — which locs fire, and why?
+
+## 438. Canine cephalosporin-associated encephalitis (Venkatesan 2013)
+
+No dedicated Plunkett cephalosporin-encephalitis chapter in the owned SA EM splits. Venkatesan et al. *Clin Infect Dis* 2013 PMID 23861361 (907 cites, RCR 33.30 — loc-fit: International Encephalitis Consortium case definition; encephalitis is inflammation of the brain parenchyma associated with neurologic dysfunction; encephalopathy is altered mental status without required inflammation). Tunkel et al. *Clin Infect Dis* 2008 PMID 18582201 (792 cites, RCR 24.12 — loc-fit: IDSA encephalitis clinical practice guidelines). Graus et al. *Lancet Neurol* 2016 PMID 26906964 (3289 cites, RCR 141.43) is autoimmune encephalitis, not this loc — do not overweight citation count when the loc is wrong. Roncon-Albuquerque *Neth J Med* 2009 PMID 19299850 (29 cites, RCR 1.33) is ceftriaxone encephalopathy, not this loc. Kim *J Korean Med Sci* 2012 PMID 22969263 is ceftriaxone neurotoxicity / NCSE, not this loc. Safadi 2014 PMID 25544915 is recency encephalopathy, not this loc. PubMed weight (NIH iCite 2026-11-30; citations / journal / affiliation, not recency): loc-fit chemistry is Venkatesan 2013 plus Tunkel 2008. Do not overweight Graus 2016 autoimmune citations. Do not overweight 2009–2024 encephalopathy recency. Packet 401 still owns cephalosporin poor CSF penetration (meningitis / encephalitis / CSF / blood-brain as a coverage-gap loc). Dual first-generation plus encephalitis concatenates 401 then 438. Packet 402 still owns cephalosporin seizures. Packet 410 still owns cefepime neurotoxicity / encephalopathy. Packet 437 still owns aseptic meningitis. Packet 436 still owns pericarditis. Packet 435 still owns myocarditis. Packet 415 still owns DRESS. Human chemistry is not canine incidence. Packet 434 still owns BOOP. Packet 433 still owns HP. Packet 432 still owns PIE. Packet 431 still owns pancreatitis. Packet 430 still owns DILI. Packet 429 still owns PG. Packet 428 still owns Sweet. Packet 427 still owns EM. Packet 426 still owns DILE. Packet 425 still owns lichenoid. Packet 424 still owns EBA. Packet 423 still owns pemphigus. Packet 422 still owns bullous pemphigoid. Packet 421 still owns linear IgA. Packet 420 still owns vasculitis. Packet 419 still owns drug fever. Packet 418 still owns FDE. Packet 416 still owns SJS/TEN. Packet 391 still owns penicillin cross-reactivity. Do not harvest a cephalosporin mg/kg table as lobby law. Do not fire on bare cephalexin. Do not fire on bare seizure. Do not fire on encephalopathy without encephalitis language. Do not fire on CSF or blood-brain without encephalitis. Do not fire on aseptic meningitis, pericarditis, myocarditis, BOOP, HP, PIE, pancreatitis, DILI, PG, Sweet, EM, DILE, lichenoid, pemphigus, pemphigoid, or EBA. Dogs and cats. Skip horse.
+
+Agree with Venkatesan / Tunkel: **named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus encephalitis / encephalitic / meningoencephalitis is not a seizure-alone.** Stop the drug. Printed cephalosporin mg/kg stay on the page (`△ Plumb`).
+
+Night split: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus encephalitis / encephalitic / meningoencephalitis is canine (or feline) cephalosporin-associated encephalitis; not a seizure-alone. Bare cephalexin stays dark. Bare seizure stays dark. Dual first-generation plus encephalitis concatenates 401 then 438. Dual CSF without encephalitis stays 401. Dual ceftriaxone plus encephalitis fires 438 without 401 (ceftriaxone is not a 401 drug). Dual encephalopathy stays 410-adjacent, not this loc. Horse does not fire.
+
+Book/public traps:
+
+- Do not harvest a cephalosporin mg/kg table.
+- Do not call this a seizure-alone.
+- Do not send cephalosporin encephalitis home as leftover encephalopathy.
+- Do not treat encephalopathy without encephalitis language as this loc.
+- Do not treat CSF or blood-brain without encephalitis as this loc.
+- Do not treat cephalosporin poor CSF (401) as this loc.
+- Do not treat cephalosporin seizures (402) as this loc.
+- Do not treat cefepime neurotoxicity (410) as this loc.
+- Do not treat cephalosporin aseptic meningitis (437) as this loc.
+- Do not treat cephalosporin pericarditis (436) as this loc.
+- Do not treat cephalosporin myocarditis (435) as this loc.
+- Do not treat cephalosporin DRESS (415) as this loc.
+- Do not treat cephalosporin BOOP (434) as this loc.
+- Do not treat cephalosporin HP (433) as this loc.
+- Do not treat cephalosporin PIE (432) as this loc.
+- Do not treat cephalosporin pancreatitis (431) as this loc.
+- Do not treat cephalosporin DILI (430) as this loc.
+- Do not treat cephalosporin PG (429) as this loc.
+- Do not treat cephalosporin Sweet (428) as this loc.
+- Do not treat cephalosporin EM (427) as this loc.
+- Do not treat cephalosporin DILE (426) as this loc.
+- Do not treat cephalosporin lichenoid (425) as this loc.
+- Do not treat cephalosporin EBA (424) as this loc.
+- Do not treat cephalosporin pemphigus (423) as this loc.
+- Do not treat cephalosporin bullous pemphigoid (422) as this loc.
+- Do not treat cephalosporin linear IgA (421) as this loc.
+- Do not treat cephalosporin vasculitis (420) as this loc.
+- Do not treat cephalosporin drug fever (419) as this loc.
+- Do not treat cephalosporin FDE (418) as this loc.
+- Do not treat cephalosporin SJS/TEN (416) as this loc.
+- Do not treat penicillin cross-reactivity (391) as this loc.
+
+Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus encephalitis / encephalitic / meningoencephalitis → **Canine cephalosporin-associated encephalitis. Not a seizure-alone.** Stop the drug. △ Plumb.
+
+가채점 (original; not official NAVLE/board):
+- NAVLE 1: Why is ceftriaxone plus encephalitis not leftover-cephalexin encephalopathy night?
+- NAVLE 2: Why does cephalexin plus CSF without encephalitis language stay 401, not this loc?
+- NAVLE 3: Dual-named “cephalexin, encephalitis” — which locs should fire, and why?
+- Oral: How do you tell the owner that leftover cephalexin is not the brain plan without inventing a mg/kg table?
+- Attending: If the query is “ceftriaxone, encephalopathy,” why does this gate stay dark?
+- Attending: Horse ceftriaxone plus encephalitis — fire or skip?
+- Attending: Cat plus cefazolin plus meningoencephalitis — which locs fire, and why?
