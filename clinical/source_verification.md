@@ -8479,3 +8479,72 @@ Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / 
 - Attending: If the query is “ceftriaxone, myasthenia,” why does this gate stay dark?
 - Attending: Horse ceftriaxone plus Kounis — fire or skip?
 - Attending: Cat plus cefazolin plus allergic acute coronary — which loc fires, and why?
+
+## 446. Canine cephalosporin-associated Bickerstaff (Odaka 2003)
+
+No dedicated Plunkett cephalosporin-Bickerstaff chapter in the owned SA EM splits. Odaka *Brain* 2003 PMID 12847079 (311 cites, RCR 9.41 — loc-fit: clinical features of 62 Bickerstaff cases and a GBS-overlap subgroup). Bickerstaff *Br Med J* 1957 PMID 13436795 (209 cites — loc-fit: grave brainstem syndrome with a benign prognosis). Ito *J Neurol* 2008 PMID 18274803 (218 cites, RCR 7.50 — loc-fit: Bickerstaff and Fisher form a continuous spectrum). Bickerstaff and Cloake *Br Med J* 1951 PMID 14848512 (183 cites) is the mesencephalitis / rhombencephalitis precursor, not this loc owner. Odaka *J Neurol Neurosurg Psychiatry* 2001 PMID 11118247 is anti-GQ1b range already owned by 443. PubMed `ceftriaxone AND Bickerstaff` returned 0 items on 2026-12-01; leftover-infectious ceftriaxone for presumed meningoencephalitis that later reads as Bickerstaff is leftover-infectious treatment, not this loc. PubMed weight (NIH iCite 2026-12-01; citations / journal / affiliation, not recency): loc-fit chemistry is Odaka 2003 plus Bickerstaff 1957. Do not overweight leftover-infectious ceftriaxone recency. Packet 445 still owns Kounis. Packet 444 still owns myasthenia. Packet 443 still owns Miller Fisher. Packet 442 still owns CIDP. Packet 441 still owns Guillain-Barré. Packet 440 still owns ADEM. Packet 439 still owns myelitis. Packet 438 still owns encephalitis. Packet 437 still owns aseptic meningitis. Packet 401 still owns cephalosporin poor CSF penetration. Dual Bickerstaff without CSF / encephalitis / meningitis language fires 446 without 401. Dual Kounis stays 445, not this loc. Dual myasthenia stays 444, not this loc. Dual Miller Fisher stays 443, not this loc. Dual CIDP stays 442, not this loc. Dual GBS stays 441, not this loc. Dual encephalitis stays 438, not this loc. Dual first-generation plus encephalitis stays 401 then 438, not this loc. Packet 402 still owns cephalosporin seizures. Packet 410 still owns cefepime neurotoxicity. Packet 436 still owns pericarditis. Packet 435 still owns myocarditis. Packet 415 still owns DRESS. Human chemistry is not canine incidence. Packet 434 still owns BOOP. Packet 433 still owns HP. Packet 432 still owns PIE. Packet 431 still owns pancreatitis. Packet 430 still owns DILI. Packet 429 still owns PG. Packet 428 still owns Sweet. Packet 427 still owns EM. Packet 426 still owns DILE. Packet 425 still owns lichenoid. Packet 424 still owns EBA. Packet 423 still owns pemphigus. Packet 422 still owns bullous pemphigoid. Packet 421 still owns linear IgA. Packet 420 still owns vasculitis. Packet 419 still owns drug fever. Packet 418 still owns FDE. Packet 416 still owns SJS/TEN. Packet 391 still owns penicillin cross-reactivity. Do not harvest a cephalosporin mg/kg table as lobby law. Do not fire on bare cephalexin. Do not fire on bare seizure. Do not fire on Kounis without Bickerstaff language. Do not fire on myasthenia without Bickerstaff language. Do not fire on Miller Fisher without Bickerstaff language. Do not fire on CIDP without Bickerstaff language. Do not fire on Guillain-Barré without Bickerstaff language. Do not fire on encephalitis without Bickerstaff language. Do not fire on ADEM, myelitis, aseptic meningitis, pericarditis, myocarditis, BOOP, HP, PIE, pancreatitis, DILI, PG, Sweet, EM, DILE, lichenoid, pemphigus, pemphigoid, or EBA. Dogs and cats. Skip horse.
+
+Agree with Odaka 2003 / Bickerstaff 1957: **named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus Bickerstaff is not a seizure-alone.** Stop the drug. Printed cephalosporin mg/kg stay on the page (`△ Plumb`).
+
+Night split: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus Bickerstaff is canine (or feline) cephalosporin-associated Bickerstaff; not a seizure-alone. Bare cephalexin stays dark. Bare seizure stays dark. Dual Bickerstaff without CSF / encephalitis language fires 446 without 401. Dual Kounis stays 445, not this loc. Dual encephalitis stays 438, not this loc. Dual Miller Fisher stays 443, not this loc. Dual empiric-ceftriaxone as leftover-infectious coverage is not this loc. Horse does not fire.
+
+Book/public traps:
+
+- Do not harvest a cephalosporin mg/kg table.
+- Do not call this a seizure-alone.
+- Do not send cephalosporin Bickerstaff home as leftover encephalitis.
+- Do not treat leftover ceftriaxone as the infectious plan on this loc.
+- Do not treat leftover encephalitis as this loc.
+- Do not treat leftover Miller Fisher as this loc.
+- Do not treat leftover Guillain-Barré as this loc.
+- Do not treat Kounis without Bickerstaff language as this loc.
+- Do not treat myasthenia without Bickerstaff language as this loc.
+- Do not treat Miller Fisher without Bickerstaff language as this loc.
+- Do not treat CIDP without Bickerstaff language as this loc.
+- Do not treat Guillain-Barré without Bickerstaff language as this loc.
+- Do not treat encephalitis without Bickerstaff language as this loc.
+- Do not treat cephalosporin Kounis (445) as this loc.
+- Do not treat cephalosporin myasthenia (444) as this loc.
+- Do not treat cephalosporin Miller Fisher (443) as this loc.
+- Do not treat cephalosporin CIDP (442) as this loc.
+- Do not treat cephalosporin Guillain-Barré (441) as this loc.
+- Do not treat cephalosporin ADEM (440) as this loc.
+- Do not treat cephalosporin myelitis (439) as this loc.
+- Do not treat cephalosporin encephalitis (438) as this loc.
+- Do not treat cephalosporin aseptic meningitis (437) as this loc.
+- Do not treat cephalosporin poor CSF (401) as this loc.
+- Do not treat cephalosporin seizures (402) as this loc.
+- Do not treat cefepime neurotoxicity (410) as this loc.
+- Do not treat cephalosporin pericarditis (436) as this loc.
+- Do not treat cephalosporin myocarditis (435) as this loc.
+- Do not treat cephalosporin DRESS (415) as this loc.
+- Do not treat cephalosporin BOOP (434) as this loc.
+- Do not treat cephalosporin HP (433) as this loc.
+- Do not treat cephalosporin PIE (432) as this loc.
+- Do not treat cephalosporin pancreatitis (431) as this loc.
+- Do not treat cephalosporin DILI (430) as this loc.
+- Do not treat cephalosporin PG (429) as this loc.
+- Do not treat cephalosporin Sweet (428) as this loc.
+- Do not treat cephalosporin EM (427) as this loc.
+- Do not treat cephalosporin DILE (426) as this loc.
+- Do not treat cephalosporin lichenoid (425) as this loc.
+- Do not treat cephalosporin EBA (424) as this loc.
+- Do not treat cephalosporin pemphigus (423) as this loc.
+- Do not treat cephalosporin bullous pemphigoid (422) as this loc.
+- Do not treat cephalosporin linear IgA (421) as this loc.
+- Do not treat cephalosporin vasculitis (420) as this loc.
+- Do not treat cephalosporin drug fever (419) as this loc.
+- Do not treat cephalosporin FDE (418) as this loc.
+- Do not treat cephalosporin SJS/TEN (416) as this loc.
+- Do not treat penicillin cross-reactivity (391) as this loc.
+
+Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus Bickerstaff → **Canine cephalosporin-associated Bickerstaff. Not a seizure-alone.** Stop the drug. △ Plumb.
+
+가채점 (original; not official NAVLE/board):
+- NAVLE 1: Why is ceftriaxone plus Bickerstaff not leftover-encephalitis night?
+- NAVLE 2: Why does cephalexin plus encephalitis without Bickerstaff language stay 438, not this loc?
+- NAVLE 3: Dual-named “cephalexin, Bickerstaff” — which loc should fire, and why does 401 stay dark?
+- Oral: How do you tell the owner that leftover cephalexin is not the brainstem-encephalitis plan without inventing a mg/kg table?
+- Attending: If the query is “ceftriaxone, Kounis,” why does this gate stay dark?
+- Attending: Horse ceftriaxone plus Bickerstaff — fire or skip?
+- Attending: Cat plus cefazolin plus Bickerstaff — which loc fires, and why?
