@@ -8414,3 +8414,68 @@ Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / 
 - Attending: If the query is “ceftriaxone, Miller Fisher,” why does this gate stay dark?
 - Attending: Horse ceftriaxone plus myasthenia — fire or skip?
 - Attending: Cat plus cefazolin plus myasthenic crisis — which loc fires, and why?
+
+## 445. Canine cephalosporin-associated Kounis (Kounis 2006)
+
+No dedicated Plunkett cephalosporin-Kounis chapter in the owned SA EM splits. Kounis *Int J Cardiol* 2006 PMID 16249041 (414 cites, RCR 12.15 — loc-fit: Kounis syndrome is allergic angina and allergic myocardial infarction). Kounis and Zavras *Br J Clin Pract* 1991 PMID 1793697 (379 cites, RCR 11.85 — loc-fit: coined allergic angina as histamine-induced coronary spasm). Saleh *Ann Saudi Med* 2014 PMID 25266187 (13 cites, RCR 0.80) is ceftriaxone Kounis recency, not this loc. Mazarakis 2005 PMID 15999477 is cefuroxime Kounis recency and cefuroxime is not a named drug on this loc. Soufras 2005 penicillin-allergy Kounis stays leftover 391, not this loc. PubMed weight (NIH iCite 2026-12-01; citations / journal / affiliation, not recency): loc-fit chemistry is Kounis 2006 plus Kounis 1991. Do not overweight leftover-ceftriaxone-case recency. Packet 444 still owns myasthenia. Packet 443 still owns Miller Fisher. Packet 442 still owns CIDP. Packet 441 still owns Guillain-Barré. Packet 440 still owns ADEM. Packet 439 still owns myelitis. Packet 438 still owns encephalitis. Packet 437 still owns aseptic meningitis. Packet 401 still owns cephalosporin poor CSF penetration. Dual Kounis without CSF / encephalitis / meningitis language fires 445 without 401. Dual myasthenia stays 444, not this loc. Dual Miller Fisher stays 443, not this loc. Dual CIDP stays 442, not this loc. Dual GBS stays 441, not this loc. Dual myocarditis stays 435, not this loc. Dual pericarditis stays 436, not this loc. Dual first-generation plus encephalitis stays 401 then 438, not this loc. Packet 402 still owns cephalosporin seizures. Packet 410 still owns cefepime neurotoxicity. Packet 436 still owns pericarditis. Packet 435 still owns myocarditis. Packet 415 still owns DRESS. Human chemistry is not canine incidence. Packet 434 still owns BOOP. Packet 433 still owns HP. Packet 432 still owns PIE. Packet 431 still owns pancreatitis. Packet 430 still owns DILI. Packet 429 still owns PG. Packet 428 still owns Sweet. Packet 427 still owns EM. Packet 426 still owns DILE. Packet 425 still owns lichenoid. Packet 424 still owns EBA. Packet 423 still owns pemphigus. Packet 422 still owns bullous pemphigoid. Packet 421 still owns linear IgA. Packet 420 still owns vasculitis. Packet 419 still owns drug fever. Packet 418 still owns FDE. Packet 416 still owns SJS/TEN. Packet 391 still owns penicillin cross-reactivity. Do not harvest a cephalosporin mg/kg table as lobby law. Do not fire on bare cephalexin. Do not fire on bare seizure. Do not fire on myasthenia without Kounis language. Do not fire on Miller Fisher without Kounis language. Do not fire on CIDP without Kounis language. Do not fire on Guillain-Barré without Kounis language. Do not fire on myocarditis without Kounis language. Do not fire on pericarditis without Kounis language. Do not fire on ADEM, myelitis, encephalitis, aseptic meningitis, BOOP, HP, PIE, pancreatitis, DILI, PG, Sweet, EM, DILE, lichenoid, pemphigus, pemphigoid, or EBA. Dogs and cats. Skip horse.
+
+Agree with Kounis 2006 / 1991: **named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus Kounis / allergic myocardial infarction / allergic acute coronary is not a seizure-alone.** Stop the drug. Printed cephalosporin mg/kg stay on the page (`△ Plumb`).
+
+Night split: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus Kounis / allergic myocardial infarction / allergic acute coronary is canine (or feline) cephalosporin-associated Kounis; not a seizure-alone. Bare cephalexin stays dark. Bare seizure stays dark. Dual Kounis without CSF / encephalitis language fires 445 without 401. Dual myasthenia stays 444, not this loc. Dual myocarditis stays 435, not this loc. Dual pericarditis stays 436, not this loc. Dual empiric-ceftriaxone as leftover-infectious coverage is not this loc. Horse does not fire.
+
+Book/public traps:
+
+- Do not harvest a cephalosporin mg/kg table.
+- Do not call this a seizure-alone.
+- Do not send cephalosporin Kounis home as leftover myocarditis.
+- Do not treat leftover ceftriaxone as the infectious plan on this loc.
+- Do not treat leftover myocarditis as this loc.
+- Do not treat leftover pericarditis as this loc.
+- Do not treat myasthenia without Kounis language as this loc.
+- Do not treat Miller Fisher without Kounis language as this loc.
+- Do not treat CIDP without Kounis language as this loc.
+- Do not treat Guillain-Barré without Kounis language as this loc.
+- Do not treat cephalosporin myasthenia (444) as this loc.
+- Do not treat cephalosporin Miller Fisher (443) as this loc.
+- Do not treat cephalosporin CIDP (442) as this loc.
+- Do not treat cephalosporin Guillain-Barré (441) as this loc.
+- Do not treat cephalosporin ADEM (440) as this loc.
+- Do not treat cephalosporin myelitis (439) as this loc.
+- Do not treat cephalosporin encephalitis (438) as this loc.
+- Do not treat cephalosporin aseptic meningitis (437) as this loc.
+- Do not treat cephalosporin poor CSF (401) as this loc.
+- Do not treat cephalosporin seizures (402) as this loc.
+- Do not treat cefepime neurotoxicity (410) as this loc.
+- Do not treat cephalosporin pericarditis (436) as this loc.
+- Do not treat cephalosporin myocarditis (435) as this loc.
+- Do not treat cephalosporin DRESS (415) as this loc.
+- Do not treat cephalosporin BOOP (434) as this loc.
+- Do not treat cephalosporin HP (433) as this loc.
+- Do not treat cephalosporin PIE (432) as this loc.
+- Do not treat cephalosporin pancreatitis (431) as this loc.
+- Do not treat cephalosporin DILI (430) as this loc.
+- Do not treat cephalosporin PG (429) as this loc.
+- Do not treat cephalosporin Sweet (428) as this loc.
+- Do not treat cephalosporin EM (427) as this loc.
+- Do not treat cephalosporin DILE (426) as this loc.
+- Do not treat cephalosporin lichenoid (425) as this loc.
+- Do not treat cephalosporin EBA (424) as this loc.
+- Do not treat cephalosporin pemphigus (423) as this loc.
+- Do not treat cephalosporin bullous pemphigoid (422) as this loc.
+- Do not treat cephalosporin linear IgA (421) as this loc.
+- Do not treat cephalosporin vasculitis (420) as this loc.
+- Do not treat cephalosporin drug fever (419) as this loc.
+- Do not treat cephalosporin FDE (418) as this loc.
+- Do not treat cephalosporin SJS/TEN (416) as this loc.
+- Do not treat penicillin cross-reactivity (391) as this loc.
+
+Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus Kounis / allergic myocardial infarction / allergic acute coronary → **Canine cephalosporin-associated Kounis. Not a seizure-alone.** Stop the drug. △ Plumb.
+
+가채점 (original; not official NAVLE/board):
+- NAVLE 1: Why is ceftriaxone plus Kounis not leftover-myocarditis night?
+- NAVLE 2: Why does cephalexin plus myocarditis without Kounis language stay 435, not this loc?
+- NAVLE 3: Dual-named “cephalexin, allergic myocardial infarction” — which loc should fire, and why does 401 stay dark?
+- Oral: How do you tell the owner that leftover cephalexin is not the allergic-coronary plan without inventing a mg/kg table?
+- Attending: If the query is “ceftriaxone, myasthenia,” why does this gate stay dark?
+- Attending: Horse ceftriaxone plus Kounis — fire or skip?
+- Attending: Cat plus cefazolin plus allergic acute coronary — which loc fires, and why?
