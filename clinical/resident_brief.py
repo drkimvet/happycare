@@ -2276,6 +2276,63 @@ CEHENC_SIGN_RE = re.compile(
 # Venkatesan: encephalitis is brain-parenchyma
 # inflammation, not leftover encephalopathy.
 # △ Plumb.
+CEHMYEL_RE = re.compile(
+    r"cephalexin|"
+    r"cefazolin|"
+    r"cefaclor|"
+    r"cefpodoxime|"
+    r"cefovecin|"
+    r"ceftriaxone",
+    re.I,
+)
+CEHMYEL_SIGN_RE = re.compile(
+    r"\bmyelitis\b|"
+    r"transverse myelitis|"
+    r"spinal cord inflammation",
+    re.I,
+)
+# Packet 439: named cephalexin / cefazolin / cefaclor /
+# cefpodoxime / cefovecin / ceftriaxone plus
+# myelitis / transverse myelitis / spinal cord
+# inflammation only. Do not fire cephalosporin
+# encephalitis (438). Do not fire cephalosporin
+# aseptic meningitis (437). Do not fire
+# cephalosporin pericarditis (436). Do not fire
+# cephalosporin myocarditis (435). Do not fire
+# cephalosporin BOOP (434). Do not fire
+# cephalosporin HP (433). Do not fire
+# cephalosporin PIE (432). Do not fire
+# cephalosporin pancreatitis (431). Do not fire
+# cephalosporin DILI (430). Do not fire
+# cephalosporin PG (429). Do not fire
+# cephalosporin Sweet (428). Do not fire
+# cephalosporin EM (427). Do not fire cephalosporin
+# DILE (426). Do not fire cephalosporin lichenoid
+# (425). Do not fire cephalosporin EBA (424). Do
+# not fire cephalosporin pemphigus (423). Do not
+# fire cephalosporin bullous pemphigoid (422). Do
+# not fire cephalosporin linear IgA (421). Do not
+# fire cephalosporin vasculitis (420). Do not fire
+# cephalosporin drug fever (419). Do not fire
+# cephalosporin FDE (418). Do not fire cephalosporin
+# SJS/TEN (416). Do not fire cephalosporin penicillin
+# cross-reactivity (391). Do not harvest a
+# cephalosporin mg/kg table. Do not fire on bare
+# cephalexin or bare seizure. Do not fire on
+# encephalitis, aseptic meningitis, pericarditis,
+# myocarditis, BOOP, HP, PIE, pancreatitis, DILI,
+# PG, Sweet, EM, DILE, lichenoid, pemphigus,
+# pemphigoid, or EBA. Packet 415 still owns DRESS.
+# Packet 401 still owns cephalosporin poor CSF
+# penetration. Packet 402 still owns cephalosporin
+# seizures. Packet 410 still owns cefepime
+# neurotoxicity. Packet 438 still owns encephalitis.
+# Packet 437 still owns aseptic meningitis. Packet
+# 436 still owns pericarditis. Packet 435 still
+# owns myocarditis. Dogs and cats. Skip horse.
+# TMCWG: ATM is a focal inflammatory spinal-cord
+# disorder, not leftover infectious myelitis.
+# △ Plumb.
 CPR_RE = re.compile(r"\b(cpr|cpa|arrest|asystole|pea|recover)\b", re.I)
 ANAPHYLAXIS_RE = re.compile(
     r"\banaphylax|\banaphyla|\ballergic shock\b|\bvaccine reaction\b|\bhymenoptera\b|"
@@ -9188,6 +9245,11 @@ def analyze(
         and CEHENC_RE.search(text)
         and CEHENC_SIGN_RE.search(text)
     )
+    steal_cehmyel_dx = (
+        spec in {"dog", "cat"}
+        and CEHMYEL_RE.search(text)
+        and CEHMYEL_SIGN_RE.search(text)
+    )
     if fuo_named and not (
         steal_ie
         or steal_bart
@@ -9428,6 +9490,7 @@ def analyze(
         or steal_cehperi_dx
         or steal_cehasep_dx
         or steal_cehenc_dx
+        or steal_cehmyel_dx
     ):
         if spec == "cat":
             fuo_loc = (
@@ -27529,6 +27592,128 @@ def analyze(
         if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
             hard_stops.append(
                 "Azotemic: still no NSAID, including for cephalosporin encephalitis."
+            )
+
+    cehmyel_named = (
+        spec in {"dog", "cat"}
+        and CEHMYEL_RE.search(text)
+        and CEHMYEL_SIGN_RE.search(text)
+    )
+    if cehmyel_named:
+        if spec == "cat":
+            cehmyel_loc = (
+                "Feline cephalosporin-associated myelitis. "
+                "Not a seizure-alone."
+            )
+        else:
+            cehmyel_loc = (
+                "Canine cephalosporin-associated myelitis. "
+                "Not a seizure-alone."
+            )
+        localization = (
+            f"{localization} Also {cehmyel_loc}"
+            if localization
+            else cehmyel_loc
+        )
+        hard_stops.append(
+            "Do not send cephalosporin myelitis home as "
+            "leftover Lyme-ceftriaxone. "
+            "Do not harvest a cephalosporin mg/kg table. "
+            "TMCWG: ATM is a focal inflammatory spinal-cord "
+            "disorder, not leftover infectious myelitis. "
+            "Stop the drug. "
+            "△ Plumb."
+        )
+        do_not.append(
+            "Do not call this a seizure-alone. "
+            "Do not copy a cephalosporin recipe as lobby law. "
+            "Packet 438 still owns cephalosporin "
+            "encephalitis. "
+            "Packet 437 still owns cephalosporin aseptic "
+            "meningitis. "
+            "Packet 436 still owns cephalosporin pericarditis. "
+            "Packet 435 still owns cephalosporin myocarditis. "
+            "Packet 434 still owns cephalosporin BOOP. "
+            "Packet 433 still owns cephalosporin HP. "
+            "Packet 432 still owns cephalosporin PIE. "
+            "Packet 431 still owns cephalosporin "
+            "pancreatitis. "
+            "Packet 430 still owns cephalosporin DILI. "
+            "Packet 429 still owns cephalosporin PG. "
+            "Packet 428 still owns cephalosporin Sweet. "
+            "Packet 427 still owns cephalosporin EM. "
+            "Packet 426 still owns cephalosporin DILE. "
+            "Packet 425 still owns cephalosporin lichenoid. "
+            "Packet 424 still owns cephalosporin EBA. "
+            "Packet 423 still owns cephalosporin pemphigus. "
+            "Packet 422 still owns cephalosporin bullous "
+            "pemphigoid. "
+            "Packet 421 still owns cephalosporin linear IgA. "
+            "Packet 420 still owns cephalosporin vasculitis. "
+            "Packet 419 still owns cephalosporin drug fever. "
+            "Packet 418 still owns cephalosporin FDE. "
+            "Packet 416 still owns cephalosporin SJS/TEN. "
+            "Packet 415 still owns cephalosporin DRESS. "
+            "Packet 410 still owns cefepime neurotoxicity. "
+            "Packet 402 still owns cephalosporin seizures. "
+            "Packet 401 still owns cephalosporin poor CSF "
+            "penetration. "
+            "Packet 391 still owns cephalosporin penicillin "
+            "cross-reactivity. "
+            "Bare seizure without myelitis / transverse "
+            "myelitis / spinal cord inflammation language "
+            "is not this loc. "
+            "Bare cephalexin without myelitis language "
+            "is not this loc. "
+            "Encephalitis without myelitis language is not "
+            "this loc. "
+            "Aseptic meningitis, pericarditis, "
+            "myocarditis, BOOP, HP, PIE, pancreatitis, "
+            "DILI, PG, Sweet, EM, DILE, lichenoid, "
+            "pemphigus, pemphigoid, or EBA without "
+            "myelitis language is not this loc."
+        )
+        if spec == "cat":
+            do_next.append(
+                "Name feline cephalosporin-associated "
+                "myelitis. Not a seizure-alone. Stop "
+                "the drug. △ Plumb. Packet 438 still owns "
+                "encephalitis. Packet 437 still owns "
+                "aseptic meningitis. Do not copy a "
+                "cephalosporin table."
+            )
+        else:
+            do_next.append(
+                "Name canine cephalosporin-associated "
+                "myelitis. Not a seizure-alone. Stop "
+                "the drug. △ Plumb. Packet 438 still owns "
+                "encephalitis. Packet 437 still owns "
+                "aseptic meningitis. Do not copy a "
+                "cephalosporin table."
+            )
+        sources.append(
+            "Transverse Myelitis Consortium Working Group "
+            "Neurology 2002 PMID 12236201. Scott AAN "
+            "Neurology 2011 PMID 22156988. Frohman NEJM "
+            "2010 PMID 20818891. Gritsch 2022 is TNF-I / "
+            "ICI myelopathy recency, not this loc. Lyme "
+            "TM treated with ceftriaxone is infectious "
+            "myelitis, not this loc. Packet 401 still "
+            "owns poor CSF. Packet 402 still owns "
+            "seizures. Packet 410 still owns cefepime "
+            "neurotoxicity. Packet 438 still owns "
+            "encephalitis. Packet 437 still owns aseptic "
+            "meningitis. Human chemistry is not canine "
+            "incidence. Do not harvest cephalosporin "
+            "mg/kg. Skip horse."
+        )
+        if DEX_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no DexSP, including for cephalosporin myelitis."
+            )
+        if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no NSAID, including for cephalosporin myelitis."
             )
 
     gastritis_named = spec in {"dog", "cat"} and GASTRITIS_DX_RE.search(text)
