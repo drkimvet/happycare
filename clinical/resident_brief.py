@@ -2118,6 +2118,53 @@ CEHMYO_SIGN_RE = re.compile(
 # spasm, not this loc. Dogs and cats. Skip horse.
 # Aretz: Dallas criteria require inflammatory
 # infiltrate with myocyte injury. △ Plumb.
+CEHPERI_RE = re.compile(
+    r"cephalexin|"
+    r"cefazolin|"
+    r"cefaclor|"
+    r"cefpodoxime|"
+    r"cefovecin|"
+    r"ceftriaxone",
+    re.I,
+)
+CEHPERI_SIGN_RE = re.compile(
+    r"\bpericarditis\b|"
+    r"pericardial inflammation",
+    re.I,
+)
+# Packet 436: named cephalexin / cefazolin / cefaclor /
+# cefpodoxime / cefovecin / ceftriaxone plus
+# pericarditis / pericardial inflammation only. Do
+# not fire cephalosporin myocarditis (435). Do not
+# fire cephalosporin BOOP (434). Do not fire
+# cephalosporin HP (433). Do not fire
+# cephalosporin PIE (432). Do not fire
+# cephalosporin pancreatitis (431). Do not fire
+# cephalosporin DILI (430). Do not fire
+# cephalosporin PG (429). Do not fire
+# cephalosporin Sweet (428). Do not fire
+# cephalosporin EM (427). Do not fire cephalosporin
+# DILE (426). Do not fire cephalosporin lichenoid
+# (425). Do not fire cephalosporin EBA (424). Do
+# not fire cephalosporin pemphigus (423). Do not
+# fire cephalosporin bullous pemphigoid (422). Do
+# not fire cephalosporin linear IgA (421). Do not
+# fire cephalosporin vasculitis (420). Do not fire
+# cephalosporin drug fever (419). Do not fire
+# cephalosporin FDE (418). Do not fire cephalosporin
+# SJS/TEN (416). Do not fire cephalosporin penicillin
+# cross-reactivity (391). Do not harvest a
+# cephalosporin mg/kg table. Do not fire on bare
+# cephalexin or bare tachycardia. Do not fire on
+# myocarditis, BOOP, HP, PIE, pancreatitis, DILI,
+# PG, Sweet, EM, DILE, lichenoid, pemphigus,
+# pemphigoid, or EBA. Do not fire on pericardial
+# effusion or tamponade without pericarditis
+# language. Packet 415 still owns DRESS. Packet
+# 435 still owns myocarditis. Kounis is coronary
+# spasm, not this loc. Dogs and cats. Skip horse.
+# Adler: clinical pericarditis needs two of four
+# criteria. △ Plumb.
 CPR_RE = re.compile(r"\b(cpr|cpa|arrest|asystole|pea|recover)\b", re.I)
 ANAPHYLAXIS_RE = re.compile(
     r"\banaphylax|\banaphyla|\ballergic shock\b|\bvaccine reaction\b|\bhymenoptera\b|"
@@ -9015,6 +9062,11 @@ def analyze(
         and CEHMYO_RE.search(text)
         and CEHMYO_SIGN_RE.search(text)
     )
+    steal_cehperi_dx = (
+        spec in {"dog", "cat"}
+        and CEHPERI_RE.search(text)
+        and CEHPERI_SIGN_RE.search(text)
+    )
     if fuo_named and not (
         steal_ie
         or steal_bart
@@ -9252,6 +9304,7 @@ def analyze(
         or steal_cehhp_dx
         or steal_cehboop_dx
         or steal_cehmyo_dx
+        or steal_cehperi_dx
     ):
         if spec == "cat":
             fuo_loc = (
@@ -27013,6 +27066,112 @@ def analyze(
         if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
             hard_stops.append(
                 "Azotemic: still no NSAID, including for cephalosporin myocarditis."
+            )
+
+    cehperi_named = (
+        spec in {"dog", "cat"}
+        and CEHPERI_RE.search(text)
+        and CEHPERI_SIGN_RE.search(text)
+    )
+    if cehperi_named:
+        if spec == "cat":
+            cehperi_loc = (
+                "Feline cephalosporin-associated pericarditis. "
+                "Not a sepsis-alone."
+            )
+        else:
+            cehperi_loc = (
+                "Canine cephalosporin-associated pericarditis. "
+                "Not a sepsis-alone."
+            )
+        localization = (
+            f"{localization} Also {cehperi_loc}"
+            if localization
+            else cehperi_loc
+        )
+        hard_stops.append(
+            "Do not send cephalosporin pericarditis home as "
+            "leftover tachycardia. "
+            "Do not harvest a cephalosporin mg/kg table. "
+            "Adler: clinical pericarditis needs two of four "
+            "criteria. Stop the drug. "
+            "△ Plumb."
+        )
+        do_not.append(
+            "Do not call this a sepsis-alone. "
+            "Do not copy a cephalosporin recipe as lobby law. "
+            "Packet 435 still owns cephalosporin myocarditis. "
+            "Packet 434 still owns cephalosporin BOOP. "
+            "Packet 433 still owns cephalosporin HP. "
+            "Packet 432 still owns cephalosporin PIE. "
+            "Packet 431 still owns cephalosporin "
+            "pancreatitis. "
+            "Packet 430 still owns cephalosporin DILI. "
+            "Packet 429 still owns cephalosporin PG. "
+            "Packet 428 still owns cephalosporin Sweet. "
+            "Packet 427 still owns cephalosporin EM. "
+            "Packet 426 still owns cephalosporin DILE. "
+            "Packet 425 still owns cephalosporin lichenoid. "
+            "Packet 424 still owns cephalosporin EBA. "
+            "Packet 423 still owns cephalosporin pemphigus. "
+            "Packet 422 still owns cephalosporin bullous "
+            "pemphigoid. "
+            "Packet 421 still owns cephalosporin linear IgA. "
+            "Packet 420 still owns cephalosporin vasculitis. "
+            "Packet 419 still owns cephalosporin drug fever. "
+            "Packet 418 still owns cephalosporin FDE. "
+            "Packet 416 still owns cephalosporin SJS/TEN. "
+            "Packet 415 still owns cephalosporin DRESS. "
+            "Packet 391 still owns cephalosporin penicillin "
+            "cross-reactivity. "
+            "Bare tachycardia without pericarditis / "
+            "pericardial inflammation language is not this "
+            "loc. "
+            "Bare cephalexin without pericarditis language "
+            "is not this loc. "
+            "Pericardial effusion or tamponade without "
+            "pericarditis language is not this loc. "
+            "Myocarditis, BOOP, HP, PIE, pancreatitis, "
+            "DILI, PG, Sweet, EM, DILE, lichenoid, "
+            "pemphigus, pemphigoid, or EBA without "
+            "pericarditis language is not this loc. "
+            "Kounis is coronary spasm, not this loc."
+        )
+        if spec == "cat":
+            do_next.append(
+                "Name feline cephalosporin-associated "
+                "pericarditis. Not a sepsis-alone. Stop the "
+                "drug. △ Plumb. Packet 435 still owns "
+                "myocarditis. Packet 415 still owns DRESS. "
+                "Do not copy a cephalosporin table."
+            )
+        else:
+            do_next.append(
+                "Name canine cephalosporin-associated "
+                "pericarditis. Not a sepsis-alone. Stop the "
+                "drug. △ Plumb. Packet 435 still owns "
+                "myocarditis. Packet 415 still owns DRESS. "
+                "Do not copy a cephalosporin table."
+            )
+        sources.append(
+            "Adler Eur Heart J 2015 PMID 26320112. Maisch "
+            "Eur Heart J 2004 PMID 15120056. Troughton "
+            "Lancet 2004 PMID 15001332. Imazio colchicine "
+            "tables stay on those papers. 2026 cefdinir "
+            "myopericarditis is recency, not this loc. "
+            "Davey minocycline is not this loc. Spodick "
+            "tamponade is not this loc. Packet 435 still "
+            "owns myocarditis. Packet 415 still owns DRESS. "
+            "Human chemistry is not canine incidence. Do "
+            "not harvest cephalosporin mg/kg. Skip horse."
+        )
+        if DEX_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no DexSP, including for cephalosporin pericarditis."
+            )
+        if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no NSAID, including for cephalosporin pericarditis."
             )
 
     gastritis_named = spec in {"dog", "cat"} and GASTRITIS_DX_RE.search(text)

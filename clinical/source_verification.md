@@ -7905,3 +7905,52 @@ Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / 
 - Attending: If the query is “ceftriaxone, Kounis,” why does this gate stay dark?
 - Attending: Horse ceftriaxone plus myocarditis — fire or skip?
 - Attending: Cat plus cefazolin plus myocardial inflammation — which locs fire, and why?
+
+## 436. Canine cephalosporin-associated pericarditis (Adler ESC 2015)
+
+No dedicated Plunkett cephalosporin-pericarditis chapter in the owned SA EM splits. Adler/Charron/Imazio *Eur Heart J* 2015 PMID 26320112 (1857 cites, RCR 72.46 — loc-fit: ESC clinical pericarditis is two of four: pain, rub, ECG ST/PR, effusion). Maisch et al. *Eur Heart J* 2004 PMID 15120056 (907 cites, RCR 25.06 — loc-fit: prior ESC pericardial-disease guidelines). Troughton/Asher/Klein *Lancet* 2004 PMID 15001332 (309 cites, RCR 7.64 — loc-fit: pericarditis review). Imazio ICAP *N Engl J Med* 2013 PMID 23992557 (421 cites, RCR 12.51) and Imazio COPE *Circulation* 2005 PMID 16186437 (443 cites, RCR 10.25) are colchicine trials; those mg stay on those papers. Lange/Hillis *N Engl J Med* 2004 PMID 15548780 is clinical-practice adjacent. Spodick *JAMA* 2003 PMID 12622586 is acute-pericarditis adjacent. Spodick *N Engl J Med* 2003 PMID 12917306 is tamponade, not this loc. Davey/Lalloo *Postgrad Med J* 2000 PMID 10878205 is minocycline pericarditis, not this named-drug list. 2026 cefdinir myopericarditis is recency, and cefdinir is not a firing drug. PubMed weight (NIH iCite 2026-11-30; citations / journal / affiliation, not recency): loc-fit chemistry is Adler 2015 plus Maisch 2004 plus Troughton 2004. Do not overweight 2026 recency. Packet 435 still owns cephalosporin myocarditis, not this loc. Packet 415 still owns cephalosporin DRESS. Packet 426 still owns DILE. Human chemistry is not canine incidence. Packet 434 still owns cephalosporin BOOP. Packet 433 still owns cephalosporin HP. Packet 432 still owns cephalosporin PIE. Packet 431 still owns cephalosporin pancreatitis. Packet 430 still owns cephalosporin DILI. Packet 429 still owns cephalosporin PG. Packet 428 still owns cephalosporin Sweet. Packet 427 still owns cephalosporin EM. Packet 425 still owns cephalosporin lichenoid. Packet 424 still owns cephalosporin EBA. Packet 423 still owns cephalosporin pemphigus. Packet 422 still owns cephalosporin bullous pemphigoid. Packet 421 still owns cephalosporin linear IgA. Packet 420 still owns cephalosporin vasculitis. Packet 419 still owns cephalosporin drug fever. Packet 418 still owns cephalosporin FDE. Packet 416 still owns cephalosporin SJS/TEN. Packet 391 still owns penicillin cross-reactivity. Do not harvest a cephalosporin mg/kg table as lobby law. Do not harvest an Imazio colchicine table. Do not fire on bare cephalexin. Do not fire on bare tachycardia. Do not fire on pericardial effusion or tamponade without pericarditis language. Do not fire on myocarditis, BOOP, HP, PIE, pancreatitis, DILI, PG, Sweet, EM, DILE, lichenoid, pemphigus, pemphigoid, or EBA. Dogs and cats. Skip horse.
+
+Agree with Adler / Maisch / Troughton: **named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus pericarditis / pericardial inflammation is not a sepsis-alone.** Stop the drug. Printed cephalosporin mg/kg stay on the page (`△ Plumb`).
+
+Night split: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus pericarditis / pericardial inflammation is canine (or feline) cephalosporin-associated pericarditis; not a sepsis-alone. Bare cephalexin stays dark. Bare tachycardia stays dark. Dual myocarditis plus pericarditis concatenates 435 then 436. Dual DRESS stays 415. Dual myocarditis without pericarditis language stays 435. Horse does not fire.
+
+Book/public traps:
+
+- Do not harvest a cephalosporin mg/kg table.
+- Do not harvest an Imazio colchicine table.
+- Do not call this a sepsis-alone.
+- Do not send cephalosporin pericarditis home as leftover tachycardia.
+- Do not treat pericardial effusion or tamponade without pericarditis language as this loc.
+- Do not treat Kounis coronary spasm as this loc.
+- Do not treat cephalosporin myocarditis (435) as this loc.
+- Do not treat cephalosporin DRESS (415) as this loc.
+- Do not treat cephalosporin DILE (426) as this loc.
+- Do not treat cephalosporin BOOP (434) as this loc.
+- Do not treat cephalosporin HP (433) as this loc.
+- Do not treat cephalosporin PIE (432) as this loc.
+- Do not treat cephalosporin pancreatitis (431) as this loc.
+- Do not treat cephalosporin DILI (430) as this loc.
+- Do not treat cephalosporin PG (429) as this loc.
+- Do not treat cephalosporin Sweet (428) as this loc.
+- Do not treat cephalosporin EM (427) as this loc.
+- Do not treat cephalosporin lichenoid (425) as this loc.
+- Do not treat cephalosporin EBA (424) as this loc.
+- Do not treat cephalosporin pemphigus (423) as this loc.
+- Do not treat cephalosporin bullous pemphigoid (422) as this loc.
+- Do not treat cephalosporin linear IgA (421) as this loc.
+- Do not treat cephalosporin vasculitis (420) as this loc.
+- Do not treat cephalosporin drug fever (419) as this loc.
+- Do not treat cephalosporin FDE (418) as this loc.
+- Do not treat cephalosporin SJS/TEN (416) as this loc.
+- Do not treat penicillin cross-reactivity (391) as this loc.
+
+Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus pericarditis / pericardial inflammation → **Canine cephalosporin-associated pericarditis. Not a sepsis-alone.** Stop the drug. △ Plumb.
+
+가채점 (original; not official NAVLE/board):
+- NAVLE 1: Why is ceftriaxone plus pericarditis not a leftover-cephalexin tachycardia night?
+- NAVLE 2: Why does cephalexin plus pericardial effusion without pericarditis language stay dark?
+- NAVLE 3: Dual-named “cephalexin, myocarditis, pericarditis” — which locs should fire, and why?
+- Oral: How do you tell the owner that leftover cephalexin is not the heart plan without inventing a mg/kg table?
+- Attending: If the query is “ceftriaxone, Kounis,” why does this gate stay dark?
+- Attending: Horse ceftriaxone plus pericarditis — fire or skip?
+- Attending: Cat plus cefazolin plus pericardial inflammation — which locs fire, and why?

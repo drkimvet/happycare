@@ -372,6 +372,7 @@ Suggested names are short so they show up after three letters.
 | `ddx-cehhp` | Assessment | Canine cephalosporin-associated HP / not a pneumonia-alone |
 | `ddx-cehboop` | Assessment | Canine cephalosporin-associated BOOP / not a pneumonia-alone |
 | `ddx-cehmyo` | Assessment | Canine cephalosporin-associated myocarditis / not a sepsis-alone |
+| `ddx-cehperi` | Assessment | Canine cephalosporin-associated pericarditis / not a sepsis-alone |
 | `ddx-uti` | Assessment | Sporadic cystitis |
 | `ddx-rabbit` | Assessment | Rabbit not eating |
 | `dc-master` | Discharge | Generic ER home |
@@ -497,6 +498,7 @@ Suggested names are short so they show up after three letters.
 | `dc-cehhp` | Discharge | After cephalosporin / HP talk |
 | `dc-cehboop` | Discharge | After cephalosporin / BOOP talk |
 | `dc-cehmyo` | Discharge | After cephalosporin / myocarditis talk |
+| `dc-cehperi` | Discharge | After cephalosporin / pericarditis talk |
 | `dc-ahds` | Discharge | AHDS / bloody diarrhea |
 | `dc-parvo` | Discharge | Parvo isolation / decline |
 | `dc-eclampsia` | Discharge | Eclampsia / nursing tetany |
@@ -5617,6 +5619,21 @@ DDX:
 Do not: harvest a cephalosporin mg/kg table. Call this a sepsis-alone. Treat leftover cephalexin plus tachycardia as this loc. Treat 415 DRESS as this loc.
 Do next: Name canine cephalosporin-associated myocarditis. Not a sepsis-alone. Stop the drug. △ Plumb. Packet 434 still owns BOOP. Packet 415 still owns DRESS. Do not copy a cephalosporin table.
 
+### `ddx-cehperi`
+
+Cephalosporin-associated pericarditis — {{patient.name}}
+Canine cephalosporin-associated pericarditis [yes / not]. Not a sepsis-alone [yes / not]. Stop the drug [ ]. Packet 435 cehmyo [ ]. Packet 415 cehdress [ ]. Bare tachycardia [ ]. Effusion without pericarditis [ ]. Kounis [ ]. Bare cephalexin [ ].
+
+DDX:
+1. Named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus pericarditis / pericardial inflammation — **Canine cephalosporin-associated pericarditis. Not a sepsis-alone**
+2. Adler Eur Heart J 2015 PMID 26320112: clinical pericarditis needs two of four criteria. Stop the drug. △ Plumb
+3. Packet 435 owns cephalosporin myocarditis. Packet 434 owns cephalosporin BOOP. Packet 433 owns cephalosporin HP. Packet 432 owns cephalosporin PIE. Packet 431 owns cephalosporin pancreatitis. Packet 430 owns cephalosporin DILI. Packet 429 owns cephalosporin PG. Packet 428 owns cephalosporin Sweet. Packet 427 owns cephalosporin EM. Packet 426 owns cephalosporin DILE. Packet 425 owns cephalosporin lichenoid. Packet 424 owns cephalosporin EBA. Packet 423 owns cephalosporin pemphigus. Packet 422 owns cephalosporin bullous pemphigoid. Packet 421 owns cephalosporin linear IgA. Packet 420 owns cephalosporin vasculitis. Packet 419 owns cephalosporin drug fever. Packet 418 owns cephalosporin FDE. Packet 416 owns cephalosporin SJS/TEN. Packet 415 owns cephalosporin DRESS. Packet 391 owns penicillin cross-reactivity. Bare tachycardia is not this loc. Effusion or tamponade without pericarditis language is not this loc. Kounis is not this loc
+4. Do not harvest a cephalosporin table. Do not harvest an Imazio colchicine table. Maisch 2004 is prior ESC pericardial guidelines. Troughton 2004 is a pericarditis review. 2026 cefdinir myopericarditis is recency, not this loc. Davey minocycline is not this loc
+5. Dog or cat can fire. Horse does not fire. Bare cephalexin or bare tachycardia stays dark. Dual myocarditis plus pericarditis concatenates 435 then this loc. Dual DRESS stays 415. Dual myocarditis without pericarditis language stays 435. Do not copy a cephalosporin table
+
+Do not: harvest a cephalosporin mg/kg table. Call this a sepsis-alone. Treat leftover cephalexin plus tachycardia as this loc. Treat 435 myocarditis as this loc. Treat 415 DRESS as this loc.
+Do next: Name canine cephalosporin-associated pericarditis. Not a sepsis-alone. Stop the drug. △ Plumb. Packet 435 still owns myocarditis. Packet 415 still owns DRESS. Do not copy a cephalosporin table.
+
 ### `ddx-uti`
 
 Lower urinary — {{patient.name}}
@@ -6626,6 +6643,14 @@ Return now for worse breathing, cough, collapse, or if {{patient.pronoun}} is wo
 ### `dc-cehmyo`
 
 {{patient.name}} had myocarditis around a cephalosporin antibiotic. That is not leftover-tachycardia night and leftover cephalexin is not the treatment.
+
+We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cephalexin, cefazolin, or ceftriaxone from home.
+
+Return now for collapse, worse breathing, a racing heart, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
+
+### `dc-cehperi`
+
+{{patient.name}} had pericarditis around a cephalosporin antibiotic. That is not leftover-tachycardia night and leftover cephalexin is not the treatment.
 
 We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cephalexin, cefazolin, or ceftriaxone from home.
 
