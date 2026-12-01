@@ -7859,3 +7859,49 @@ Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / 
 - Attending: If the query is “cephalexin, COP eating,” why does this gate stay dark?
 - Attending: Horse ceftriaxone plus BOOP — fire or skip?
 - Attending: Cat plus cefazolin plus cryptogenic organizing pneumonia — which locs fire, and why?
+
+## 435. Canine cephalosporin-associated myocarditis (Aretz Dallas 1987)
+
+No dedicated Plunkett cephalosporin-myocarditis chapter in the owned SA EM splits. Aretz/Billingham/Edwards *Am J Cardiovasc Pathol* 1987 PMID 3455232 (1035 cites, RCR 27.37 — loc-fit: Dallas histopathologic definition: inflammatory infiltrate with myocyte degeneration/necrosis of non-ischemic origin). Cooper *N Engl J Med* 2009 PMID 19357408 (1072 cites, RCR 26.22 — loc-fit: myocarditis review; Dallas limited by sampling error). Caforio et al. *Eur Heart J* 2013 PMID 23824828 (2613 cites, RCR 82.29 — loc-fit: ESC clinically suspected myocarditis). Beghetti/Wilson/Bohn/Benson *J Pediatr* 1998 PMID 9470025 is cefaclor hypersensitivity myocarditis, loc-fit named-drug, do not overweight. 2021 cephalexin DRESS myocarditis is recency, not this loc. Kounis ceftriaxone coronary spasm is not this loc. PubMed weight (NIH iCite 2026-11-30; citations / journal / affiliation, not recency): loc-fit chemistry is Aretz 1987 plus Cooper 2009 plus Caforio 2013. Do not overweight 2021 recency. Packet 415 still owns cephalosporin DRESS, not this loc. Packet 434 still owns cephalosporin BOOP. Human chemistry is not canine incidence. Packet 433 still owns cephalosporin HP. Packet 432 still owns cephalosporin PIE. Packet 431 still owns cephalosporin pancreatitis. Packet 430 still owns cephalosporin DILI. Packet 429 still owns cephalosporin PG. Packet 428 still owns cephalosporin Sweet. Packet 427 still owns cephalosporin EM. Packet 426 still owns cephalosporin DILE. Packet 425 still owns cephalosporin lichenoid. Packet 424 still owns cephalosporin EBA. Packet 423 still owns cephalosporin pemphigus. Packet 422 still owns cephalosporin bullous pemphigoid. Packet 421 still owns cephalosporin linear IgA. Packet 420 still owns cephalosporin vasculitis. Packet 419 still owns cephalosporin drug fever. Packet 418 still owns cephalosporin FDE. Packet 416 still owns cephalosporin SJS/TEN. Packet 391 still owns penicillin cross-reactivity. Do not harvest a cephalosporin mg/kg table as lobby law. Do not fire on bare cephalexin. Do not fire on bare tachycardia. Do not fire on BOOP, HP, PIE, pancreatitis, DILI, PG, Sweet, EM, DILE, lichenoid, pemphigus, pemphigoid, or EBA. Dogs and cats. Skip horse.
+
+Agree with Aretz / Cooper / Caforio: **named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus myocarditis / myocardial inflammation is not a sepsis-alone.** Stop the drug. Printed cephalosporin mg/kg stay on the page (`△ Plumb`).
+
+Night split: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus myocarditis / myocardial inflammation is canine (or feline) cephalosporin-associated myocarditis; not a sepsis-alone. Bare cephalexin stays dark. Bare tachycardia stays dark. Dual BOOP plus myocarditis concatenates 434 then 435. Dual DRESS stays 415. Horse does not fire.
+
+Book/public traps:
+
+- Do not harvest a cephalosporin mg/kg table.
+- Do not call this a sepsis-alone.
+- Do not send cephalosporin myocarditis home as leftover tachycardia.
+- Do not treat Kounis coronary spasm as this loc.
+- Do not treat cephalosporin DRESS (415) as this loc.
+- Do not treat cephalosporin BOOP (434) as this loc.
+- Do not treat cephalosporin HP (433) as this loc.
+- Do not treat cephalosporin PIE (432) as this loc.
+- Do not treat cephalosporin pancreatitis (431) as this loc.
+- Do not treat cephalosporin DILI (430) as this loc.
+- Do not treat cephalosporin PG (429) as this loc.
+- Do not treat cephalosporin Sweet (428) as this loc.
+- Do not treat cephalosporin EM (427) as this loc.
+- Do not treat cephalosporin DILE (426) as this loc.
+- Do not treat cephalosporin lichenoid (425) as this loc.
+- Do not treat cephalosporin EBA (424) as this loc.
+- Do not treat cephalosporin pemphigus (423) as this loc.
+- Do not treat cephalosporin bullous pemphigoid (422) as this loc.
+- Do not treat cephalosporin linear IgA (421) as this loc.
+- Do not treat cephalosporin vasculitis (420) as this loc.
+- Do not treat cephalosporin drug fever (419) as this loc.
+- Do not treat cephalosporin FDE (418) as this loc.
+- Do not treat cephalosporin SJS/TEN (416) as this loc.
+- Do not treat penicillin cross-reactivity (391) as this loc.
+
+Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus myocarditis / myocardial inflammation → **Canine cephalosporin-associated myocarditis. Not a sepsis-alone.** Stop the drug. △ Plumb.
+
+가채점 (original; not official NAVLE/board):
+- NAVLE 1: Why is ceftriaxone plus myocarditis not a leftover-cephalexin tachycardia night?
+- NAVLE 2: Why does cephalexin plus tachycardia without myocarditis language stay dark?
+- NAVLE 3: Dual-named “cephalexin, organizing pneumonia, myocarditis” — which locs should fire, and why?
+- Oral: How do you tell the owner that leftover cephalexin is not the heart plan without inventing a mg/kg table?
+- Attending: If the query is “ceftriaxone, Kounis,” why does this gate stay dark?
+- Attending: Horse ceftriaxone plus myocarditis — fire or skip?
+- Attending: Cat plus cefazolin plus myocardial inflammation — which locs fire, and why?
