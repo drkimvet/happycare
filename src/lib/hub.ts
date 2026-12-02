@@ -22,6 +22,7 @@ export type HubDay = {
   label: string;
   asOf: string;
   source: "nasdaq" | "overlay";
+  ciLevel: number;
   rows: HubRow[];
 };
 
@@ -257,14 +258,17 @@ function sessionFromNasdaq(time: string | undefined, fallback?: Session): Sessio
   return fallback ?? "TBC";
 }
 
+/** ATM implied move is treated as 1σ (~68%). 95% CI uses ±1.96σ. */
+const CI_Z = 1.96;
+
 function band(signal: Direction, confidence: number, implied: number | null) {
   if (implied == null) return { bandLow: null, bandHigh: null };
+  const half = implied * CI_Z;
   if (signal === "FLAT" || confidence < 55) {
-    return { bandLow: round1(-implied), bandHigh: round1(implied) };
+    return { bandLow: round1(-half), bandHigh: round1(half) };
   }
   const tilt = ((confidence - 50) / 50) * implied * 0.55;
   const mu = signal === "UP" ? tilt : -tilt;
-  const half = implied * 0.72;
   return { bandLow: round1(mu - half), bandHigh: round1(mu + half) };
 }
 
@@ -427,6 +431,7 @@ export async function loadHub(date = defaultHubDate()): Promise<HubDay> {
     label: formatHubLabel(date),
     asOf: `${etParts().ymd} ET`,
     source: nasdaq ? "nasdaq" : "overlay",
+    ciLevel: 95,
     rows,
   };
 }

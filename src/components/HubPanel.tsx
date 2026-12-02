@@ -21,6 +21,7 @@ type HubDay = {
   label: string;
   asOf: string;
   source: "nasdaq" | "overlay";
+  ciLevel: number;
   rows: HubRow[];
 };
 
@@ -117,7 +118,7 @@ export function HubPanel({
         ) : null}
       </div>
       <p className="mt-2 text-xs text-[var(--muted)]">
-        Signal · confidence · 70% CI / implied range. Skip FLAT and under 55%. Research, not a ticket.
+        Signal · confidence · 95% CI / implied range. Skip FLAT and under 55%. Research, not a ticket.
       </p>
       {error ? <p className="mt-3 text-sm text-[var(--down)]">{error}</p> : null}
 
@@ -177,8 +178,8 @@ export function HubPanel({
 
       <p className="mt-6 text-xs leading-5 text-[var(--muted)]">
         Confidence is a directional score from Street mix and target vs last, not a win rate.
-        Range is the options implied move (ATM straddle). CI is a 70% working band around that
-        lean. Alloc is a relative size among names with confidence ≥ 55%. Not investment advice.
+        Range is the options implied move (ATM straddle, ~1σ). CI is the 95% band (~±1.96σ)
+        around that lean. Alloc is a relative size among names with confidence ≥ 55%. Not investment advice.
         As of {day?.asOf ?? "—"}.
       </p>
     </section>
