@@ -1593,6 +1593,8 @@ class PublicCardInvariants(unittest.TestCase):
         self.assertIn("`dc-cehtroch`", MACRO)
         self.assertIn("`ddx-cehhypo`", MACRO)
         self.assertIn("`dc-cehhypo`", MACRO)
+        self.assertIn("`ddx-cehglph`", MACRO)
+        self.assertIn("`dc-cehglph`", MACRO)
         self.assertIn("do not flex the neck", MACRO.lower())
         self.assertIn("ventral fix", MACRO.lower())
         self.assertIn("mri or myelo", MACRO.lower())
