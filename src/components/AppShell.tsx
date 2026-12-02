@@ -1,8 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { HubPanel } from "./HubPanel";
 
-type Tab = "book" | "trade" | "watch" | "activity";
+type Tab = "book" | "hub" | "trade" | "watch" | "activity";
 
 type Position = {
   ticker: string;
@@ -463,6 +464,19 @@ export function AppShell() {
           </section>
         ) : null}
 
+        {tab === "hub" ? (
+          <HubPanel
+            busy={busy}
+            onTrade={openTrade}
+            onWatch={(ticker) =>
+              void mutate("/api/watchlist", {
+                method: "POST",
+                body: JSON.stringify({ ticker }),
+              })
+            }
+          />
+        ) : null}
+
         {tab === "watch" ? (
           <section>
             <form
@@ -587,11 +601,12 @@ export function AppShell() {
       </main>
 
       <nav className="fixed inset-x-0 bottom-0 border-t border-[var(--line)] bg-[var(--bg)]/95 backdrop-blur">
-        <div className="mx-auto grid max-w-lg grid-cols-4">
+        <div className="mx-auto grid max-w-lg grid-cols-5">
           <NavBtn label="Book" active={tab === "book"} onClick={() => setTab("book")} />
+          <NavBtn label="Hub" active={tab === "hub"} onClick={() => setTab("hub")} />
           <NavBtn label="Trade" active={tab === "trade"} onClick={() => setTab("trade")} />
           <NavBtn label="Watch" active={tab === "watch"} onClick={() => setTab("watch")} />
-          <NavBtn label="Activity" active={tab === "activity"} onClick={() => setTab("activity")} />
+          <NavBtn label="Log" active={tab === "activity"} onClick={() => setTab("activity")} />
         </div>
       </nav>
     </div>

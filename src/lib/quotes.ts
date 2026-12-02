@@ -27,6 +27,15 @@ const SAMPLE: Record<string, Omit<Quote, "ticker" | "change" | "changePct">> = {
   QQQ: { name: "Nasdaq 100 ETF", last: 618.77, previousClose: 614.9, currency: "USD" },
   IWM: { name: "Russell 2000 ETF", last: 248.31, previousClose: 246.88, currency: "USD" },
   SMCI: { name: "Super Micro", last: 33.42, previousClose: 34.18, currency: "USD" },
+  M: { name: "Macy's", last: 24.78, previousClose: 24.51, currency: "USD" },
+  BMO: { name: "Bank of Montreal", last: 156.36, previousClose: 155.8, currency: "USD" },
+  BNS: { name: "Bank of Nova Scotia", last: 84.21, previousClose: 83.9, currency: "USD" },
+  CRM: { name: "Salesforce", last: 194.49, previousClose: 193.2, currency: "USD" },
+  SNOW: { name: "Snowflake", last: 299.72, previousClose: 297.4, currency: "USD" },
+  AI: { name: "C3.ai", last: 10.79, previousClose: 10.92, currency: "USD" },
+  FIVE: { name: "Five Below", last: 213.24, previousClose: 211.5, currency: "USD" },
+  AEO: { name: "American Eagle", last: 22.06, previousClose: 21.8, currency: "USD" },
+  NTSK: { name: "Netskope", last: 27.69, previousClose: 27.4, currency: "USD" },
 };
 
 const cache = new Map<string, { at: number; quote: Quote }>();

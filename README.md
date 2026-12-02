@@ -1,6 +1,6 @@
 # Stock Book
 
-Private ledger for stock holdings, cash, fills, and a watchlist.
+Private ledger for stock holdings, cash, fills, a watchlist, and daily Earnings Hub signals (UP/DOWN, confidence, implied range).
 
 - Import lots you already own without moving cash
 - Record buys and sells against the cash line
