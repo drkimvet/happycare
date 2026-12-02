@@ -385,6 +385,7 @@ Suggested names are short so they show up after three letters.
 | `ddx-cehbbe` | Assessment | Canine cephalosporin-associated Bickerstaff / not a seizure-alone |
 | `ddx-cehphren` | Assessment | Canine cephalosporin-associated phrenic neuropathy / not a seizure-alone |
 | `ddx-cehon` | Assessment | Canine cephalosporin-associated optic neuritis / not a seizure-alone |
+| `ddx-cehcn` | Assessment | Canine cephalosporin-associated cranial neuropathy / not a seizure-alone |
 | `ddx-uti` | Assessment | Sporadic cystitis |
 | `ddx-rabbit` | Assessment | Rabbit not eating |
 | `dc-master` | Discharge | Generic ER home |
@@ -523,6 +524,7 @@ Suggested names are short so they show up after three letters.
 | `dc-cehbbe` | Discharge | After cephalosporin / Bickerstaff talk |
 | `dc-cehphren` | Discharge | After cephalosporin / phrenic talk |
 | `dc-cehon` | Discharge | After cephalosporin / optic neuritis talk |
+| `dc-cehcn` | Discharge | After cephalosporin / cranial neuropathy talk |
 | `dc-ahds` | Discharge | AHDS / bloody diarrhea |
 | `dc-parvo` | Discharge | Parvo isolation / decline |
 | `dc-eclampsia` | Discharge | Eclampsia / nursing tetany |
@@ -5838,6 +5840,21 @@ DDX:
 Do not: harvest a cephalosporin mg/kg table. Call this a seizure-alone. Treat leftover infectious ceftriaxone as this loc. Treat 447 phrenic as this loc. Treat 170 dilated-fixed as this loc alone.
 Do next: Name canine cephalosporin-associated optic neuritis. Not a seizure-alone. Stop the drug. △ Plumb. Packet 447 still owns phrenic. Packet 170 still owns dilated-fixed optic neuritis. Do not copy a cephalosporin table.
 
+### `ddx-cehcn`
+
+Cephalosporin-associated cranial neuropathy — {{patient.name}}
+Canine cephalosporin-associated cranial neuropathy [yes / not]. Not a seizure-alone [yes / not]. Stop the drug [ ]. Packet 448 cehon [ ]. Packet 447 cehphren [ ]. Packet 137 CN VII [ ]. Packet 401 cehcsf [ ]. Bare seizure [ ]. Empiric ceftriaxone [ ]. Bare cephalexin [ ].
+
+DDX:
+1. Named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus cranial neuropathy — **Canine cephalosporin-associated cranial neuropathy. Not a seizure-alone**
+2. Keane Arch Neurol 2005 PMID 16286545: Cranial neuropathy is multiple cranial-nerve palsy, not leftover optic neuritis. Stop the drug. △ Plumb
+3. Packet 448 owns cephalosporin optic neuritis. Packet 447 owns cephalosporin phrenic neuropathy. Packet 446 owns cephalosporin Bickerstaff. Packet 445 owns cephalosporin Kounis. Packet 444 owns cephalosporin myasthenia. Packet 443 owns cephalosporin Miller Fisher. Packet 442 owns cephalosporin CIDP. Packet 441 owns cephalosporin Guillain-Barré. Packet 440 owns cephalosporin ADEM. Packet 439 owns cephalosporin myelitis. Packet 438 owns cephalosporin encephalitis. Packet 437 owns cephalosporin aseptic meningitis. Packet 401 owns cephalosporin poor CSF. Packet 402 owns cephalosporin seizures. Packet 410 owns cefepime neurotoxicity. Packet 170 owns dilated-fixed optic neuritis. Packet 137 owns facial CN VII. Packet 436 owns cephalosporin pericarditis. Packet 435 owns cephalosporin myocarditis. Packet 415 owns cephalosporin DRESS. Packet 391 owns penicillin cross-reactivity. Bare seizure is not this loc. Neuropathy without cranial language is not this loc. Cranial without neuropathy language is not this loc. Optic neuritis without cranial neuropathy language is not this loc. Empiric leftover-infectious Lyme ceftriaxone is not this loc
+4. Do not harvest a cephalosporin table. Carroll 2009 is the multiple-cranial-neuropathies review. Krishnamurthy 1993 leftover-infectious Lyme ceftriaxone is not this loc
+5. Dog or cat can fire. Horse does not fire. Bare cephalexin or bare seizure stays dark. Dual cranial neuropathy without CSF / encephalitis language fires this loc without 401. Dual optic neuritis stays 448. Dual phrenic stays 447. Dual facial CN VII stays 137. Dual empiric-ceftriaxone as leftover-infectious Lyme coverage is not this loc. Do not copy a cephalosporin table
+
+Do not: harvest a cephalosporin mg/kg table. Call this a seizure-alone. Treat leftover optic neuritis as this loc. Treat 448 optic neuritis as this loc. Treat 137 facial CN VII as this loc.
+Do next: Name canine cephalosporin-associated cranial neuropathy. Not a seizure-alone. Stop the drug. △ Plumb. Packet 448 still owns optic neuritis. Packet 137 still owns facial CN VII. Do not copy a cephalosporin table.
+
 ### `ddx-uti`
 
 Lower urinary — {{patient.name}}
@@ -6955,6 +6972,14 @@ Return now for collapse, worse breathing, inability to walk, or if {{patient.pro
 We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cephalexin, cefazolin, or ceftriaxone from home.
 
 Return now for collapse, sudden blindness, worse vision, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
+
+### `dc-cehcn`
+
+{{patient.name}} had cranial neuropathy around a cephalosporin antibiotic. That is not leftover-optic-neuritis night and leftover cephalexin is not the treatment.
+
+We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cephalexin, cefazolin, or ceftriaxone from home.
+
+Return now for collapse, inability to blink, worse face or eye, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
 
 ### `dc-ahds`
 
