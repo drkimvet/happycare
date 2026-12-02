@@ -8857,3 +8857,46 @@ Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / 
 - Attending: If the query is “ceftriaxone, trigeminal neuropathy,” why does this gate stay dark?
 - Attending: Horse ceftriaxone plus vestibulocochlear neuropathy — fire or skip?
 - Attending: Cat plus cefazolin plus vestibulocochlear neuropathy — which loc fires, and why?
+
+## 453. Canine cephalosporin-associated oculomotor neuropathy (Rush 1981)
+
+No dedicated Plunkett cephalosporin-oculomotor-neuropathy chapter in the owned SA EM splits. The existing big-pupil CN III loc still owns dilated / CN III without neuropath language. Packet 170 still owns dilated-fixed optic neuritis as the blindness loc. Packet 452 still owns vestibulocochlear neuropathy. Rush and Younge *Arch Ophthalmol* 1981 PMID 7458744 (363 cites, RCR 23.35 — loc-fit: 1,000-case paralysis of cranial nerves III, IV, and VI). Richards, Jones, and Younge *Am J Ophthalmol* 1992 PMID 1575221 (308 cites, RCR 16.33 — loc-fit: 4,278-case oculomotor/trochlear/abducens series). Asbury, Aldredge, Hershberg, and Fisher *Brain* 1970 PMID 5507015 (294 cites, RCR 13.40 — loc-adjacent diabetic oculomotor palsy clinicopathology). Mohammad *Neurol India* 2008 PMID 18688160 (0 cites) is leftover tetanus-toxoid oculomotor neuropathy, not this loc. Teo *Neurology* 2008 PMID 19047567 (3 cites, RCR 0.13) is leftover Sjögren oculomotor neuropathy. PubMed `ceftriaxone AND oculomotor neuropathy` returned 0 items. PubMed weight (NIH iCite 2026-12-02; citations / journal / affiliation, not recency): loc-fit chemistry is Rush 1981 plus Richards 1992. Do not overweight leftover tetanus-toxoid or Sjögren recency. Packet 452 still owns vestibulocochlear neuropathy. Packet 451 still owns trigeminal neuropathy. Packet 450 still owns facial neuropathy. Packet 449 still owns cranial neuropathy. The existing big-pupil CN III loc still owns dilated / CN III. Packet 170 still owns dilated-fixed optic neuritis. Packet 137 still owns facial CN VII. Packet 401 still owns cephalosporin poor CSF penetration. Dual oculomotor neuropathy without CSF / encephalitis language fires 453 without 401 and concatenates with the existing big-pupil loc. Dual vestibulocochlear neuropathy stays 452, not this loc. Dual CN III without neuropath language stays the existing loc, not this loc. Dual dilated pupil stays the existing loc, not this loc. Dual optic neuritis stays 448, not this loc. Dual trigeminal neuropathy stays 451, not this loc. Dual GBS stays 441, not this loc. Dual encephalitis stays 438, not this loc. Packet 402 still owns cephalosporin seizures. Packet 410 still owns cefepime neurotoxicity. Packet 415 still owns DRESS. Human chemistry is not canine incidence. Do not harvest a cephalosporin mg/kg table as lobby law. Do not fire on bare cephalexin. Do not fire on bare seizure. Do not fire on CN III without neuropath language. Do not fire on dilated or big pupil without neuropath language. Do not fire on vestibulocochlear neuropathy without oculomotor neuropathy language. Dogs and cats. Skip horse.
+
+Agree with Rush 1981 / Richards 1992: **named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus oculomotor neuropathy is not a seizure-alone.** Stop the drug. Printed cephalosporin mg/kg stay on the page (`△ Plumb`).
+
+Night split: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus oculomotor neuropathy is canine (or feline) cephalosporin-associated oculomotor neuropathy; not a seizure-alone. Bare cephalexin stays dark. Bare seizure stays dark. Dual oculomotor neuropathy without CSF / encephalitis language fires 453 without 401. Dual vestibulocochlear neuropathy stays 452, not this loc. Dual CN III without neuropath stays the existing loc, not this loc. Dual empiric-ceftriaxone as leftover-infectious coverage is not this loc. Horse does not fire.
+
+Book/public traps:
+
+- Do not harvest a cephalosporin mg/kg table.
+- Do not call this a seizure-alone.
+- Do not send cephalosporin oculomotor neuropathy home as leftover vestibulocochlear neuropathy.
+- Do not treat leftover ceftriaxone as the infectious plan on this loc.
+- Do not treat leftover tetanus-toxoid oculomotor neuropathy as this loc.
+- Do not treat leftover vestibulocochlear neuropathy as this loc.
+- Do not treat leftover dilated / CN III as this loc.
+- Do not treat leftover dilated-fixed optic neuritis as this loc.
+- Do not treat CN III without neuropath language as this loc.
+- Do not treat dilated or big pupil without neuropath language as this loc.
+- Do not treat cephalosporin vestibulocochlear neuropathy (452) as this loc.
+- Do not treat cephalosporin trigeminal neuropathy (451) as this loc.
+- Do not treat cephalosporin facial neuropathy (450) as this loc.
+- Do not treat cephalosporin cranial neuropathy (449) as this loc.
+- Do not treat cephalosporin optic neuritis (448) as this loc.
+- Do not treat cephalosporin Guillain-Barré (441) as this loc.
+- Do not treat cephalosporin encephalitis (438) as this loc.
+- Do not treat facial CN VII (137) as this loc.
+- Do not treat dilated-fixed optic neuritis (170) as this loc.
+- Do not treat cephalosporin poor CSF (401) as this loc.
+- Do not treat penicillin cross-reactivity (391) as this loc.
+
+Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus oculomotor neuropathy → **Canine cephalosporin-associated oculomotor neuropathy. Not a seizure-alone.** Stop the drug. △ Plumb.
+
+가채점 (original; not official NAVLE/board):
+- NAVLE 1: Why is ceftriaxone plus oculomotor neuropathy not leftover-vestibulocochlear-neuropathy night?
+- NAVLE 2: Why does cephalexin plus vestibulocochlear neuropathy without oculomotor neuropathy language stay 452, not this loc?
+- NAVLE 3: Dual-named “cephalexin, oculomotor neuropathy” — which loc should fire, and why does 401 stay dark?
+- Oral: How do you tell the owner that leftover cephalexin is not the third-nerve plan without inventing a mg/kg table?
+- Attending: If the query is “ceftriaxone, vestibulocochlear neuropathy,” why does this gate stay dark?
+- Attending: Horse ceftriaxone plus oculomotor neuropathy — fire or skip?
+- Attending: Cat plus cefazolin plus oculomotor neuropathy — which loc fires, and why?
