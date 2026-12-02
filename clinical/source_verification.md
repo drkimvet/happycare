@@ -8815,3 +8815,45 @@ Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / 
 - Attending: If the query is “ceftriaxone, facial neuropathy,” why does this gate stay dark?
 - Attending: Horse ceftriaxone plus trigeminal neuropathy — fire or skip?
 - Attending: Cat plus cefazolin plus trigeminal neuropathy — which loc fires, and why?
+
+## 452. Canine cephalosporin-associated vestibulocochlear neuropathy (Starr 1996)
+
+No dedicated Plunkett cephalosporin-vestibulocochlear-neuropathy chapter in the owned SA EM splits. The existing vestibular loc still owns named vestibular disease. Packet 251 still owns metronidazole neurotoxicity. Packet 451 still owns trigeminal neuropathy. Starr, Picton, Sininger, Hood, and Berlin *Brain* 1996 PMID 8673487 (830 cites, RCR 30.02 — loc-fit: auditory neuropathy / eighth-nerve auditory path). Strupp and Brandt *Semin Neurol* 2009 PMID 19834862 (145 cites, RCR 6.16) is leftover vestibular neuritis, not this loc. Cnyrim, Newman-Toker, Brandt, and Strupp *J Neurol Neurosurg Psychiatry* 2008 PMID 18344397 (178 cites, RCR 7.29) is leftover vestibular neuritis vs central. Baloh *Otolaryngol Head Neck Surg* 1996 PMID 8643269 (65 cites, RCR 3.20) is leftover vestibular neuritis pathology. Singh 2015 PMID 25691269 (9 cites, RCR 0.49) is leftover congenital pontine tegmental cap dysplasia vestibulocochlear neuropathy. Marguet *Arch Pediatr* 2000 PMID 10941474 is leftover-infectious Lyme ceftriaxone, not this loc. PubMed `ceftriaxone AND vestibulocochlear neuropathy` returned 0 items. PubMed weight (NIH iCite 2026-12-02; citations / journal / affiliation, not recency): loc-fit chemistry is Starr 1996. Do not overweight leftover vestibular-neuritis recency or leftover-infectious Lyme-ceftriaxone. Packet 451 still owns trigeminal neuropathy. Packet 450 still owns facial neuropathy. Packet 449 still owns cranial neuropathy. The existing vestibular loc still owns named vestibular disease. Packet 251 still owns metronidazole neurotoxicity. Packet 137 still owns facial CN VII. Packet 401 still owns cephalosporin poor CSF penetration. Dual vestibulocochlear neuropathy without CSF / encephalitis language fires 452 without 401. Dual trigeminal neuropathy stays 451, not this loc. Dual named vestibular stays the existing loc, not this loc. Dual metronidazole stays 251, not this loc. Dual facial neuropathy stays 450, not this loc. Dual cranial neuropathy stays 449, not this loc. Dual GBS stays 441, not this loc. Dual encephalitis stays 438, not this loc. Packet 402 still owns cephalosporin seizures. Packet 410 still owns cefepime neurotoxicity. Packet 415 still owns DRESS. Human chemistry is not canine incidence. Do not harvest a cephalosporin mg/kg table as lobby law. Do not fire on bare cephalexin. Do not fire on bare seizure. Do not fire on vestibular without neuropath language. Do not fire on cochlear without vestibulo language. Do not fire on trigeminal neuropathy without vestibulocochlear neuropathy language. Dogs and cats. Skip horse.
+
+Agree with Starr 1996: **named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus vestibulocochlear neuropathy is not a seizure-alone.** Stop the drug. Printed cephalosporin mg/kg stay on the page (`△ Plumb`).
+
+Night split: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus vestibulocochlear neuropathy is canine (or feline) cephalosporin-associated vestibulocochlear neuropathy; not a seizure-alone. Bare cephalexin stays dark. Bare seizure stays dark. Dual vestibulocochlear neuropathy without CSF / encephalitis language fires 452 without 401. Dual trigeminal neuropathy stays 451, not this loc. Dual named vestibular stays the existing loc, not this loc. Dual empiric-ceftriaxone as leftover-infectious Lyme coverage is not this loc. Horse does not fire.
+
+Book/public traps:
+
+- Do not harvest a cephalosporin mg/kg table.
+- Do not call this a seizure-alone.
+- Do not send cephalosporin vestibulocochlear neuropathy home as leftover trigeminal neuropathy.
+- Do not treat leftover ceftriaxone as the infectious plan on this loc.
+- Do not treat leftover Lyme as this loc.
+- Do not treat leftover vestibular neuritis as this loc.
+- Do not treat leftover named vestibular as this loc.
+- Do not treat leftover metronidazole neurotoxicity as this loc.
+- Do not treat vestibular without neuropath language as this loc.
+- Do not treat cochlear without vestibulo language as this loc.
+- Do not treat cephalosporin trigeminal neuropathy (451) as this loc.
+- Do not treat cephalosporin facial neuropathy (450) as this loc.
+- Do not treat cephalosporin cranial neuropathy (449) as this loc.
+- Do not treat cephalosporin optic neuritis (448) as this loc.
+- Do not treat cephalosporin Guillain-Barré (441) as this loc.
+- Do not treat cephalosporin encephalitis (438) as this loc.
+- Do not treat facial CN VII (137) as this loc.
+- Do not treat dilated-fixed optic neuritis (170) as this loc.
+- Do not treat cephalosporin poor CSF (401) as this loc.
+- Do not treat penicillin cross-reactivity (391) as this loc.
+
+Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus vestibulocochlear neuropathy → **Canine cephalosporin-associated vestibulocochlear neuropathy. Not a seizure-alone.** Stop the drug. △ Plumb.
+
+가채점 (original; not official NAVLE/board):
+- NAVLE 1: Why is ceftriaxone plus vestibulocochlear neuropathy not leftover-trigeminal-neuropathy night?
+- NAVLE 2: Why does cephalexin plus trigeminal neuropathy without vestibulocochlear neuropathy language stay 451, not this loc?
+- NAVLE 3: Dual-named “cephalexin, vestibulocochlear neuropathy” — which loc should fire, and why does 401 stay dark?
+- Oral: How do you tell the owner that leftover cephalexin is not the eighth-nerve plan without inventing a mg/kg table?
+- Attending: If the query is “ceftriaxone, trigeminal neuropathy,” why does this gate stay dark?
+- Attending: Horse ceftriaxone plus vestibulocochlear neuropathy — fire or skip?
+- Attending: Cat plus cefazolin plus vestibulocochlear neuropathy — which loc fires, and why?

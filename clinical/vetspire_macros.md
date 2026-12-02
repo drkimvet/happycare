@@ -388,6 +388,7 @@ Suggested names are short so they show up after three letters.
 | `ddx-cehcn` | Assessment | Canine cephalosporin-associated cranial neuropathy / not a seizure-alone |
 | `ddx-cehfacn` | Assessment | Canine cephalosporin-associated facial neuropathy / not a seizure-alone |
 | `ddx-cehtrig` | Assessment | Canine cephalosporin-associated trigeminal neuropathy / not a seizure-alone |
+| `ddx-cehvestn` | Assessment | Canine cephalosporin-associated vestibulocochlear neuropathy / not a seizure-alone |
 | `ddx-uti` | Assessment | Sporadic cystitis |
 | `ddx-rabbit` | Assessment | Rabbit not eating |
 | `dc-master` | Discharge | Generic ER home |
@@ -529,6 +530,7 @@ Suggested names are short so they show up after three letters.
 | `dc-cehcn` | Discharge | After cephalosporin / cranial neuropathy talk |
 | `dc-cehfacn` | Discharge | After cephalosporin / facial neuropathy talk |
 | `dc-cehtrig` | Discharge | After cephalosporin / trigeminal neuropathy talk |
+| `dc-cehvestn` | Discharge | After cephalosporin / vestibulocochlear neuropathy talk |
 | `dc-ahds` | Discharge | AHDS / bloody diarrhea |
 | `dc-parvo` | Discharge | Parvo isolation / decline |
 | `dc-eclampsia` | Discharge | Eclampsia / nursing tetany |
@@ -5889,6 +5891,21 @@ DDX:
 Do not: harvest a cephalosporin mg/kg table. Call this a seizure-alone. Treat leftover facial neuropathy as this loc. Treat 450 facial neuropathy as this loc. Treat dropped-jaw trigeminal neuritis as this loc alone.
 Do next: Name canine cephalosporin-associated trigeminal neuropathy. Not a seizure-alone. Stop the drug. △ Plumb. Packet 450 still owns facial neuropathy. The existing trigeminal neuritis loc still owns dropped-jaw. Do not copy a cephalosporin table.
 
+### `ddx-cehvestn`
+
+Cephalosporin-associated vestibulocochlear neuropathy — {{patient.name}}
+Canine cephalosporin-associated vestibulocochlear neuropathy [yes / not]. Not a seizure-alone [yes / not]. Stop the drug [ ]. Packet 451 cehtrig [ ]. Named vestibular [ ]. Packet 251 metro [ ]. Packet 401 cehcsf [ ]. Bare seizure [ ]. Empiric ceftriaxone [ ]. Bare cephalexin [ ].
+
+DDX:
+1. Named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus vestibulocochlear neuropathy — **Canine cephalosporin-associated vestibulocochlear neuropathy. Not a seizure-alone**
+2. Starr Brain 1996 PMID 8673487: Vestibulocochlear neuropathy is eighth-nerve auditory-vestibular damage, not leftover trigeminal neuropathy. Stop the drug. △ Plumb
+3. Packet 451 owns cephalosporin trigeminal neuropathy. Packet 450 owns cephalosporin facial neuropathy. Packet 449 owns cephalosporin cranial neuropathy. Packet 448 owns cephalosporin optic neuritis. Packet 447 owns cephalosporin phrenic neuropathy. Packet 441 owns cephalosporin Guillain-Barré. Packet 438 owns cephalosporin encephalitis. Packet 401 owns cephalosporin poor CSF. Packet 402 owns cephalosporin seizures. Packet 410 owns cefepime neurotoxicity. Packet 170 owns dilated-fixed optic neuritis. Packet 137 owns facial CN VII. The existing vestibular loc owns named vestibular disease. Packet 251 owns metronidazole neurotoxicity. Packet 415 owns cephalosporin DRESS. Packet 391 owns penicillin cross-reactivity. Bare seizure is not this loc. Vestibular without neuropath language is not this loc. Cochlear without vestibulo language is not this loc. Trigeminal neuropathy without vestibulocochlear neuropathy language is not this loc. Empiric leftover-infectious Lyme ceftriaxone is not this loc
+4. Do not harvest a cephalosporin table. Strupp leftover vestibular neuritis is not this loc. Marguet 2000 leftover-infectious Lyme ceftriaxone is not this loc
+5. Dog or cat can fire. Horse does not fire. Bare cephalexin or bare seizure stays dark. Dual vestibulocochlear neuropathy without CSF / encephalitis language fires this loc without 401. Dual trigeminal neuropathy stays 451. Dual named vestibular stays the existing vestibular loc. Dual metronidazole stays 251. Dual empiric-ceftriaxone as leftover-infectious Lyme coverage is not this loc. Do not copy a cephalosporin table
+
+Do not: harvest a cephalosporin mg/kg table. Call this a seizure-alone. Treat leftover trigeminal neuropathy as this loc. Treat 451 trigeminal neuropathy as this loc. Treat named vestibular as this loc alone.
+Do next: Name canine cephalosporin-associated vestibulocochlear neuropathy. Not a seizure-alone. Stop the drug. △ Plumb. Packet 451 still owns trigeminal neuropathy. The existing vestibular loc still owns named vestibular disease. Packet 251 still owns metronidazole neurotoxicity. Do not copy a cephalosporin table.
+
 ### `ddx-uti`
 
 Lower urinary — {{patient.name}}
@@ -7030,6 +7047,14 @@ Return now for collapse, inability to blink, worse face or eye, or if {{patient.
 We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cephalexin, cefazolin, or ceftriaxone from home.
 
 Return now for collapse, a dropped jaw, inability to eat, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
+
+### `dc-cehvestn`
+
+{{patient.name}} had vestibulocochlear neuropathy around a cephalosporin antibiotic. That is not leftover-trigeminal-neuropathy night and leftover cephalexin is not the treatment.
+
+We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cephalexin, cefazolin, or ceftriaxone from home.
+
+Return now for collapse, rolling, head tilt, sudden deafness, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
 
 ### `dc-ahds`
 

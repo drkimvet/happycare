@@ -22143,6 +22143,142 @@ class ResidentBriefTests(unittest.TestCase):
         self.assertNotIn("feline cephalosporin-associated trigeminal neuropathy", loc)
         self.assertIsNone(b["mg_per_kg"])
 
+    def test_canine_cehvestn_is_not_a_seizure_alone(self):
+        b = analyze("dog", "ceftriaxone, vestibulocochlear neuropathy")
+        loc = b["localization"].lower()
+        self.assertIn("canine cephalosporin-associated vestibulocochlear neuropathy", loc)
+        self.assertIn("not a seizure-alone", loc)
+        joined = " ".join(b["hard_stops"] + b["do_not"] + b["do_next"]).lower()
+        self.assertIn(
+            "do not send cephalosporin vestibulocochlear neuropathy home as leftover trigeminal neuropathy",
+            joined,
+        )
+        self.assertIn("cephalosporin mg/kg", joined)
+        self.assertNotIn("canine cephalosporin poor csf penetration", loc)
+        self.assertNotIn("canine cephalosporin-associated trigeminal neuropathy", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephalexin_vestibulocochlear_neuropathies_fires_cehvestn(self):
+        b = analyze("dog", "cephalexin, vestibulocochlear neuropathies")
+        loc = b["localization"].lower()
+        self.assertIn("canine cephalosporin-associated vestibulocochlear neuropathy", loc)
+        self.assertIn("not a seizure-alone", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cefazolin_vestibulocochlear_neuropathy_hyphen_fires_cehvestn(self):
+        b = analyze("dog", "cefazolin, vestibulocochlear-neuropathy")
+        loc = b["localization"].lower()
+        self.assertIn("canine cephalosporin-associated vestibulocochlear neuropathy", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_feline_cefovecin_vestibulocochlear_neuropathy_fires_cehvestn(self):
+        b = analyze("cat", "cefovecin, vestibulocochlear neuropathy")
+        loc = b["localization"].lower()
+        self.assertIn("feline cephalosporin-associated vestibulocochlear neuropathy", loc)
+        self.assertIn("not a seizure-alone", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehtrig_is_not_cehvestn(self):
+        b = analyze("dog", "ceftriaxone, trigeminal neuropathy")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated trigeminal neuropathy", loc)
+        self.assertNotIn("canine cephalosporin-associated vestibulocochlear neuropathy", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehfacn_is_not_cehvestn(self):
+        b = analyze("dog", "ceftriaxone, facial neuropathy")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated facial neuropathy", loc)
+        self.assertNotIn("canine cephalosporin-associated vestibulocochlear neuropathy", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehcn_is_not_cehvestn(self):
+        b = analyze("dog", "ceftriaxone, cranial neuropathy")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated cranial neuropathy", loc)
+        self.assertNotIn("canine cephalosporin-associated vestibulocochlear neuropathy", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehon_is_not_cehvestn(self):
+        b = analyze("dog", "ceftriaxone, optic neuritis")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated optic neuritis", loc)
+        self.assertNotIn("canine cephalosporin-associated vestibulocochlear neuropathy", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehphren_is_not_cehvestn(self):
+        b = analyze("dog", "ceftriaxone, phrenic")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated phrenic neuropathy", loc)
+        self.assertNotIn("canine cephalosporin-associated vestibulocochlear neuropathy", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehgbs_is_not_cehvestn(self):
+        b = analyze("dog", "ceftriaxone, Guillain-Barre")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated guillain-barr", loc)
+        self.assertNotIn("canine cephalosporin-associated vestibulocochlear neuropathy", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehenc_is_not_cehvestn(self):
+        b = analyze("dog", "ceftriaxone, encephalitis")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated encephalitis", loc)
+        self.assertNotIn("canine cephalosporin-associated vestibulocochlear neuropathy", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehdress_is_not_cehvestn(self):
+        b = analyze("dog", "cephalexin, DRESS")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated dress", loc)
+        self.assertNotIn("canine cephalosporin-associated vestibulocochlear neuropathy", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephcross_is_not_cehvestn(self):
+        b = analyze("dog", "cephalexin, penicillin allergy")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin penicillin cross-reactivity", loc)
+        self.assertNotIn("canine cephalosporin-associated vestibulocochlear neuropathy", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_vestibular_without_neuropath_is_not_cehvestn(self):
+        b = analyze("dog", "cephalexin, vestibular")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("peripheral vs central before home", loc)
+        self.assertNotIn("canine cephalosporin-associated vestibulocochlear neuropathy", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cochlear_without_vestibulo_is_not_cehvestn(self):
+        b = analyze("dog", "cephalexin, cochlear neuropathy")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin-associated vestibulocochlear neuropathy", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_bare_cephalexin_is_not_cehvestn(self):
+        b = analyze("dog", "cephalexin")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin-associated vestibulocochlear neuropathy", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_bare_seizure_is_not_cehvestn(self):
+        b = analyze("dog", "seizure")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin-associated vestibulocochlear neuropathy", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephalexin_seizure_is_not_cehvestn(self):
+        b = analyze("dog", "cephalexin, seizure")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin-associated vestibulocochlear neuropathy", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_horse_is_not_cehvestn(self):
+        b = analyze("horse", "ceftriaxone, vestibulocochlear neuropathy")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin-associated vestibulocochlear neuropathy", loc)
+        self.assertNotIn("feline cephalosporin-associated vestibulocochlear neuropathy", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
     def test_pancreatitis_jaundice_concatenates_not_mucocele(self):
         b = analyze("dog", "pancreatitis, jaundice")
         loc = (b["localization"] or "").lower()
