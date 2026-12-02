@@ -8733,3 +8733,44 @@ Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / 
 - Attending: If the query is “ceftriaxone, optic neuritis,” why does this gate stay dark?
 - Attending: Horse ceftriaxone plus cranial neuropathy — fire or skip?
 - Attending: Cat plus cefazolin plus cranial neuropathy — which loc fires, and why?
+
+## 450. Canine cephalosporin-associated facial neuropathy (Peitersen 2002)
+
+No dedicated Plunkett cephalosporin-facial-neuropathy chapter in the owned SA EM splits. Packet 137 still owns facial CN VII / idiopathic facial paralysis. Packet 449 still owns cranial neuropathy. Peitersen *Acta Otolaryngol Suppl* 2002 PMID 12482166 (611 cites, RCR 22.99 — loc-fit: 2,500 peripheral facial nerve palsies of different etiologies). Gilden *N Engl J Med* 2004 PMID 15385659 (279 cites, RCR 10.05 — loc-fit: clinical-practice Bell's palsy). Baugh *Otolaryngol Head Neck Surg* 2013 PMID 24189771 (460 cites, RCR 22.69 — loc-fit: AAO-HNS Bell's palsy guideline). Holland and Weiner *BMJ* 2004 PMID 15345630 (212 cites, RCR 7.54) is loc-adjacent. Halperin *Neurology* 1992 PMID 1620330 (84 cites, RCR 3.59) is leftover-infectious Lyme ceftriaxone for Bell palsy, not this loc. Halperin *Muscle Nerve* 2003 PMID 14506728 (23 cites, RCR 0.69) is leftover-infectious Lyme facial palsy. PubMed `cephalosporin AND facial neuropathy` returned 0 items; ceftriaxone plus facial palsy hits are leftover-infectious Lyme/borrelia treatment. PubMed weight (NIH iCite 2026-12-02; citations / journal / affiliation, not recency): loc-fit chemistry is Peitersen 2002 plus Gilden 2004 plus Baugh 2013. Do not overweight leftover-infectious Lyme-ceftriaxone recency. Packet 449 still owns cranial neuropathy. Packet 448 still owns optic neuritis. Packet 447 still owns phrenic. Packet 137 still owns facial CN VII. Packet 401 still owns cephalosporin poor CSF penetration. Dual facial neuropathy without CSF / encephalitis language fires 450 without 401. Dual cranial neuropathy stays 449, not this loc. Dual facial paralysis stays 137, not this loc. Dual optic neuritis stays 448, not this loc. Dual GBS stays 441, not this loc. Dual encephalitis stays 438, not this loc. Packet 402 still owns cephalosporin seizures. Packet 410 still owns cefepime neurotoxicity. Packet 415 still owns DRESS. Human chemistry is not canine incidence. Do not harvest a cephalosporin mg/kg table as lobby law. Do not fire on bare cephalexin. Do not fire on bare seizure. Do not fire on facial paralysis without neuropathy language. Do not fire on facial without neuropathy language. Do not fire on cranial neuropathy without facial neuropathy language. Dogs and cats. Skip horse.
+
+Agree with Peitersen 2002 / Gilden 2004: **named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus facial neuropathy is not a seizure-alone.** Stop the drug. Printed cephalosporin mg/kg stay on the page (`△ Plumb`).
+
+Night split: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus facial neuropathy is canine (or feline) cephalosporin-associated facial neuropathy; not a seizure-alone. Bare cephalexin stays dark. Bare seizure stays dark. Dual facial neuropathy without CSF / encephalitis language fires 450 without 401. Dual cranial neuropathy stays 449, not this loc. Dual facial paralysis stays 137, not this loc. Dual empiric-ceftriaxone as leftover-infectious Lyme coverage is not this loc. Horse does not fire.
+
+Book/public traps:
+
+- Do not harvest a cephalosporin mg/kg table.
+- Do not call this a seizure-alone.
+- Do not send cephalosporin facial neuropathy home as leftover cranial neuropathy.
+- Do not treat leftover ceftriaxone as the infectious plan on this loc.
+- Do not treat leftover Lyme Bell palsy as this loc.
+- Do not treat leftover cranial neuropathy as this loc.
+- Do not treat leftover facial CN VII as this loc.
+- Do not treat facial paralysis without neuropathy language as this loc.
+- Do not treat facial without neuropathy language as this loc.
+- Do not treat cephalosporin cranial neuropathy (449) as this loc.
+- Do not treat cephalosporin optic neuritis (448) as this loc.
+- Do not treat cephalosporin phrenic neuropathy (447) as this loc.
+- Do not treat cephalosporin Bickerstaff (446) as this loc.
+- Do not treat cephalosporin Guillain-Barré (441) as this loc.
+- Do not treat cephalosporin encephalitis (438) as this loc.
+- Do not treat facial CN VII (137) as this loc.
+- Do not treat dilated-fixed optic neuritis (170) as this loc.
+- Do not treat cephalosporin poor CSF (401) as this loc.
+- Do not treat penicillin cross-reactivity (391) as this loc.
+
+Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus facial neuropathy → **Canine cephalosporin-associated facial neuropathy. Not a seizure-alone.** Stop the drug. △ Plumb.
+
+가채점 (original; not official NAVLE/board):
+- NAVLE 1: Why is ceftriaxone plus facial neuropathy not leftover-cranial-neuropathy night?
+- NAVLE 2: Why does cephalexin plus cranial neuropathy without facial neuropathy language stay 449, not this loc?
+- NAVLE 3: Dual-named “cephalexin, facial neuropathy” — which loc should fire, and why does 401 stay dark?
+- Oral: How do you tell the owner that leftover cephalexin is not the facial-nerve plan without inventing a mg/kg table?
+- Attending: If the query is “ceftriaxone, cranial neuropathy,” why does this gate stay dark?
+- Attending: Horse ceftriaxone plus facial neuropathy — fire or skip?
+- Attending: Cat plus cefazolin plus facial neuropathy — which loc fires, and why?

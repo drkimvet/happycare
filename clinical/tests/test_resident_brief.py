@@ -21863,6 +21863,149 @@ class ResidentBriefTests(unittest.TestCase):
         self.assertNotIn("feline cephalosporin-associated cranial neuropathy", loc)
         self.assertIsNone(b["mg_per_kg"])
 
+    def test_canine_cehfacn_is_not_a_seizure_alone(self):
+        b = analyze("dog", "ceftriaxone, facial neuropathy")
+        loc = b["localization"].lower()
+        self.assertIn("canine cephalosporin-associated facial neuropathy", loc)
+        self.assertIn("not a seizure-alone", loc)
+        joined = " ".join(b["hard_stops"] + b["do_not"] + b["do_next"]).lower()
+        self.assertIn(
+            "do not send cephalosporin facial neuropathy home as leftover cranial neuropathy",
+            joined,
+        )
+        self.assertIn("cephalosporin mg/kg", joined)
+        self.assertNotIn("canine cephalosporin poor csf penetration", loc)
+        self.assertNotIn("canine cephalosporin-associated cranial neuropathy", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephalexin_facial_neuropathies_fires_cehfacn(self):
+        b = analyze("dog", "cephalexin, facial neuropathies")
+        loc = b["localization"].lower()
+        self.assertIn("canine cephalosporin-associated facial neuropathy", loc)
+        self.assertIn("not a seizure-alone", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cefazolin_facial_neuropathy_hyphen_fires_cehfacn(self):
+        b = analyze("dog", "cefazolin, facial-neuropathy")
+        loc = b["localization"].lower()
+        self.assertIn("canine cephalosporin-associated facial neuropathy", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_feline_cefovecin_facial_neuropathy_fires_cehfacn(self):
+        b = analyze("cat", "cefovecin, facial neuropathy")
+        loc = b["localization"].lower()
+        self.assertIn("feline cephalosporin-associated facial neuropathy", loc)
+        self.assertIn("not a seizure-alone", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehcn_is_not_cehfacn(self):
+        b = analyze("dog", "ceftriaxone, cranial neuropathy")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated cranial neuropathy", loc)
+        self.assertNotIn("canine cephalosporin-associated facial neuropathy", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehon_is_not_cehfacn(self):
+        b = analyze("dog", "ceftriaxone, optic neuritis")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated optic neuritis", loc)
+        self.assertNotIn("canine cephalosporin-associated facial neuropathy", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehphren_is_not_cehfacn(self):
+        b = analyze("dog", "ceftriaxone, phrenic")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated phrenic neuropathy", loc)
+        self.assertNotIn("canine cephalosporin-associated facial neuropathy", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehbbe_is_not_cehfacn(self):
+        b = analyze("dog", "ceftriaxone, Bickerstaff")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated bickerstaff", loc)
+        self.assertNotIn("canine cephalosporin-associated facial neuropathy", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehkounis_is_not_cehfacn(self):
+        b = analyze("dog", "ceftriaxone, Kounis")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated kounis", loc)
+        self.assertNotIn("canine cephalosporin-associated facial neuropathy", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehmg_is_not_cehfacn(self):
+        b = analyze("dog", "ceftriaxone, myasthenia")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated myasthenia", loc)
+        self.assertNotIn("canine cephalosporin-associated facial neuropathy", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehgbs_is_not_cehfacn(self):
+        b = analyze("dog", "ceftriaxone, Guillain-Barre")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated guillain-barr", loc)
+        self.assertNotIn("canine cephalosporin-associated facial neuropathy", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehenc_is_not_cehfacn(self):
+        b = analyze("dog", "ceftriaxone, encephalitis")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated encephalitis", loc)
+        self.assertNotIn("canine cephalosporin-associated facial neuropathy", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cehdress_is_not_cehfacn(self):
+        b = analyze("dog", "cephalexin, DRESS")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin-associated dress", loc)
+        self.assertNotIn("canine cephalosporin-associated facial neuropathy", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephcross_is_not_cehfacn(self):
+        b = analyze("dog", "cephalexin, penicillin allergy")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("canine cephalosporin penicillin cross-reactivity", loc)
+        self.assertNotIn("canine cephalosporin-associated facial neuropathy", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_facial_paralysis_without_neuropathy_is_not_cehfacn(self):
+        b = analyze("dog", "cephalexin, facial paralysis")
+        loc = (b["localization"] or "").lower()
+        self.assertIn("facial paralysis (cn vii)", loc)
+        self.assertNotIn("canine cephalosporin-associated facial neuropathy", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_facial_without_neuropathy_is_not_cehfacn(self):
+        b = analyze("dog", "cephalexin, facial")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin-associated facial neuropathy", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_bare_cephalexin_is_not_cehfacn(self):
+        b = analyze("dog", "cephalexin")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin-associated facial neuropathy", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_bare_seizure_is_not_cehfacn(self):
+        b = analyze("dog", "seizure")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin-associated facial neuropathy", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_cephalexin_seizure_is_not_cehfacn(self):
+        b = analyze("dog", "cephalexin, seizure")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin-associated facial neuropathy", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_horse_is_not_cehfacn(self):
+        b = analyze("horse", "ceftriaxone, facial neuropathy")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine cephalosporin-associated facial neuropathy", loc)
+        self.assertNotIn("feline cephalosporin-associated facial neuropathy", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
     def test_pancreatitis_jaundice_concatenates_not_mucocele(self):
         b = analyze("dog", "pancreatitis, jaundice")
         loc = (b["localization"] or "").lower()
