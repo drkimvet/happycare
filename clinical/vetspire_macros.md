@@ -390,6 +390,7 @@ Suggested names are short so they show up after three letters.
 | `ddx-cehtrig` | Assessment | Canine cephalosporin-associated trigeminal neuropathy / not a seizure-alone |
 | `ddx-cehvestn` | Assessment | Canine cephalosporin-associated vestibulocochlear neuropathy / not a seizure-alone |
 | `ddx-cehocn` | Assessment | Canine cephalosporin-associated oculomotor neuropathy / not a seizure-alone |
+| `ddx-cehabdn` | Assessment | Canine cephalosporin-associated abducens neuropathy / not a seizure-alone |
 | `ddx-uti` | Assessment | Sporadic cystitis |
 | `ddx-rabbit` | Assessment | Rabbit not eating |
 | `dc-master` | Discharge | Generic ER home |
@@ -533,6 +534,7 @@ Suggested names are short so they show up after three letters.
 | `dc-cehtrig` | Discharge | After cephalosporin / trigeminal neuropathy talk |
 | `dc-cehvestn` | Discharge | After cephalosporin / vestibulocochlear neuropathy talk |
 | `dc-cehocn` | Discharge | After cephalosporin / oculomotor neuropathy talk |
+| `dc-cehabdn` | Discharge | After cephalosporin / abducens neuropathy talk |
 | `dc-ahds` | Discharge | AHDS / bloody diarrhea |
 | `dc-parvo` | Discharge | Parvo isolation / decline |
 | `dc-eclampsia` | Discharge | Eclampsia / nursing tetany |
@@ -5923,6 +5925,21 @@ DDX:
 Do not: harvest a cephalosporin mg/kg table. Call this a seizure-alone. Treat leftover vestibulocochlear neuropathy as this loc. Treat 452 vestibulocochlear neuropathy as this loc. Treat dilated / CN III as this loc alone.
 Do next: Name canine cephalosporin-associated oculomotor neuropathy. Not a seizure-alone. Stop the drug. △ Plumb. Packet 452 still owns vestibulocochlear neuropathy. The existing big-pupil CN III loc still owns dilated / CN III. Do not copy a cephalosporin table.
 
+### `ddx-cehabdn`
+
+Cephalosporin-associated abducens neuropathy — {{patient.name}}
+Canine cephalosporin-associated abducens neuropathy [yes / not]. Not a seizure-alone [yes / not]. Stop the drug [ ]. Packet 453 cehocn [ ]. Packet 452 cehvestn [ ]. Big-pupil CN III [ ]. Packet 170 optic neuritis [ ]. Packet 401 cehcsf [ ]. Bare seizure [ ]. Empiric ceftriaxone [ ]. Bare cephalexin [ ].
+
+DDX:
+1. Named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus abducens neuropathy — **Canine cephalosporin-associated abducens neuropathy. Not a seizure-alone**
+2. Rush Arch Ophthalmol 1981 PMID 7458744: Abducens neuropathy is sixth-nerve palsy, not leftover oculomotor neuropathy. Stop the drug. △ Plumb
+3. Packet 453 owns cephalosporin oculomotor neuropathy. Packet 452 owns cephalosporin vestibulocochlear neuropathy. Packet 451 owns cephalosporin trigeminal neuropathy. Packet 450 owns cephalosporin facial neuropathy. Packet 449 owns cephalosporin cranial neuropathy. Packet 448 owns cephalosporin optic neuritis. Packet 441 owns cephalosporin Guillain-Barré. Packet 438 owns cephalosporin encephalitis. Packet 401 owns cephalosporin poor CSF. Packet 402 owns cephalosporin seizures. Packet 410 owns cefepime neurotoxicity. Packet 170 owns dilated-fixed optic neuritis. Packet 137 owns facial CN VII. The existing vestibular loc owns named vestibular disease. Packet 251 owns metronidazole neurotoxicity. The existing big-pupil CN III loc owns dilated / CN III without neuropath language. Packet 415 owns cephalosporin DRESS. Packet 391 owns penicillin cross-reactivity. Bare seizure is not this loc. CN VI without neuropath language is not this loc. Sixth-nerve without neuropath language is not this loc. Oculomotor neuropathy without abducens neuropathy language is not this loc. Empiric leftover-infectious ceftriaxone is not this loc
+4. Do not harvest a cephalosporin table. Richards 1992 is the 4,278-case series. Radzišauskienė 2013 leftover Lyme abducens neuropathy is not this loc
+5. Dog or cat can fire. Horse does not fire. Bare cephalexin or bare seizure stays dark. Dual abducens neuropathy without CSF / encephalitis language fires this loc without 401. Dual oculomotor neuropathy stays 453. Dual CN VI without neuropath stays dark for this loc. Dual empiric-ceftriaxone as leftover-infectious coverage is not this loc. Do not copy a cephalosporin table
+
+Do not: harvest a cephalosporin mg/kg table. Call this a seizure-alone. Treat leftover oculomotor neuropathy as this loc. Treat 453 oculomotor neuropathy as this loc. Treat CN VI as this loc alone.
+Do next: Name canine cephalosporin-associated abducens neuropathy. Not a seizure-alone. Stop the drug. △ Plumb. Packet 453 still owns oculomotor neuropathy. Do not copy a cephalosporin table.
+
 ### `ddx-uti`
 
 Lower urinary — {{patient.name}}
@@ -7080,6 +7097,14 @@ Return now for collapse, rolling, head tilt, sudden deafness, or if {{patient.pr
 We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cephalexin, cefazolin, or ceftriaxone from home.
 
 Return now for collapse, a big pupil, drooping eyelid, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
+
+### `dc-cehabdn`
+
+{{patient.name}} had abducens neuropathy around a cephalosporin antibiotic. That is not leftover-oculomotor-neuropathy night and leftover cephalexin is not the treatment.
+
+We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cephalexin, cefazolin, or ceftriaxone from home.
+
+Return now for collapse, a turned eye, double vision, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
 
 ### `dc-ahds`
 
