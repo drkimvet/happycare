@@ -384,6 +384,7 @@ Suggested names are short so they show up after three letters.
 | `ddx-cehkounis` | Assessment | Canine cephalosporin-associated Kounis / not a seizure-alone |
 | `ddx-cehbbe` | Assessment | Canine cephalosporin-associated Bickerstaff / not a seizure-alone |
 | `ddx-cehphren` | Assessment | Canine cephalosporin-associated phrenic neuropathy / not a seizure-alone |
+| `ddx-cehon` | Assessment | Canine cephalosporin-associated optic neuritis / not a seizure-alone |
 | `ddx-uti` | Assessment | Sporadic cystitis |
 | `ddx-rabbit` | Assessment | Rabbit not eating |
 | `dc-master` | Discharge | Generic ER home |
@@ -521,6 +522,7 @@ Suggested names are short so they show up after three letters.
 | `dc-cehkounis` | Discharge | After cephalosporin / Kounis talk |
 | `dc-cehbbe` | Discharge | After cephalosporin / Bickerstaff talk |
 | `dc-cehphren` | Discharge | After cephalosporin / phrenic talk |
+| `dc-cehon` | Discharge | After cephalosporin / optic neuritis talk |
 | `dc-ahds` | Discharge | AHDS / bloody diarrhea |
 | `dc-parvo` | Discharge | Parvo isolation / decline |
 | `dc-eclampsia` | Discharge | Eclampsia / nursing tetany |
@@ -5821,6 +5823,21 @@ DDX:
 Do not: harvest a cephalosporin mg/kg table. Call this a seizure-alone. Treat leftover Guillain-Barré as this loc. Treat 441 Guillain-Barré as this loc. Treat 446 Bickerstaff as this loc.
 Do next: Name canine cephalosporin-associated phrenic neuropathy. Not a seizure-alone. Stop the drug. △ Plumb. Packet 446 still owns Bickerstaff. Packet 441 still owns Guillain-Barré. Do not copy a cephalosporin table.
 
+### `ddx-cehon`
+
+Cephalosporin-associated optic neuritis — {{patient.name}}
+Canine cephalosporin-associated optic neuritis [yes / not]. Not a seizure-alone [yes / not]. Stop the drug [ ]. Packet 170 dilated-fixed [ ]. Packet 447 cehphren [ ]. Packet 438 cehenc [ ]. Packet 401 cehcsf [ ]. Bare seizure [ ]. Empiric ceftriaxone [ ]. Bare cephalexin [ ].
+
+DDX:
+1. Named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus optic neuritis — **Canine cephalosporin-associated optic neuritis. Not a seizure-alone**
+2. Beck N Engl J Med 1992 PMID 1734247: Optic neuritis is inflammatory optic-nerve demyelination, not leftover infectious ceftriaxone night. Stop the drug. △ Plumb
+3. Packet 170 owns dilated-fixed optic neuritis as the blindness loc. Packet 447 owns cephalosporin phrenic neuropathy. Packet 446 owns cephalosporin Bickerstaff. Packet 445 owns cephalosporin Kounis. Packet 444 owns cephalosporin myasthenia. Packet 443 owns cephalosporin Miller Fisher. Packet 442 owns cephalosporin CIDP. Packet 441 owns cephalosporin Guillain-Barré. Packet 440 owns cephalosporin ADEM. Packet 439 owns cephalosporin myelitis. Packet 438 owns cephalosporin encephalitis. Packet 437 owns cephalosporin aseptic meningitis. Packet 401 owns cephalosporin poor CSF. Packet 402 owns cephalosporin seizures. Packet 410 owns cefepime neurotoxicity. Packet 436 owns cephalosporin pericarditis. Packet 435 owns cephalosporin myocarditis. Packet 434 owns cephalosporin BOOP. Packet 433 owns cephalosporin HP. Packet 432 owns cephalosporin PIE. Packet 431 owns cephalosporin pancreatitis. Packet 430 owns cephalosporin DILI. Packet 429 owns cephalosporin PG. Packet 428 owns cephalosporin Sweet. Packet 427 owns cephalosporin EM. Packet 426 owns cephalosporin DILE. Packet 425 owns cephalosporin lichenoid. Packet 424 owns cephalosporin EBA. Packet 423 owns cephalosporin pemphigus. Packet 422 owns cephalosporin bullous pemphigoid. Packet 421 owns cephalosporin linear IgA. Packet 420 owns cephalosporin vasculitis. Packet 419 owns cephalosporin drug fever. Packet 418 owns cephalosporin FDE. Packet 416 owns cephalosporin SJS/TEN. Packet 415 owns cephalosporin DRESS. Packet 391 owns penicillin cross-reactivity. Bare seizure is not this loc. Neuritis without optic language is not this loc. Optic without neuritis language is not this loc. Phrenic without optic neuritis language is not this loc. Empiric leftover-infectious Lyme ceftriaxone is not this loc
+4. Do not harvest a cephalosporin table. Toosy 2014 is the optic-neuritis review. Blanc 2010 leftover-infectious Lyme ceftriaxone is not this loc
+5. Dog or cat can fire. Horse does not fire. Bare cephalexin or bare seizure stays dark. Dual optic neuritis without CSF / encephalitis language fires this loc without 401. Dual phrenic stays 447. Dual Bickerstaff stays 446. Dual encephalitis stays 438. Dual empiric-ceftriaxone as leftover-infectious Lyme coverage is not this loc. Packet 170 still concatenates as the blindness loc. Do not copy a cephalosporin table
+
+Do not: harvest a cephalosporin mg/kg table. Call this a seizure-alone. Treat leftover infectious ceftriaxone as this loc. Treat 447 phrenic as this loc. Treat 170 dilated-fixed as this loc alone.
+Do next: Name canine cephalosporin-associated optic neuritis. Not a seizure-alone. Stop the drug. △ Plumb. Packet 447 still owns phrenic. Packet 170 still owns dilated-fixed optic neuritis. Do not copy a cephalosporin table.
+
 ### `ddx-uti`
 
 Lower urinary — {{patient.name}}
@@ -6930,6 +6947,14 @@ Return now for collapse, worse weakness, inability to walk, or if {{patient.pron
 We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cephalexin, cefazolin, or ceftriaxone from home.
 
 Return now for collapse, worse breathing, inability to walk, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
+
+### `dc-cehon`
+
+{{patient.name}} had optic neuritis around a cephalosporin antibiotic. That is not leftover-infectious ceftriaxone night and leftover cephalexin is not the treatment.
+
+We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cephalexin, cefazolin, or ceftriaxone from home.
+
+Return now for collapse, sudden blindness, worse vision, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
 
 ### `dc-ahds`
 

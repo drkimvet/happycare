@@ -8621,3 +8621,75 @@ Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / 
 - Attending: If the query is “ceftriaxone, Bickerstaff,” why does this gate stay dark?
 - Attending: Horse ceftriaxone plus phrenic — fire or skip?
 - Attending: Cat plus cefazolin plus phrenic — which loc fires, and why?
+
+## 448. Canine cephalosporin-associated optic neuritis (Beck 1992)
+
+No dedicated Plunkett cephalosporin-optic-neuritis chapter in the owned SA EM splits. Packet 170 still owns dilated-fixed optic neuritis as the blindness loc (Hamor Merck optic nerve). Beck *N Engl J Med* 1992 PMID 1734247 (974 cites, RCR 34.98 — loc-fit: ONTT randomized trial of corticosteroids in acute optic neuritis). Toosy, Mason, and Miller *Lancet Neurol* 2014 PMID 24331795 (490 cites, RCR 18.83 — loc-fit: optic neuritis review). Petzold *Lancet Neurol* 2022 PMID 36179757 (295 cites, RCR 31.27 — loc-fit: diagnosis and classification of optic neuritis). Beck *N Engl J Med* 1993 PMID 8232485 (441 cites, RCR 15.12) is ONTT MS-risk follow-up. Optic Neuritis Study Group *Arch Neurol* 2008 PMID 18541792 (423 cites, RCR 12.70) is final ONTT follow-up. Hickman *Lancet* 2002 PMID 12493277 (173 cites, RCR 5.35) is acute-management review. Blanc *J Neurol Sci* 2010 PMID 20621802 (33 cites, RCR 1.21) is leftover-infectious Lyme ceftriaxone for optic neuritis, not this loc. Puech 2010 and Li 2011 are leftover-infectious syphilis-ceftriaxone ocular series, not this loc. PubMed weight (NIH iCite 2026-12-01; citations / journal / affiliation, not recency): loc-fit chemistry is Beck 1992 plus Toosy 2014. Do not overweight leftover-infectious Lyme/syphilis-ceftriaxone recency. Packet 170 still concatenates as the blindness loc. Packet 447 still owns phrenic. Packet 446 still owns Bickerstaff. Packet 445 still owns Kounis. Packet 444 still owns myasthenia. Packet 443 still owns Miller Fisher. Packet 442 still owns CIDP. Packet 441 still owns Guillain-Barré. Packet 440 still owns ADEM. Packet 439 still owns myelitis. Packet 438 still owns encephalitis. Packet 437 still owns aseptic meningitis. Packet 401 still owns cephalosporin poor CSF penetration. Dual optic neuritis without CSF / encephalitis / meningitis language fires 448 without 401. Dual phrenic stays 447, not this loc. Dual Bickerstaff stays 446, not this loc. Dual Kounis stays 445, not this loc. Dual myasthenia stays 444, not this loc. Dual Miller Fisher stays 443, not this loc. Dual CIDP stays 442, not this loc. Dual GBS stays 441, not this loc. Dual encephalitis stays 438, not this loc. Dual first-generation plus encephalitis stays 401 then 438, not this loc. Packet 402 still owns cephalosporin seizures. Packet 410 still owns cefepime neurotoxicity. Packet 436 still owns pericarditis. Packet 435 still owns myocarditis. Packet 415 still owns DRESS. Human chemistry is not canine incidence. Packet 434 still owns BOOP. Packet 433 still owns HP. Packet 432 still owns PIE. Packet 431 still owns pancreatitis. Packet 430 still owns DILI. Packet 429 still owns PG. Packet 428 still owns Sweet. Packet 427 still owns EM. Packet 426 still owns DILE. Packet 425 still owns lichenoid. Packet 424 still owns EBA. Packet 423 still owns pemphigus. Packet 422 still owns bullous pemphigoid. Packet 421 still owns linear IgA. Packet 420 still owns vasculitis. Packet 419 still owns drug fever. Packet 418 still owns FDE. Packet 416 still owns SJS/TEN. Packet 391 still owns penicillin cross-reactivity. Do not harvest a cephalosporin mg/kg table as lobby law. Do not fire on bare cephalexin. Do not fire on bare seizure. Do not fire on neuritis without optic language. Do not fire on optic without neuritis language. Do not fire on phrenic without optic neuritis language. Do not fire on Bickerstaff without optic neuritis language. Do not fire on Guillain-Barré without optic neuritis language. Do not fire on encephalitis without optic neuritis language. Do not fire on ADEM, myelitis, aseptic meningitis, pericarditis, myocarditis, BOOP, HP, PIE, pancreatitis, DILI, PG, Sweet, EM, DILE, lichenoid, pemphigus, pemphigoid, or EBA. Dogs and cats. Skip horse.
+
+Agree with Beck 1992 / Toosy 2014: **named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus optic neuritis is not a seizure-alone.** Stop the drug. Printed cephalosporin mg/kg stay on the page (`△ Plumb`).
+
+Night split: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus optic neuritis is canine (or feline) cephalosporin-associated optic neuritis; not a seizure-alone. Bare cephalexin stays dark. Bare seizure stays dark. Dual optic neuritis without CSF / encephalitis language fires 448 without 401. Dual phrenic stays 447, not this loc. Dual encephalitis stays 438, not this loc. Dual empiric-ceftriaxone as leftover-infectious Lyme coverage is not this loc. Packet 170 still concatenates as the blindness loc. Horse does not fire.
+
+Book/public traps:
+
+- Do not harvest a cephalosporin mg/kg table.
+- Do not call this a seizure-alone.
+- Do not send cephalosporin optic neuritis home as leftover infectious ceftriaxone night.
+- Do not treat leftover ceftriaxone as the infectious plan on this loc.
+- Do not treat leftover Lyme optic neuritis as this loc.
+- Do not treat leftover encephalitis as this loc.
+- Do not treat leftover Guillain-Barré as this loc.
+- Do not treat neuritis without optic language as this loc.
+- Do not treat optic without neuritis language as this loc.
+- Do not treat phrenic without optic neuritis language as this loc.
+- Do not treat Bickerstaff without optic neuritis language as this loc.
+- Do not treat Guillain-Barré without optic neuritis language as this loc.
+- Do not treat encephalitis without optic neuritis language as this loc.
+- Do not treat cephalosporin phrenic neuropathy (447) as this loc.
+- Do not treat cephalosporin Bickerstaff (446) as this loc.
+- Do not treat cephalosporin Kounis (445) as this loc.
+- Do not treat cephalosporin myasthenia (444) as this loc.
+- Do not treat cephalosporin Miller Fisher (443) as this loc.
+- Do not treat cephalosporin CIDP (442) as this loc.
+- Do not treat cephalosporin Guillain-Barré (441) as this loc.
+- Do not treat cephalosporin ADEM (440) as this loc.
+- Do not treat cephalosporin myelitis (439) as this loc.
+- Do not treat cephalosporin encephalitis (438) as this loc.
+- Do not treat cephalosporin aseptic meningitis (437) as this loc.
+- Do not treat cephalosporin poor CSF (401) as this loc.
+- Do not treat cephalosporin seizures (402) as this loc.
+- Do not treat cefepime neurotoxicity (410) as this loc.
+- Do not treat dilated-fixed optic neuritis (170) as this loc alone.
+- Do not treat cephalosporin pericarditis (436) as this loc.
+- Do not treat cephalosporin myocarditis (435) as this loc.
+- Do not treat cephalosporin DRESS (415) as this loc.
+- Do not treat cephalosporin BOOP (434) as this loc.
+- Do not treat cephalosporin HP (433) as this loc.
+- Do not treat cephalosporin PIE (432) as this loc.
+- Do not treat cephalosporin pancreatitis (431) as this loc.
+- Do not treat cephalosporin DILI (430) as this loc.
+- Do not treat cephalosporin PG (429) as this loc.
+- Do not treat cephalosporin Sweet (428) as this loc.
+- Do not treat cephalosporin EM (427) as this loc.
+- Do not treat cephalosporin DILE (426) as this loc.
+- Do not treat cephalosporin lichenoid (425) as this loc.
+- Do not treat cephalosporin EBA (424) as this loc.
+- Do not treat cephalosporin pemphigus (423) as this loc.
+- Do not treat cephalosporin bullous pemphigoid (422) as this loc.
+- Do not treat cephalosporin linear IgA (421) as this loc.
+- Do not treat cephalosporin vasculitis (420) as this loc.
+- Do not treat cephalosporin drug fever (419) as this loc.
+- Do not treat cephalosporin FDE (418) as this loc.
+- Do not treat cephalosporin SJS/TEN (416) as this loc.
+- Do not treat penicillin cross-reactivity (391) as this loc.
+
+Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus optic neuritis → **Canine cephalosporin-associated optic neuritis. Not a seizure-alone.** Stop the drug. △ Plumb.
+
+가채점 (original; not official NAVLE/board):
+- NAVLE 1: Why is ceftriaxone plus optic neuritis not leftover-Lyme-ceftriaxone night?
+- NAVLE 2: Why does cephalexin plus phrenic without optic neuritis language stay 447, not this loc?
+- NAVLE 3: Dual-named “cephalexin, optic neuritis” — which loc should fire, and why does 401 stay dark?
+- Oral: How do you tell the owner that leftover cephalexin is not the optic-nerve plan without inventing a mg/kg table?
+- Attending: If the query is “ceftriaxone, phrenic,” why does this gate stay dark?
+- Attending: Horse ceftriaxone plus optic neuritis — fire or skip?
+- Attending: Cat plus cefazolin plus optic neuritis — which loc fires, and why?
