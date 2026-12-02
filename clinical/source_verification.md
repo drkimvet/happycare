@@ -8774,3 +8774,44 @@ Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / 
 - Attending: If the query is “ceftriaxone, cranial neuropathy,” why does this gate stay dark?
 - Attending: Horse ceftriaxone plus facial neuropathy — fire or skip?
 - Attending: Cat plus cefazolin plus facial neuropathy — which loc fires, and why?
+
+## 451. Canine cephalosporin-associated trigeminal neuropathy (Lecky 1987)
+
+No dedicated Plunkett cephalosporin-trigeminal-neuropathy chapter in the owned SA EM splits. The existing trigeminal neuritis loc still owns dropped-jaw trigeminal neuritis. Packet 450 still owns facial neuropathy. Lecky, Hughes, and Murray *Brain* 1987 PMID 3427397 (106 cites, RCR 7.13 — loc-fit: 22-case trigeminal sensory neuropathy series). Spillane and Wells *Brain* 1959 PMID 13833346 (120 cites — loc-fit: isolated trigeminal neuropathy, 16 cases). Blau, Harris, and Kennett *N Engl J Med* 1969 PMID 4309511 (80 cites — loc-fit: trigeminal sensory neuropathy). Goldstein, Gibilisco, and Rushton *JAMA* 1963 PMID 13948820 (50 cites — loc-fit: trigeminal neuropathy and neuritis). Cruccu *Neurology* 2016 PMID 27306631 (365 cites, RCR 19.64) is loc-adjacent classification of neuralgia vs painful trigeminal neuropathy. Love and Coakham *Brain* 2001 PMID 11701590 (601 cites, RCR 19.79) is leftover trigeminal-neuralgia pathogenesis, not this loc. Saout Arrih 2026 PMID 41938457 is leftover-infectious Gradenigo cephalosporin for petrous apex, not this loc. PubMed `ceftriaxone AND trigeminal neuropathy` returned 0 items. PubMed weight (NIH iCite 2026-12-02; citations / journal / affiliation, not recency): loc-fit chemistry is Lecky 1987 plus Spillane 1959. Do not overweight leftover-infectious Gradenigo recency or leftover neuralgia classification. Packet 450 still owns facial neuropathy. Packet 449 still owns cranial neuropathy. Packet 448 still owns optic neuritis. The existing trigeminal neuritis loc still owns dropped-jaw. Packet 137 still owns facial CN VII. Packet 401 still owns cephalosporin poor CSF penetration. Dual trigeminal neuropathy without CSF / encephalitis language fires 451 without 401 and concatenates with the existing dropped-jaw loc. Dual facial neuropathy stays 450, not this loc. Dual trigeminal neuritis without neuropath language stays the existing loc, not this loc. Dual dropped jaw stays the existing loc, not this loc. Dual cranial neuropathy stays 449, not this loc. Dual GBS stays 441, not this loc. Dual encephalitis stays 438, not this loc. Packet 402 still owns cephalosporin seizures. Packet 410 still owns cefepime neurotoxicity. Packet 415 still owns DRESS. Human chemistry is not canine incidence. Do not harvest a cephalosporin mg/kg table as lobby law. Do not fire on bare cephalexin. Do not fire on bare seizure. Do not fire on trigeminal neuritis without neuropath language. Do not fire on dropped jaw without neuropath language. Do not fire on facial neuropathy without trigeminal neuropathy language. Dogs and cats. Skip horse.
+
+Agree with Lecky 1987 / Spillane 1959: **named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus trigeminal neuropathy is not a seizure-alone.** Stop the drug. Printed cephalosporin mg/kg stay on the page (`△ Plumb`).
+
+Night split: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus trigeminal neuropathy is canine (or feline) cephalosporin-associated trigeminal neuropathy; not a seizure-alone. Bare cephalexin stays dark. Bare seizure stays dark. Dual trigeminal neuropathy without CSF / encephalitis language fires 451 without 401. Dual facial neuropathy stays 450, not this loc. Dual dropped jaw stays the existing loc, not this loc. Dual empiric-cephalosporin as leftover-infectious Gradenigo coverage is not this loc. Horse does not fire.
+
+Book/public traps:
+
+- Do not harvest a cephalosporin mg/kg table.
+- Do not call this a seizure-alone.
+- Do not send cephalosporin trigeminal neuropathy home as leftover facial neuropathy.
+- Do not treat leftover cephalosporin as the infectious plan on this loc.
+- Do not treat leftover Gradenigo as this loc.
+- Do not treat leftover facial neuropathy as this loc.
+- Do not treat leftover dropped-jaw trigeminal neuritis as this loc.
+- Do not treat trigeminal neuritis without neuropath language as this loc.
+- Do not treat dropped jaw without neuropath language as this loc.
+- Do not treat cephalosporin facial neuropathy (450) as this loc.
+- Do not treat cephalosporin cranial neuropathy (449) as this loc.
+- Do not treat cephalosporin optic neuritis (448) as this loc.
+- Do not treat cephalosporin phrenic neuropathy (447) as this loc.
+- Do not treat cephalosporin Guillain-Barré (441) as this loc.
+- Do not treat cephalosporin encephalitis (438) as this loc.
+- Do not treat facial CN VII (137) as this loc.
+- Do not treat dilated-fixed optic neuritis (170) as this loc.
+- Do not treat cephalosporin poor CSF (401) as this loc.
+- Do not treat penicillin cross-reactivity (391) as this loc.
+
+Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus trigeminal neuropathy → **Canine cephalosporin-associated trigeminal neuropathy. Not a seizure-alone.** Stop the drug. △ Plumb.
+
+가채점 (original; not official NAVLE/board):
+- NAVLE 1: Why is ceftriaxone plus trigeminal neuropathy not leftover-facial-neuropathy night?
+- NAVLE 2: Why does cephalexin plus facial neuropathy without trigeminal neuropathy language stay 450, not this loc?
+- NAVLE 3: Dual-named “cephalexin, trigeminal neuropathy” — which loc should fire, and why does 401 stay dark?
+- Oral: How do you tell the owner that leftover cephalexin is not the fifth-nerve plan without inventing a mg/kg table?
+- Attending: If the query is “ceftriaxone, facial neuropathy,” why does this gate stay dark?
+- Attending: Horse ceftriaxone plus trigeminal neuropathy — fire or skip?
+- Attending: Cat plus cefazolin plus trigeminal neuropathy — which loc fires, and why?
