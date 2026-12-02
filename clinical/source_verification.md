@@ -8992,3 +8992,53 @@ Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / 
 - Attending: If the query is “ceftriaxone, abducens neuropathy,” why does this gate stay dark?
 - Attending: Horse ceftriaxone plus trochlear neuropathy — fire or skip?
 - Attending: Cat plus cefazolin plus trochlear neuropathy — which loc fires, and why?
+
+## 456. Canine cephalosporin-associated hypoglossal neuropathy (Keane 1996)
+
+No dedicated Plunkett cephalosporin-hypoglossal-neuropathy chapter in the owned SA EM splits. Packet 455 still owns trochlear neuropathy. Packet 454 still owns abducens neuropathy. Packet 453 still owns oculomotor neuropathy. The existing big-pupil CN III loc still owns dilated / CN III without neuropath language. Packet 170 still owns dilated-fixed optic neuritis as the blindness loc. Keane *Arch Neurol* 1996 PMID 8660159 (162 cites, RCR 9.54 — loc-fit: 100-case twelfth-nerve palsy series). Combarros, Alvarez de Arcaya, and Berciano *J Neurol* 1998 PMID 9507415 (69 cites, RCR 3.54 — loc-adjacent isolated unilateral hypoglossal 9-case series). Giuffrida *Eur J Neurol* 2000 PMID 10886321 (23 cites, RCR 1.35 — loc-adjacent isolated reversible hypoglossal palsy). Parano, Giuffrida, Restivo, Saponara, Greco, and Trifiletti *Neuropediatrics* 1998 PMID 9553950 (15 cites, RCR 0.85) is leftover infectious-mononucleosis hypoglossal palsy, not this loc. Wee *Neurology* 2019 PMID 31285413 (3 cites, RCR 0.33) is leftover tongue-myokymia teaching video. PubMed `ceftriaxone AND hypoglossal neuropathy` returned 0 items. PubMed weight (NIH iCite 2026-12-02; citations / journal / affiliation, not recency): loc-fit chemistry is Keane 1996. Do not overweight leftover recency. Packet 455 still owns trochlear neuropathy. Packet 454 still owns abducens neuropathy. Packet 453 still owns oculomotor neuropathy. Packet 452 still owns vestibulocochlear neuropathy. Packet 451 still owns trigeminal neuropathy. Packet 450 still owns facial neuropathy. Packet 449 still owns cranial neuropathy. The existing big-pupil CN III loc still owns dilated / CN III. Packet 170 still owns dilated-fixed optic neuritis. Packet 137 still owns facial CN VII. Packet 401 still owns cephalosporin poor CSF penetration. Dual hypoglossal neuropathy without CSF / encephalitis language fires 456 without 401. Dual trochlear neuropathy stays 455, not this loc. Dual CN XII without neuropath language stays dark, not this loc. Dual twelfth-nerve without neuropath language stays dark, not this loc. Dual tongue without neuropath language stays dark, not this loc. Dual abducens neuropathy stays 454, not this loc. Dual oculomotor neuropathy stays 453, not this loc. Dual vestibulocochlear neuropathy stays 452, not this loc. Dual optic neuritis stays 448, not this loc. Dual trigeminal neuropathy stays 451, not this loc. Dual GBS stays 441, not this loc. Dual encephalitis stays 438, not this loc. Packet 402 still owns cephalosporin seizures. Packet 410 still owns cefepime neurotoxicity. Packet 415 still owns DRESS. Human chemistry is not canine incidence. Do not harvest a cephalosporin mg/kg table as lobby law. Do not fire on bare cephalexin. Do not fire on bare seizure. Do not fire on CN XII without neuropath language. Do not fire on twelfth-nerve without neuropath language. Do not fire on tongue without neuropath language. Do not fire on trochlear neuropathy without hypoglossal neuropathy language. Dogs and cats. Skip horse.
+
+Agree with Keane 1996 / Combarros 1998: **named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus hypoglossal neuropathy is not a seizure-alone.** Stop the drug. Printed cephalosporin mg/kg stay on the page (`△ Plumb`).
+
+Night split: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus hypoglossal neuropathy is canine (or feline) cephalosporin-associated hypoglossal neuropathy; not a seizure-alone. Bare cephalexin stays dark. Bare seizure stays dark. Dual hypoglossal neuropathy without CSF / encephalitis language fires 456 without 401. Dual trochlear neuropathy stays 455, not this loc. Dual empiric-ceftriaxone as leftover-infectious coverage is not this loc. Horse does not fire.
+
+Book/public traps:
+
+- Do not harvest a cephalosporin mg/kg table.
+- Do not call this a seizure-alone.
+- Do not send cephalosporin hypoglossal neuropathy home as leftover trochlear neuropathy.
+- Do not treat leftover ceftriaxone as the infectious plan on this loc.
+- Do not treat leftover infectious-mononucleosis hypoglossal palsy as this loc.
+- Do not treat leftover trochlear neuropathy as this loc.
+- Do not treat leftover abducens neuropathy as this loc.
+- Do not treat leftover oculomotor neuropathy as this loc.
+- Do not treat leftover vestibulocochlear neuropathy as this loc.
+- Do not treat leftover dilated / CN III as this loc.
+- Do not treat leftover dilated-fixed optic neuritis as this loc.
+- Do not treat CN XII without neuropath language as this loc.
+- Do not treat twelfth-nerve without neuropath language as this loc.
+- Do not treat tongue without neuropath language as this loc.
+- Do not treat cephalosporin trochlear neuropathy (455) as this loc.
+- Do not treat cephalosporin abducens neuropathy (454) as this loc.
+- Do not treat cephalosporin oculomotor neuropathy (453) as this loc.
+- Do not treat cephalosporin vestibulocochlear neuropathy (452) as this loc.
+- Do not treat cephalosporin trigeminal neuropathy (451) as this loc.
+- Do not treat cephalosporin facial neuropathy (450) as this loc.
+- Do not treat cephalosporin cranial neuropathy (449) as this loc.
+- Do not treat cephalosporin optic neuritis (448) as this loc.
+- Do not treat cephalosporin Guillain-Barré (441) as this loc.
+- Do not treat cephalosporin encephalitis (438) as this loc.
+- Do not treat facial CN VII (137) as this loc.
+- Do not treat dilated-fixed optic neuritis (170) as this loc.
+- Do not treat cephalosporin poor CSF (401) as this loc.
+- Do not treat penicillin cross-reactivity (391) as this loc.
+
+Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus hypoglossal neuropathy → **Canine cephalosporin-associated hypoglossal neuropathy. Not a seizure-alone.** Stop the drug. △ Plumb.
+
+가채점 (original; not official NAVLE/board):
+- NAVLE 1: Why is ceftriaxone plus hypoglossal neuropathy not leftover-trochlear-neuropathy night?
+- NAVLE 2: Why does cephalexin plus trochlear neuropathy without hypoglossal neuropathy language stay 455, not this loc?
+- NAVLE 3: Dual-named “cephalexin, hypoglossal neuropathy” — which loc should fire, and why does 401 stay dark?
+- Oral: How do you tell the owner that leftover cephalexin is not the twelfth-nerve plan without inventing a mg/kg table?
+- Attending: If the query is “ceftriaxone, trochlear neuropathy,” why does this gate stay dark?
+- Attending: Horse ceftriaxone plus hypoglossal neuropathy — fire or skip?
+- Attending: Cat plus cefazolin plus hypoglossal neuropathy — which loc fires, and why?

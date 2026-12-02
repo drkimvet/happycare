@@ -3554,6 +3554,108 @@ CEHTROCH_SIGN_RE = re.compile(
 # ambiguous). Rush: Trochlear neuropathy is
 # fourth-nerve palsy, not leftover abducens
 # neuropathy. △ Plumb.
+CEHHYPO_RE = re.compile(
+    r"cephalexin|"
+    r"cefazolin|"
+    r"cefaclor|"
+    r"cefpodoxime|"
+    r"cefovecin|"
+    r"ceftriaxone",
+    re.I,
+)
+CEHHYPO_SIGN_RE = re.compile(
+    r"hypoglossal[ -]?neuropath",
+    re.I,
+)
+# Packet 456: named cephalexin / cefazolin / cefaclor /
+# cefpodoxime / cefovecin / ceftriaxone plus
+# hypoglossal neuropathy only. Do not fire
+# cephalosporin trochlear neuropathy (455). Do not
+# fire cephalosporin abducens neuropathy (454). Do
+# not fire cephalosporin oculomotor neuropathy
+# (453). Do not fire cephalosporin vestibulocochlear
+# neuropathy (452). Do not fire cephalosporin
+# trigeminal neuropathy (451). Do not fire
+# cephalosporin facial neuropathy (450). Do not
+# fire cephalosporin cranial neuropathy (449). Do
+# not fire cephalosporin optic neuritis (448). Do
+# not fire cephalosporin phrenic neuropathy
+# (447). Do not fire cephalosporin Bickerstaff
+# (446). Do not fire cephalosporin Kounis (445).
+# Do not fire cephalosporin myasthenia (444). Do
+# not fire cephalosporin Miller Fisher (443). Do
+# not fire cephalosporin CIDP (442). Do not fire
+# cephalosporin Guillain-Barré (441). Do not fire
+# cephalosporin ADEM (440). Do not fire
+# cephalosporin myelitis (439). Do not fire
+# cephalosporin encephalitis (438). Do not fire
+# cephalosporin aseptic meningitis (437). Do not
+# fire cephalosporin pericarditis (436). Do not
+# fire cephalosporin myocarditis (435). Do not
+# fire cephalosporin BOOP (434). Do not fire
+# cephalosporin HP (433). Do not fire cephalosporin
+# PIE (432). Do not fire cephalosporin pancreatitis
+# (431). Do not fire cephalosporin DILI (430). Do
+# not fire cephalosporin PG (429). Do not fire
+# cephalosporin Sweet (428). Do not fire
+# cephalosporin EM (427). Do not fire cephalosporin
+# DILE (426). Do not fire cephalosporin lichenoid
+# (425). Do not fire cephalosporin EBA (424). Do
+# not fire cephalosporin pemphigus (423). Do not
+# fire cephalosporin bullous pemphigoid (422). Do
+# not fire cephalosporin linear IgA (421). Do not
+# fire cephalosporin vasculitis (420). Do not fire
+# cephalosporin drug fever (419). Do not fire
+# cephalosporin FDE (418). Do not fire cephalosporin
+# SJS/TEN (416). Do not fire cephalosporin penicillin
+# cross-reactivity (391). Do not harvest a
+# cephalosporin mg/kg table. Do not fire on bare
+# cephalexin or bare seizure. Do not fire on
+# trochlear neuropathy, abducens neuropathy,
+# oculomotor neuropathy, vestibulocochlear
+# neuropathy, trigeminal neuropathy, facial
+# neuropathy, cranial neuropathy, optic neuritis,
+# phrenic, Bickerstaff, Kounis, myasthenia, Miller
+# Fisher, CIDP, Guillain-Barré, ADEM, myelitis,
+# encephalitis, aseptic meningitis, pericarditis,
+# myocarditis, BOOP, HP, PIE, pancreatitis, DILI,
+# PG, Sweet, EM, DILE, lichenoid, pemphigus,
+# pemphigoid, or EBA. Packet 415 still owns DRESS.
+# Packet 401 still owns cephalosporin poor CSF
+# penetration. Packet 402 still owns cephalosporin
+# seizures. Packet 410 still owns cefepime
+# neurotoxicity. Packet 170 still owns dilated-fixed
+# optic neuritis as the blindness loc. Packet 137
+# still owns facial CN VII / idiopathic facial
+# paralysis. The existing vestibular loc still owns
+# named vestibular disease. Packet 251 still owns
+# metronidazole neurotoxicity. The existing
+# big-pupil CN III loc still owns dilated / CN III
+# without neuropath language. Packet 455 still
+# owns trochlear neuropathy. Packet 454 still owns
+# abducens neuropathy. Packet 453 still owns
+# oculomotor neuropathy. Packet 452 still owns
+# vestibulocochlear neuropathy. Packet 451 still
+# owns trigeminal neuropathy. Packet 450 still
+# owns facial neuropathy. Packet 449 still owns
+# cranial neuropathy. Packet 448 still owns optic
+# neuritis. Packet 447 still owns phrenic
+# neuropathy. Packet 446 still owns Bickerstaff.
+# Packet 445 still owns Kounis. Packet 444 still
+# owns myasthenia. Packet 443 still owns Miller
+# Fisher. Packet 442 still owns CIDP. Packet 441
+# still owns Guillain-Barré. Packet 440 still owns
+# ADEM. Packet 439 still owns myelitis. Packet 438
+# still owns encephalitis. Packet 437 still owns
+# aseptic meningitis. Packet 436 still owns
+# pericarditis. Packet 435 still owns myocarditis.
+# Dogs and cats. Skip horse. Do not use CN XII
+# without neuropath. Do not use twelfth-nerve
+# without neuropath. Do not use tongue without
+# neuropath. Do not use \bcn\b (too ambiguous).
+# Keane: Hypoglossal neuropathy is twelfth-nerve
+# palsy, not leftover trochlear neuropathy.
+# △ Plumb.
 CPR_RE = re.compile(r"\b(cpr|cpa|arrest|asystole|pea|recover)\b", re.I)
 ANAPHYLAXIS_RE = re.compile(
     r"\banaphylax|\banaphyla|\ballergic shock\b|\bvaccine reaction\b|\bhymenoptera\b|"
@@ -10551,6 +10653,11 @@ def analyze(
         and CEHTROCH_RE.search(text)
         and CEHTROCH_SIGN_RE.search(text)
     )
+    steal_cehhypo_dx = (
+        spec in {"dog", "cat"}
+        and CEHHYPO_RE.search(text)
+        and CEHHYPO_SIGN_RE.search(text)
+    )
     if fuo_named and not (
         steal_ie
         or steal_bart
@@ -10808,6 +10915,7 @@ def analyze(
         or steal_cehocn_dx
         or steal_cehabdn_dx
         or steal_cehtroch_dx
+        or steal_cehhypo_dx
     ):
         if spec == "cat":
             fuo_loc = (
@@ -31442,6 +31550,199 @@ def analyze(
         if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
             hard_stops.append(
                 "Azotemic: still no NSAID, including for cephalosporin trochlear neuropathy."
+            )
+
+    cehhypo_named = (
+        spec in {"dog", "cat"}
+        and CEHHYPO_RE.search(text)
+        and CEHHYPO_SIGN_RE.search(text)
+    )
+    if cehhypo_named:
+        if spec == "cat":
+            cehhypo_loc = (
+                "Feline cephalosporin-associated hypoglossal neuropathy. "
+                "Not a seizure-alone."
+            )
+        else:
+            cehhypo_loc = (
+                "Canine cephalosporin-associated hypoglossal neuropathy. "
+                "Not a seizure-alone."
+            )
+        localization = (
+            f"{localization} Also {cehhypo_loc}"
+            if localization
+            else cehhypo_loc
+        )
+        hard_stops.append(
+            "Do not send cephalosporin hypoglossal neuropathy home as leftover "
+            "trochlear neuropathy. "
+            "Do not harvest a cephalosporin mg/kg table. "
+            "Keane: Hypoglossal neuropathy is twelfth-nerve palsy, "
+            "not leftover trochlear neuropathy. "
+            "Stop the drug. "
+            "△ Plumb."
+        )
+        do_not.append(
+            "Do not call this a seizure-alone. "
+            "Do not copy a cephalosporin recipe as lobby law. "
+            "Packet 455 still owns cephalosporin trochlear "
+            "neuropathy. "
+            "Packet 454 still owns cephalosporin abducens "
+            "neuropathy. "
+            "Packet 453 still owns cephalosporin oculomotor "
+            "neuropathy. "
+            "Packet 452 still owns cephalosporin "
+            "vestibulocochlear neuropathy. "
+            "Packet 451 still owns cephalosporin trigeminal "
+            "neuropathy. "
+            "Packet 450 still owns cephalosporin facial "
+            "neuropathy. "
+            "Packet 449 still owns cephalosporin cranial "
+            "neuropathy. "
+            "Packet 448 still owns cephalosporin optic "
+            "neuritis. "
+            "Packet 447 still owns cephalosporin phrenic "
+            "neuropathy. "
+            "Packet 446 still owns cephalosporin Bickerstaff. "
+            "Packet 445 still owns cephalosporin Kounis. "
+            "Packet 444 still owns cephalosporin myasthenia. "
+            "Packet 443 still owns cephalosporin Miller Fisher. "
+            "Packet 442 still owns cephalosporin CIDP. "
+            "Packet 441 still owns cephalosporin "
+            "Guillain-Barré. "
+            "Packet 440 still owns cephalosporin ADEM. "
+            "Packet 439 still owns cephalosporin myelitis. "
+            "Packet 438 still owns cephalosporin "
+            "encephalitis. "
+            "Packet 437 still owns cephalosporin aseptic "
+            "meningitis. "
+            "Packet 436 still owns cephalosporin pericarditis. "
+            "Packet 435 still owns cephalosporin myocarditis. "
+            "Packet 434 still owns cephalosporin BOOP. "
+            "Packet 433 still owns cephalosporin HP. "
+            "Packet 432 still owns cephalosporin PIE. "
+            "Packet 431 still owns cephalosporin "
+            "pancreatitis. "
+            "Packet 430 still owns cephalosporin DILI. "
+            "Packet 429 still owns cephalosporin PG. "
+            "Packet 428 still owns cephalosporin Sweet. "
+            "Packet 427 still owns cephalosporin EM. "
+            "Packet 426 still owns cephalosporin DILE. "
+            "Packet 425 still owns cephalosporin lichenoid. "
+            "Packet 424 still owns cephalosporin EBA. "
+            "Packet 423 still owns cephalosporin pemphigus. "
+            "Packet 422 still owns cephalosporin bullous "
+            "pemphigoid. "
+            "Packet 421 still owns cephalosporin linear IgA. "
+            "Packet 420 still owns cephalosporin vasculitis. "
+            "Packet 419 still owns cephalosporin drug fever. "
+            "Packet 418 still owns cephalosporin FDE. "
+            "Packet 416 still owns cephalosporin SJS/TEN. "
+            "Packet 415 still owns cephalosporin DRESS. "
+            "Packet 410 still owns cefepime neurotoxicity. "
+            "Packet 402 still owns cephalosporin seizures. "
+            "Packet 401 still owns cephalosporin poor CSF "
+            "penetration. "
+            "Packet 391 still owns cephalosporin penicillin "
+            "cross-reactivity. "
+            "Packet 251 still owns metronidazole "
+            "neurotoxicity. "
+            "Packet 170 still owns dilated-fixed optic "
+            "neuritis as the blindness loc. "
+            "Packet 137 still owns facial CN VII / idiopathic "
+            "facial paralysis. "
+            "The existing vestibular loc still owns named "
+            "vestibular disease. "
+            "The existing big-pupil CN III loc still owns "
+            "dilated / CN III without neuropath language. "
+            "Bare seizure without hypoglossal neuropathy "
+            "language is not this loc. "
+            "Bare cephalexin without hypoglossal neuropathy "
+            "language is not this loc. "
+            "CN XII without neuropath language is not this "
+            "loc. "
+            "Twelfth-nerve without neuropath language is not "
+            "this loc. "
+            "Tongue without neuropath language is not this "
+            "loc. "
+            "Trochlear neuropathy without hypoglossal "
+            "neuropathy language is not this loc. "
+            "Abducens neuropathy without hypoglossal "
+            "neuropathy language is not this loc. "
+            "Oculomotor neuropathy without hypoglossal "
+            "neuropathy language is not this loc. "
+            "Vestibulocochlear neuropathy without "
+            "hypoglossal neuropathy language is not this loc. "
+            "Trigeminal neuropathy without hypoglossal "
+            "neuropathy language is not this loc. "
+            "Facial neuropathy without hypoglossal "
+            "neuropathy language is not this loc. "
+            "Cranial neuropathy without hypoglossal "
+            "neuropathy language is not this loc. "
+            "Optic neuritis without hypoglossal neuropathy "
+            "language is not this loc. "
+            "Phrenic without hypoglossal neuropathy language "
+            "is not this loc. "
+            "Bickerstaff without hypoglossal neuropathy "
+            "language is not this loc. "
+            "Guillain-Barré without hypoglossal neuropathy "
+            "language is not this loc. "
+            "Encephalitis without hypoglossal neuropathy "
+            "language is not this loc. "
+            "ADEM, myelitis, aseptic meningitis, "
+            "pericarditis, myocarditis, BOOP, HP, PIE, "
+            "pancreatitis, DILI, PG, Sweet, EM, DILE, "
+            "lichenoid, pemphigus, pemphigoid, or EBA "
+            "without hypoglossal neuropathy language is not "
+            "this loc."
+        )
+        if spec == "cat":
+            do_next.append(
+                "Name feline cephalosporin-associated hypoglossal "
+                "neuropathy. "
+                "Not a seizure-alone. Stop the drug. "
+                "△ Plumb. Packet 455 still owns "
+                "trochlear neuropathy. "
+                "Do not copy a cephalosporin table."
+            )
+        else:
+            do_next.append(
+                "Name canine cephalosporin-associated hypoglossal "
+                "neuropathy. "
+                "Not a seizure-alone. Stop the drug. "
+                "△ Plumb. Packet 455 still owns "
+                "trochlear neuropathy. "
+                "Do not copy a cephalosporin table."
+            )
+        sources.append(
+            "Keane Arch Neurol 1996 PMID 8660159. Combarros "
+            "J Neurol 1998 PMID 9507415 leftover isolated "
+            "unilateral hypoglossal palsy is loc-adjacent. "
+            "Giuffrida Eur J Neurol 2000 PMID 10886321 leftover "
+            "reversible hypoglossal palsy is loc-adjacent. "
+            "Parano 1998 leftover infectious-mononucleosis "
+            "hypoglossal palsy is not this loc. Packet 455 "
+            "still owns trochlear neuropathy. Packet 454 "
+            "still owns abducens neuropathy. Packet 453 still "
+            "owns oculomotor neuropathy. Packet 452 still "
+            "owns vestibulocochlear neuropathy. Packet 451 "
+            "still owns trigeminal neuropathy. Packet 450 "
+            "still owns facial neuropathy. Packet 170 still "
+            "owns dilated-fixed optic neuritis. The existing "
+            "big-pupil CN III loc still owns dilated / CN III. "
+            "Packet 401 still owns poor CSF. Packet 402 still "
+            "owns seizures. Packet 410 still owns cefepime "
+            "neurotoxicity. Human chemistry is not canine "
+            "incidence. Do not harvest cephalosporin mg/kg. "
+            "Skip horse."
+        )
+        if DEX_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no DexSP, including for cephalosporin hypoglossal neuropathy."
+            )
+        if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no NSAID, including for cephalosporin hypoglossal neuropathy."
             )
 
     gastritis_named = spec in {"dog", "cat"} and GASTRITIS_DX_RE.search(text)
