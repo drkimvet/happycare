@@ -8548,3 +8548,76 @@ Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / 
 - Attending: If the query is “ceftriaxone, Kounis,” why does this gate stay dark?
 - Attending: Horse ceftriaxone plus Bickerstaff — fire or skip?
 - Attending: Cat plus cefazolin plus Bickerstaff — which loc fires, and why?
+
+## 447. Canine cephalosporin-associated phrenic neuropathy (McCool 2012)
+
+No dedicated Plunkett cephalosporin-phrenic chapter in the owned SA EM splits. McCool and Tzelepis *N Engl J Med* 2012 PMID 22397655 (335 cites, RCR 14.01 — loc-fit: diaphragm dysfunction from phrenic-nerve failure). Gibson *Thorax* 1989 PMID 2688182 (170 cites, RCR 8.97 — loc-fit: diaphragmatic paresis pathophysiology, clinical features, and investigation). van Alfen and van Engelen *Brain* 2006 PMID 16371410 (451 cites, RCR 15.76 — loc-adjacent: neuralgic-amyotrophy spectrum that can include phrenic). Qureshi *Semin Respir Crit Care Med* 2009 PMID 19452391 (78 cites, RCR 3.30) is a lower-weight diaphragm-paralysis review. Wilcox and Pardy *Lung* 1989 PMID 2509822 (60 cites, RCR 2.90) is a lower-weight diaphragmatic-weakness review. Bon *Rev Mal Respir* 2019 PMID 30711345 (1 cite, RCR 0.07) is leftover-infectious Lyme ceftriaxone for bilateral diaphragmatic palsy, not this loc. Elsayed 2013 PMID 26555975 is cefepime pharmacodynamics (packet 410). Yamada 1986 PMID 3486835 is NMJ antibiotic chemistry (packet 369 / leftover 444). PubMed weight (NIH iCite 2026-12-01; citations / journal / affiliation, not recency): loc-fit chemistry is McCool 2012 plus Gibson 1989. Do not overweight leftover-infectious Lyme-ceftriaxone recency. Packet 446 still owns Bickerstaff. Packet 445 still owns Kounis. Packet 444 still owns myasthenia. Packet 443 still owns Miller Fisher. Packet 442 still owns CIDP. Packet 441 still owns Guillain-Barré. Packet 440 still owns ADEM. Packet 439 still owns myelitis. Packet 438 still owns encephalitis. Packet 437 still owns aseptic meningitis. Packet 401 still owns cephalosporin poor CSF penetration. Dual phrenic without CSF / encephalitis / meningitis language fires 447 without 401. Dual Bickerstaff stays 446, not this loc. Dual Kounis stays 445, not this loc. Dual myasthenia stays 444, not this loc. Dual Miller Fisher stays 443, not this loc. Dual CIDP stays 442, not this loc. Dual GBS stays 441, not this loc. Dual encephalitis stays 438, not this loc. Dual first-generation plus encephalitis stays 401 then 438, not this loc. Packet 402 still owns cephalosporin seizures. Packet 410 still owns cefepime neurotoxicity. Packet 436 still owns pericarditis. Packet 435 still owns myocarditis. Packet 415 still owns DRESS. Human chemistry is not canine incidence. Packet 434 still owns BOOP. Packet 433 still owns HP. Packet 432 still owns PIE. Packet 431 still owns pancreatitis. Packet 430 still owns DILI. Packet 429 still owns PG. Packet 428 still owns Sweet. Packet 427 still owns EM. Packet 426 still owns DILE. Packet 425 still owns lichenoid. Packet 424 still owns EBA. Packet 423 still owns pemphigus. Packet 422 still owns bullous pemphigoid. Packet 421 still owns linear IgA. Packet 420 still owns vasculitis. Packet 419 still owns drug fever. Packet 418 still owns FDE. Packet 416 still owns SJS/TEN. Packet 391 still owns penicillin cross-reactivity. Do not harvest a cephalosporin mg/kg table as lobby law. Do not fire on bare cephalexin. Do not fire on bare seizure. Do not fire on neuropathy without phrenic language. Do not fire on diaphragmatic paralysis without phrenic language. Do not fire on Bickerstaff without phrenic language. Do not fire on Kounis without phrenic language. Do not fire on myasthenia without phrenic language. Do not fire on Miller Fisher without phrenic language. Do not fire on CIDP without phrenic language. Do not fire on Guillain-Barré without phrenic language. Do not fire on encephalitis without phrenic language. Do not fire on ADEM, myelitis, aseptic meningitis, pericarditis, myocarditis, BOOP, HP, PIE, pancreatitis, DILI, PG, Sweet, EM, DILE, lichenoid, pemphigus, pemphigoid, or EBA. Dogs and cats. Skip horse.
+
+Agree with McCool 2012 / Gibson 1989: **named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus phrenic is not a seizure-alone.** Stop the drug. Printed cephalosporin mg/kg stay on the page (`△ Plumb`).
+
+Night split: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus phrenic is canine (or feline) cephalosporin-associated phrenic neuropathy; not a seizure-alone. Bare cephalexin stays dark. Bare seizure stays dark. Dual phrenic without CSF / encephalitis language fires 447 without 401. Dual Bickerstaff stays 446, not this loc. Dual Guillain-Barré stays 441, not this loc. Dual empiric-ceftriaxone as leftover-infectious Lyme coverage is not this loc. Horse does not fire.
+
+Book/public traps:
+
+- Do not harvest a cephalosporin mg/kg table.
+- Do not call this a seizure-alone.
+- Do not send cephalosporin phrenic neuropathy home as leftover Guillain-Barré.
+- Do not treat leftover ceftriaxone as the infectious plan on this loc.
+- Do not treat leftover Guillain-Barré as this loc.
+- Do not treat leftover Bickerstaff as this loc.
+- Do not treat leftover encephalitis as this loc.
+- Do not treat neuropathy without phrenic language as this loc.
+- Do not treat diaphragmatic paralysis without phrenic language as this loc.
+- Do not treat Bickerstaff without phrenic language as this loc.
+- Do not treat Kounis without phrenic language as this loc.
+- Do not treat myasthenia without phrenic language as this loc.
+- Do not treat Miller Fisher without phrenic language as this loc.
+- Do not treat CIDP without phrenic language as this loc.
+- Do not treat Guillain-Barré without phrenic language as this loc.
+- Do not treat encephalitis without phrenic language as this loc.
+- Do not treat cephalosporin Bickerstaff (446) as this loc.
+- Do not treat cephalosporin Kounis (445) as this loc.
+- Do not treat cephalosporin myasthenia (444) as this loc.
+- Do not treat cephalosporin Miller Fisher (443) as this loc.
+- Do not treat cephalosporin CIDP (442) as this loc.
+- Do not treat cephalosporin Guillain-Barré (441) as this loc.
+- Do not treat cephalosporin ADEM (440) as this loc.
+- Do not treat cephalosporin myelitis (439) as this loc.
+- Do not treat cephalosporin encephalitis (438) as this loc.
+- Do not treat cephalosporin aseptic meningitis (437) as this loc.
+- Do not treat cephalosporin poor CSF (401) as this loc.
+- Do not treat cephalosporin seizures (402) as this loc.
+- Do not treat cefepime neurotoxicity (410) as this loc.
+- Do not treat cephalosporin pericarditis (436) as this loc.
+- Do not treat cephalosporin myocarditis (435) as this loc.
+- Do not treat cephalosporin DRESS (415) as this loc.
+- Do not treat cephalosporin BOOP (434) as this loc.
+- Do not treat cephalosporin HP (433) as this loc.
+- Do not treat cephalosporin PIE (432) as this loc.
+- Do not treat cephalosporin pancreatitis (431) as this loc.
+- Do not treat cephalosporin DILI (430) as this loc.
+- Do not treat cephalosporin PG (429) as this loc.
+- Do not treat cephalosporin Sweet (428) as this loc.
+- Do not treat cephalosporin EM (427) as this loc.
+- Do not treat cephalosporin DILE (426) as this loc.
+- Do not treat cephalosporin lichenoid (425) as this loc.
+- Do not treat cephalosporin EBA (424) as this loc.
+- Do not treat cephalosporin pemphigus (423) as this loc.
+- Do not treat cephalosporin bullous pemphigoid (422) as this loc.
+- Do not treat cephalosporin linear IgA (421) as this loc.
+- Do not treat cephalosporin vasculitis (420) as this loc.
+- Do not treat cephalosporin drug fever (419) as this loc.
+- Do not treat cephalosporin FDE (418) as this loc.
+- Do not treat cephalosporin SJS/TEN (416) as this loc.
+- Do not treat penicillin cross-reactivity (391) as this loc.
+
+Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus phrenic → **Canine cephalosporin-associated phrenic neuropathy. Not a seizure-alone.** Stop the drug. △ Plumb.
+
+가채점 (original; not official NAVLE/board):
+- NAVLE 1: Why is ceftriaxone plus phrenic not leftover-GBS night?
+- NAVLE 2: Why does cephalexin plus Guillain-Barré without phrenic language stay 441, not this loc?
+- NAVLE 3: Dual-named “cephalexin, phrenic” — which loc should fire, and why does 401 stay dark?
+- Oral: How do you tell the owner that leftover cephalexin is not the diaphragm-failure plan without inventing a mg/kg table?
+- Attending: If the query is “ceftriaxone, Bickerstaff,” why does this gate stay dark?
+- Attending: Horse ceftriaxone plus phrenic — fire or skip?
+- Attending: Cat plus cefazolin plus phrenic — which loc fires, and why?
