@@ -394,6 +394,7 @@ Suggested names are short so they show up after three letters.
 | `ddx-cehtroch` | Assessment | Canine cephalosporin-associated trochlear neuropathy / not a seizure-alone |
 | `ddx-cehhypo` | Assessment | Canine cephalosporin-associated hypoglossal neuropathy / not a seizure-alone |
 | `ddx-cehglph` | Assessment | Canine cephalosporin-associated glossopharyngeal neuropathy / not a seizure-alone |
+| `ddx-cehvag` | Assessment | Canine cephalosporin-associated vagus neuropathy / not a seizure-alone |
 | `ddx-uti` | Assessment | Sporadic cystitis |
 | `ddx-rabbit` | Assessment | Rabbit not eating |
 | `dc-master` | Discharge | Generic ER home |
@@ -541,6 +542,7 @@ Suggested names are short so they show up after three letters.
 | `dc-cehtroch` | Discharge | After cephalosporin / trochlear neuropathy talk |
 | `dc-cehhypo` | Discharge | After cephalosporin / hypoglossal neuropathy talk |
 | `dc-cehglph` | Discharge | After cephalosporin / glossopharyngeal neuropathy talk |
+| `dc-cehvag` | Discharge | After cephalosporin / vagus neuropathy talk |
 | `dc-ahds` | Discharge | AHDS / bloody diarrhea |
 | `dc-parvo` | Discharge | Parvo isolation / decline |
 | `dc-eclampsia` | Discharge | Eclampsia / nursing tetany |
@@ -5991,6 +5993,21 @@ DDX:
 Do not: harvest a cephalosporin mg/kg table. Call this a seizure-alone. Treat leftover hypoglossal neuropathy as this loc. Treat 456 hypoglossal neuropathy as this loc. Treat glossopharyngeal neuralgia as this loc alone.
 Do next: Name canine cephalosporin-associated glossopharyngeal neuropathy. Not a seizure-alone. Stop the drug. △ Plumb. Packet 456 still owns hypoglossal neuropathy. Do not copy a cephalosporin table.
 
+### `ddx-cehvag`
+
+Cephalosporin-associated vagus neuropathy — {{patient.name}}
+Canine cephalosporin-associated vagus neuropathy [yes / not]. Not a seizure-alone [yes / not]. Stop the drug [ ]. Packet 457 cehglph [ ]. Packet 456 cehhypo [ ]. Packet 455 cehtroch [ ]. Packet 454 cehabdn [ ]. Packet 453 cehocn [ ]. Packet 452 cehvestn [ ]. Packet 447 cehphren [ ]. Big-pupil CN III [ ]. Packet 170 optic neuritis [ ]. Packet 401 cehcsf [ ]. Bare seizure [ ]. Empiric ceftriaxone [ ]. Bare cephalexin [ ].
+
+DDX:
+1. Named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus vagus neuropathy — **Canine cephalosporin-associated vagus neuropathy. Not a seizure-alone**
+2. Berry Arch Otolaryngol 1980 PMID 7378018: Vagus neuropathy is tenth-nerve damage, not leftover glossopharyngeal neuropathy. Stop the drug. △ Plumb
+3. Packet 457 owns cephalosporin glossopharyngeal neuropathy. Packet 456 owns cephalosporin hypoglossal neuropathy. Packet 455 owns cephalosporin trochlear neuropathy. Packet 454 owns cephalosporin abducens neuropathy. Packet 453 owns cephalosporin oculomotor neuropathy. Packet 452 owns cephalosporin vestibulocochlear neuropathy. Packet 451 owns cephalosporin trigeminal neuropathy. Packet 450 owns cephalosporin facial neuropathy. Packet 449 owns cephalosporin cranial neuropathy. Packet 448 owns cephalosporin optic neuritis. Packet 447 owns cephalosporin phrenic neuropathy. Packet 441 owns cephalosporin Guillain-Barré. Packet 438 owns cephalosporin encephalitis. Packet 401 owns cephalosporin poor CSF. Packet 402 owns cephalosporin seizures. Packet 410 owns cefepime neurotoxicity. Packet 170 owns dilated-fixed optic neuritis. Packet 137 owns facial CN VII. The existing vestibular loc owns named vestibular disease. Packet 251 owns metronidazole neurotoxicity. The existing big-pupil CN III loc owns dilated / CN III without neuropath language. Packet 415 owns cephalosporin DRESS. Packet 391 owns penicillin cross-reactivity. Bare seizure is not this loc. CN X without neuropath language is not this loc. Tenth-nerve without neuropath language is not this loc. Laryngeal without neuropath language is not this loc. Vagal neuropathy without vagus neuropath language is not this loc. Glossopharyngeal neuropathy without vagus neuropathy language is not this loc. Empiric leftover-infectious ceftriaxone is not this loc
+4. Do not harvest a cephalosporin table. Kearsley 1981 is leftover vocal cord paralysis. Ryan 2014 leftover sensory vagal cough is not this loc. Martínez-Balzano 2014 leftover Lyme vocal cord paralysis is leftover infectious ceftriaxone
+5. Dog or cat can fire. Horse does not fire. Bare cephalexin or bare seizure stays dark. Dual vagus neuropathy without CSF / encephalitis language fires this loc without 401. Dual glossopharyngeal neuropathy stays 457. Dual CN X without neuropath stays dark for this loc. Dual empiric-ceftriaxone as leftover-infectious coverage is not this loc. Do not copy a cephalosporin table
+
+Do not: harvest a cephalosporin mg/kg table. Call this a seizure-alone. Treat leftover glossopharyngeal neuropathy as this loc. Treat 457 glossopharyngeal neuropathy as this loc. Treat laryngeal paralysis as this loc alone.
+Do next: Name canine cephalosporin-associated vagus neuropathy. Not a seizure-alone. Stop the drug. △ Plumb. Packet 457 still owns glossopharyngeal neuropathy. Do not copy a cephalosporin table.
+
 ### `ddx-uti`
 
 Lower urinary — {{patient.name}}
@@ -7180,6 +7197,14 @@ Return now for collapse, a lolling tongue, trouble swallowing, or if {{patient.p
 We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cephalexin, cefazolin, or ceftriaxone from home.
 
 Return now for collapse, throat pain, trouble swallowing, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
+
+### `dc-cehvag`
+
+{{patient.name}} had vagus neuropathy around a cephalosporin antibiotic. That is not leftover-glossopharyngeal-neuropathy night and leftover cephalexin is not the treatment.
+
+We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cephalexin, cefazolin, or ceftriaxone from home.
+
+Return now for collapse, a change in bark or voice, trouble swallowing, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
 
 ### `dc-ahds`
 
