@@ -395,6 +395,7 @@ Suggested names are short so they show up after three letters.
 | `ddx-cehhypo` | Assessment | Canine cephalosporin-associated hypoglossal neuropathy / not a seizure-alone |
 | `ddx-cehglph` | Assessment | Canine cephalosporin-associated glossopharyngeal neuropathy / not a seizure-alone |
 | `ddx-cehvag` | Assessment | Canine cephalosporin-associated vagus neuropathy / not a seizure-alone |
+| `ddx-cehacc` | Assessment | Canine cephalosporin-associated accessory neuropathy / not a seizure-alone |
 | `ddx-uti` | Assessment | Sporadic cystitis |
 | `ddx-rabbit` | Assessment | Rabbit not eating |
 | `dc-master` | Discharge | Generic ER home |
@@ -543,6 +544,7 @@ Suggested names are short so they show up after three letters.
 | `dc-cehhypo` | Discharge | After cephalosporin / hypoglossal neuropathy talk |
 | `dc-cehglph` | Discharge | After cephalosporin / glossopharyngeal neuropathy talk |
 | `dc-cehvag` | Discharge | After cephalosporin / vagus neuropathy talk |
+| `dc-cehacc` | Discharge | After cephalosporin / accessory neuropathy talk |
 | `dc-ahds` | Discharge | AHDS / bloody diarrhea |
 | `dc-parvo` | Discharge | Parvo isolation / decline |
 | `dc-eclampsia` | Discharge | Eclampsia / nursing tetany |
@@ -6008,6 +6010,21 @@ DDX:
 Do not: harvest a cephalosporin mg/kg table. Call this a seizure-alone. Treat leftover glossopharyngeal neuropathy as this loc. Treat 457 glossopharyngeal neuropathy as this loc. Treat laryngeal paralysis as this loc alone.
 Do next: Name canine cephalosporin-associated vagus neuropathy. Not a seizure-alone. Stop the drug. △ Plumb. Packet 457 still owns glossopharyngeal neuropathy. Do not copy a cephalosporin table.
 
+### `ddx-cehacc`
+
+Cephalosporin-associated accessory neuropathy — {{patient.name}}
+Canine cephalosporin-associated accessory neuropathy [yes / not]. Not a seizure-alone [yes / not]. Stop the drug [ ]. Packet 458 cehvag [ ]. Packet 457 cehglph [ ]. Packet 456 cehhypo [ ]. Packet 455 cehtroch [ ]. Packet 454 cehabdn [ ]. Packet 453 cehocn [ ]. Packet 452 cehvestn [ ]. Packet 447 cehphren [ ]. Big-pupil CN III [ ]. Packet 170 optic neuritis [ ]. Packet 401 cehcsf [ ]. Bare seizure [ ]. Empiric ceftriaxone [ ]. Bare cephalexin [ ].
+
+DDX:
+1. Named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus accessory neuropathy — **Canine cephalosporin-associated accessory neuropathy. Not a seizure-alone**
+2. Eisen Arch Neurol 1972 PMID 5083867: Accessory neuropathy is eleventh-nerve damage, not leftover vagus neuropathy. Stop the drug. △ Plumb
+3. Packet 458 owns cephalosporin vagus neuropathy. Packet 457 owns cephalosporin glossopharyngeal neuropathy. Packet 456 owns cephalosporin hypoglossal neuropathy. Packet 455 owns cephalosporin trochlear neuropathy. Packet 454 owns cephalosporin abducens neuropathy. Packet 453 owns cephalosporin oculomotor neuropathy. Packet 452 owns cephalosporin vestibulocochlear neuropathy. Packet 451 owns cephalosporin trigeminal neuropathy. Packet 450 owns cephalosporin facial neuropathy. Packet 449 owns cephalosporin cranial neuropathy. Packet 448 owns cephalosporin optic neuritis. Packet 447 owns cephalosporin phrenic neuropathy. Packet 441 owns cephalosporin Guillain-Barré. Packet 438 owns cephalosporin encephalitis. Packet 401 owns cephalosporin poor CSF. Packet 402 owns cephalosporin seizures. Packet 410 owns cefepime neurotoxicity. Packet 170 owns dilated-fixed optic neuritis. Packet 137 owns facial CN VII. The existing vestibular loc owns named vestibular disease. Packet 251 owns metronidazole neurotoxicity. The existing big-pupil CN III loc owns dilated / CN III without neuropath language. Packet 415 owns cephalosporin DRESS. Packet 391 owns penicillin cross-reactivity. Bare seizure is not this loc. CN XI without neuropath language is not this loc. Eleventh-nerve without neuropath language is not this loc. Spinal-accessory without neuropath language is not this loc. Vagus neuropathy without accessory neuropathy language is not this loc. Glossopharyngeal neuropathy without accessory neuropathy language is not this loc. Empiric leftover-infectious ceftriaxone is not this loc
+4. Do not harvest a cephalosporin table. Olarte 1977 is leftover posterior-triangle surgical accessory palsy. King 1983 leftover iatrogenic spinal accessory palsy is not this loc. Patten 1993 leftover 11th-nerve syndrome vs adhesive capsulitis is not this loc
+5. Dog or cat can fire. Horse does not fire. Bare cephalexin or bare seizure stays dark. Dual accessory neuropathy without CSF / encephalitis language fires this loc without 401. Dual vagus neuropathy stays 458. Dual CN XI without neuropath stays dark for this loc. Dual empiric-ceftriaxone as leftover-infectious coverage is not this loc. Do not copy a cephalosporin table
+
+Do not: harvest a cephalosporin mg/kg table. Call this a seizure-alone. Treat leftover vagus neuropathy as this loc. Treat 458 vagus neuropathy as this loc. Treat spinal-accessory without neuropath as this loc alone.
+Do next: Name canine cephalosporin-associated accessory neuropathy. Not a seizure-alone. Stop the drug. △ Plumb. Packet 458 still owns vagus neuropathy. Do not copy a cephalosporin table.
+
 ### `ddx-uti`
 
 Lower urinary — {{patient.name}}
@@ -7205,6 +7222,14 @@ Return now for collapse, throat pain, trouble swallowing, or if {{patient.pronou
 We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cephalexin, cefazolin, or ceftriaxone from home.
 
 Return now for collapse, a change in bark or voice, trouble swallowing, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
+
+### `dc-cehacc`
+
+{{patient.name}} had accessory neuropathy around a cephalosporin antibiotic. That is not leftover-vagus-neuropathy night and leftover cephalexin is not the treatment.
+
+We named the drug and stopped or changed the medicine. Give only the medicines we sent, as labeled. Do not add leftover cephalexin, cefazolin, or ceftriaxone from home.
+
+Return now for collapse, a dropped shoulder, or if {{patient.pronoun}} is worse. {{location.phonenumber}}
 
 ### `dc-ahds`
 
