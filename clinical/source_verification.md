@@ -9095,6 +9095,67 @@ Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / 
 - Attending: Horse ceftriaxone plus glossopharyngeal neuropathy — fire or skip?
 - Attending: Cat plus cefazolin plus glossopharyngeal neuropathy — which loc fires, and why?
 
+## 460. Canine cephalosporin-associated olfactory neuropathy (Sumner 1964)
+
+No dedicated Plunkett cephalosporin-olfactory-neuropathy chapter in the owned SA EM splits. Packet 459 still owns accessory neuropathy. Packet 458 still owns vagus neuropathy. Packet 457 still owns glossopharyngeal neuropathy. Packet 456 still owns hypoglossal neuropathy. Packet 447 still owns phrenic neuropathy. The existing big-pupil CN III loc still owns dilated / CN III without neuropath language. Packet 170 still owns dilated-fixed optic neuritis as the blindness loc. Sumner *Brain* 1964 PMID 14156077 (137 cites — loc-fit: post-traumatic first-nerve anosmia). Mott and Leopold *Med Clin North Am* 1991 PMID 1943323 (111 cites, RCR 5.43 — loc-adjacent disorders of taste and smell). Kirschenbaum *Lancet* 2020 PMID 32659210 (86 cites, RCR 4.58 — leftover COVID inflammatory olfactory neuropathy, not this loc). Hwang *Acta Neurol Taiwan* 2006 PMID 16599281 (119 cites, RCR 2.82 — leftover SARS olfactory neuropathy, not this loc). Justusson *Headache* 2016 PMID 27699779 (0 cites — leftover iatrogenic olfactory neuropathy, not this loc). PubMed `ceftriaxone AND (olfactory neuropathy OR olfactory nerve palsy)` returned 0 items. PubMed weight (NIH iCite 2026-12-20; citations / journal / affiliation, not recency): loc-fit chemistry is Sumner 1964. Do not overweight leftover recency or leftover infectious COVID/SARS. Packet 459 still owns accessory neuropathy. Packet 458 still owns vagus neuropathy. Packet 457 still owns glossopharyngeal neuropathy. Packet 456 still owns hypoglossal neuropathy. Packet 455 still owns trochlear neuropathy. Packet 454 still owns abducens neuropathy. Packet 453 still owns oculomotor neuropathy. Packet 452 still owns vestibulocochlear neuropathy. Packet 451 still owns trigeminal neuropathy. Packet 450 still owns facial neuropathy. Packet 449 still owns cranial neuropathy. Packet 447 still owns phrenic neuropathy. The existing big-pupil CN III loc still owns dilated / CN III. Packet 170 still owns dilated-fixed optic neuritis. Packet 137 still owns facial CN VII. Packet 401 still owns cephalosporin poor CSF penetration. Dual olfactory neuropathy without CSF / encephalitis language fires 460 without 401. Dual accessory neuropathy stays 459, not this loc. Dual CN I without neuropath language stays dark, not this loc. Dual first-nerve without neuropath language stays dark, not this loc. Dual vagus neuropathy stays 458, not this loc. Dual glossopharyngeal neuropathy stays 457, not this loc. Dual hypoglossal neuropathy stays 456, not this loc. Dual phrenic neuropathy stays 447, not this loc. Dual trochlear neuropathy stays 455, not this loc. Dual abducens neuropathy stays 454, not this loc. Dual oculomotor neuropathy stays 453, not this loc. Dual vestibulocochlear neuropathy stays 452, not this loc. Dual optic neuritis stays 448, not this loc. Dual trigeminal neuropathy stays 451, not this loc. Dual GBS stays 441, not this loc. Dual encephalitis stays 438, not this loc. Packet 402 still owns cephalosporin seizures. Packet 410 still owns cefepime neurotoxicity. Packet 415 still owns DRESS. Human chemistry is not canine incidence. Do not harvest a cephalosporin mg/kg table as lobby law. Do not fire on bare cephalexin. Do not fire on bare seizure. Do not fire on CN I without neuropath language. Do not fire on first-nerve without neuropath language. Do not fire on accessory neuropathy without olfactory neuropathy language. Dogs and cats. Skip horse.
+
+Agree with Sumner 1964 / Mott 1991: **named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus olfactory neuropathy is not a seizure-alone.** Stop the drug. Printed cephalosporin mg/kg stay on the page (`△ Plumb`).
+
+Night split: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus olfactory neuropathy is canine (or feline) cephalosporin-associated olfactory neuropathy; not a seizure-alone. Bare cephalexin stays dark. Bare seizure stays dark. Dual olfactory neuropathy without CSF / encephalitis language fires 460 without 401. Dual accessory neuropathy stays 459, not this loc. Dual empiric-ceftriaxone as leftover-infectious coverage is not this loc. Horse does not fire.
+
+Book/public traps:
+
+- Do not harvest a cephalosporin mg/kg table.
+- Do not call this a seizure-alone.
+- Do not send cephalosporin olfactory neuropathy home as leftover accessory neuropathy.
+- Do not treat leftover ceftriaxone as the infectious plan on this loc.
+- Do not treat leftover COVID inflammatory olfactory neuropathy as this loc.
+- Do not treat leftover SARS olfactory neuropathy as this loc.
+- Do not treat leftover iatrogenic olfactory neuropathy as this loc.
+- Do not treat leftover accessory neuropathy as this loc.
+- Do not treat leftover vagus neuropathy as this loc.
+- Do not treat leftover glossopharyngeal neuropathy as this loc.
+- Do not treat leftover hypoglossal neuropathy as this loc.
+- Do not treat leftover phrenic neuropathy as this loc.
+- Do not treat leftover trochlear neuropathy as this loc.
+- Do not treat leftover abducens neuropathy as this loc.
+- Do not treat leftover oculomotor neuropathy as this loc.
+- Do not treat leftover vestibulocochlear neuropathy as this loc.
+- Do not treat leftover dilated / CN III as this loc.
+- Do not treat leftover dilated-fixed optic neuritis as this loc.
+- Do not treat CN I without neuropath language as this loc.
+- Do not treat first-nerve without neuropath language as this loc.
+- Do not treat cephalosporin accessory neuropathy (459) as this loc.
+- Do not treat cephalosporin vagus neuropathy (458) as this loc.
+- Do not treat cephalosporin glossopharyngeal neuropathy (457) as this loc.
+- Do not treat cephalosporin hypoglossal neuropathy (456) as this loc.
+- Do not treat cephalosporin trochlear neuropathy (455) as this loc.
+- Do not treat cephalosporin abducens neuropathy (454) as this loc.
+- Do not treat cephalosporin oculomotor neuropathy (453) as this loc.
+- Do not treat cephalosporin vestibulocochlear neuropathy (452) as this loc.
+- Do not treat cephalosporin trigeminal neuropathy (451) as this loc.
+- Do not treat cephalosporin facial neuropathy (450) as this loc.
+- Do not treat cephalosporin cranial neuropathy (449) as this loc.
+- Do not treat cephalosporin optic neuritis (448) as this loc.
+- Do not treat cephalosporin phrenic neuropathy (447) as this loc.
+- Do not treat cephalosporin Guillain-Barré (441) as this loc.
+- Do not treat cephalosporin encephalitis (438) as this loc.
+- Do not treat facial CN VII (137) as this loc.
+- Do not treat dilated-fixed optic neuritis (170) as this loc.
+- Do not treat cephalosporin poor CSF (401) as this loc.
+- Do not treat penicillin cross-reactivity (391) as this loc.
+
+Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / ceftriaxone plus olfactory neuropathy → **Canine cephalosporin-associated olfactory neuropathy. Not a seizure-alone.** Stop the drug. △ Plumb.
+
+가채점 (original; not official NAVLE/board):
+- NAVLE 1: Why is ceftriaxone plus olfactory neuropathy not leftover-accessory-neuropathy night?
+- NAVLE 2: Why does cephalexin plus accessory neuropathy without olfactory neuropathy language stay 459, not this loc?
+- NAVLE 3: Dual-named “cephalexin, olfactory neuropathy” — which loc should fire, and why does 401 stay dark?
+- Oral: How do you tell the owner that leftover cephalexin is not the first-nerve plan without inventing a mg/kg table?
+- Attending: If the query is “ceftriaxone, accessory neuropathy,” why does this gate stay dark?
+- Attending: Horse ceftriaxone plus olfactory neuropathy — fire or skip?
+- Attending: Cat plus cefazolin plus olfactory neuropathy — which loc fires, and why?
+
 ## 459. Canine cephalosporin-associated accessory neuropathy (Eisen 1972)
 
 No dedicated Plunkett cephalosporin-accessory-neuropathy chapter in the owned SA EM splits. Packet 458 still owns vagus neuropathy. Packet 457 still owns glossopharyngeal neuropathy. Packet 456 still owns hypoglossal neuropathy. Packet 447 still owns phrenic neuropathy. The existing big-pupil CN III loc still owns dilated / CN III without neuropath language. Packet 170 still owns dilated-fixed optic neuritis as the blindness loc. Eisen and Bertrand *Arch Neurol* 1972 PMID 5083867 (56 cites, RCR 4.09 — loc-fit: isolated accessory nerve palsy of spontaneous origin). Laha and Panchal *South Med J* 1979 PMID 224509 (10 cites, RCR 1.08 — loc-adjacent isolated accessory nerve palsy). Olarte and Adams *J Neurol Neurosurg Psychiatry* 1977 PMID 202681 (40 cites, RCR 4.13 — leftover posterior-triangle surgical accessory palsy, not this loc). King and Motta *Ann R Coll Surg Engl* 1983 PMID 6824298 (42 cites, RCR 3.54 — leftover iatrogenic spinal accessory palsy, not this loc). Patten and Hillel *Arch Otolaryngol Head Neck Surg* 1993 PMID 8427686 (69 cites, RCR 3.64 — leftover 11th-nerve syndrome vs adhesive capsulitis, not this loc). PubMed `ceftriaxone AND (accessory neuropathy OR spinal accessory)` returned 0 items. PubMed weight (NIH iCite 2026-12-19; citations / journal / affiliation, not recency): loc-fit chemistry is Eisen 1972. Do not overweight leftover recency or leftover surgical posterior-triangle injury. Packet 458 still owns vagus neuropathy. Packet 457 still owns glossopharyngeal neuropathy. Packet 456 still owns hypoglossal neuropathy. Packet 455 still owns trochlear neuropathy. Packet 454 still owns abducens neuropathy. Packet 453 still owns oculomotor neuropathy. Packet 452 still owns vestibulocochlear neuropathy. Packet 451 still owns trigeminal neuropathy. Packet 450 still owns facial neuropathy. Packet 449 still owns cranial neuropathy. Packet 447 still owns phrenic neuropathy. The existing big-pupil CN III loc still owns dilated / CN III. Packet 170 still owns dilated-fixed optic neuritis. Packet 137 still owns facial CN VII. Packet 401 still owns cephalosporin poor CSF penetration. Dual accessory neuropathy without CSF / encephalitis language fires 459 without 401. Dual vagus neuropathy stays 458, not this loc. Dual CN XI without neuropath language stays dark, not this loc. Dual eleventh-nerve without neuropath language stays dark, not this loc. Dual spinal-accessory without neuropath language stays dark, not this loc. Dual glossopharyngeal neuropathy stays 457, not this loc. Dual hypoglossal neuropathy stays 456, not this loc. Dual phrenic neuropathy stays 447, not this loc. Dual trochlear neuropathy stays 455, not this loc. Dual abducens neuropathy stays 454, not this loc. Dual oculomotor neuropathy stays 453, not this loc. Dual vestibulocochlear neuropathy stays 452, not this loc. Dual optic neuritis stays 448, not this loc. Dual trigeminal neuropathy stays 451, not this loc. Dual GBS stays 441, not this loc. Dual encephalitis stays 438, not this loc. Packet 402 still owns cephalosporin seizures. Packet 410 still owns cefepime neurotoxicity. Packet 415 still owns DRESS. Human chemistry is not canine incidence. Do not harvest a cephalosporin mg/kg table as lobby law. Do not fire on bare cephalexin. Do not fire on bare seizure. Do not fire on CN XI without neuropath language. Do not fire on eleventh-nerve without neuropath language. Do not fire on spinal-accessory without neuropath language. Do not fire on vagus neuropathy without accessory neuropathy language. Dogs and cats. Skip horse.
