@@ -37,16 +37,20 @@ function Line({ label, value }: { label: string; value: string }) {
 
 export default async function PacketPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
   const { id } = await params;
-  if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
+  const query = await searchParams;
+  const token = typeof query.t === "string" ? query.t : "";
+  if (!/^[0-9a-f-]{36}$/i.test(id) || !/^[0-9a-f-]{36}$/i.test(token)) notFound();
   const rows = await sql<Row>(
     `select id, service, status, amount_cents, client_name, email, phone, zip,
             pet_name, species, preferred_date, notes, destination, intake
-       from bookings where id = $1 limit 1`,
-    [id],
+       from bookings where id = $1 and packet_token = $2 limit 1`,
+    [id, token],
   );
   const booking = rows[0];
   if (!booking) notFound();

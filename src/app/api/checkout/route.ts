@@ -1,11 +1,12 @@
-import { createCheckout } from "@/lib/checkout";
+import { createCheckout, hashClientAddress } from "@/lib/checkout";
 import { EMPTY_INTAKE } from "@/lib/intake";
-import { publicOrigin, sameOriginWrite } from "@/lib/origin";
+import { checkoutOrigin } from "@/lib/origin";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
-  if (!sameOriginWrite(request)) {
+  const origin = checkoutOrigin(request);
+  if (!origin) {
     return Response.json({ error: "Forbidden." }, { status: 403 });
   }
   const contentType = request.headers.get("content-type") ?? "";
@@ -41,7 +42,8 @@ export async function POST(request: Request) {
       destination: String(input.destination ?? ""),
       ...intake,
     },
-    publicOrigin(request),
+    origin,
+    hashClientAddress(request),
   );
   if (!result.ok) {
     return Response.json({ error: result.error }, { status: result.status });

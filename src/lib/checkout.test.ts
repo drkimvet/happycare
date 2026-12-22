@@ -61,6 +61,9 @@ test("sample checkout records a booking without Stripe", async () => {
   assert.equal(result.ok, true);
   if (result.ok) {
     assert.equal(result.sample, true);
-    assert.match(result.url, /^http:\/\/127\.0\.0\.1:3000\/thanks\?sample=1&booking=/);
+    assert.match(
+      result.url,
+      /^http:\/\/127\.0\.0\.1:3000\/thanks\?sample=1&booking=[0-9a-f-]+&t=[0-9a-f-]+$/i,
+    );
   }
 });

@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Stripe from "stripe";
 import { formatUsd, getService } from "@/lib/catalog";
 import { sql } from "@/lib/db";
 import { getDestination } from "@/lib/destinations";
@@ -14,38 +13,27 @@ type Booking = {
   client_name: string;
   pet_name: string | null;
   destination: string | null;
+  packet_token: string | null;
 };
 
-async function loadBooking(sessionId: string | undefined, sampleId: string | undefined) {
+async function loadBooking(
+  sessionId: string | undefined,
+  sampleId: string | undefined,
+  token: string | undefined,
+) {
   if (sessionId) {
     const rows = await sql<Booking>(
-      "select id, service, status, amount_cents, client_name, pet_name, destination from bookings where stripe_session_id = $1 limit 1",
+      `select id, service, status, amount_cents, client_name, pet_name, destination, packet_token
+         from bookings where stripe_session_id = $1 limit 1`,
       [sessionId],
     );
-    if (rows[0]) return rows[0];
-    const key = process.env.STRIPE_SECRET_KEY?.trim() ?? "";
-    if (!key) return null;
-    try {
-      const session = await new Stripe(key).checkout.sessions.retrieve(sessionId);
-      if (session.payment_status === "paid") {
-        return {
-          id: String(session.metadata?.booking_id ?? ""),
-          service: String(session.metadata?.service ?? "visit"),
-          status: "paid",
-          amount_cents: session.amount_total ?? 0,
-          client_name: session.customer_details?.name ?? "you",
-          pet_name: session.metadata?.pet_name || null,
-          destination: session.metadata?.destination || null,
-        };
-      }
-    } catch {
-      return null;
-    }
+    return rows[0] ?? null;
   }
-  if (sampleId) {
+  if (sampleId && token) {
     const rows = await sql<Booking>(
-      "select id, service, status, amount_cents, client_name, pet_name, destination from bookings where id = $1 limit 1",
-      [sampleId],
+      `select id, service, status, amount_cents, client_name, pet_name, destination, packet_token
+         from bookings where id = $1 and packet_token = $2 limit 1`,
+      [sampleId, token],
     );
     return rows[0] ?? null;
   }
@@ -62,6 +50,7 @@ export default async function ThanksPage({
   const booking = await loadBooking(
     typeof query.session_id === "string" ? query.session_id : undefined,
     typeof query.booking === "string" ? query.booking : undefined,
+    typeof query.t === "string" ? query.t : undefined,
   );
   const usda = booking?.service === "usda-certificate";
 
@@ -85,8 +74,11 @@ export default async function ThanksPage({
         </p>
       ) : null}
       <div className="mt-8 flex flex-wrap gap-3">
-        {usda && booking?.id ? (
-          <Link className="btn btn-primary" href={`/packet/${booking.id}`}>
+        {usda && booking?.id && booking.packet_token ? (
+          <Link
+            className="btn btn-primary"
+            href={`/packet/${booking.id}?t=${booking.packet_token}`}
+          >
             Open VEHCS worksheet
           </Link>
         ) : null}
