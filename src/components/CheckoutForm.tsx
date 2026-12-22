@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import type { CatalogItem } from "@/lib/catalog";
 import { formatUsd } from "@/lib/catalog";
 import { DESTINATIONS, getDestination } from "@/lib/destinations";
@@ -83,7 +84,10 @@ export function CheckoutForm({ service, sample, initialDestination = "" }: Props
           </select>
           {dest ? (
             <p className="text-sm leading-6 text-muted">
-              {dest.clock}. {dest.vehcs}
+              {dest.clock}. {dest.vehcs}{" "}
+              <Link className="text-ink underline" href={`/travel/${dest.slug}`}>
+                Full USDA rules
+              </Link>
             </p>
           ) : null}
         </div>

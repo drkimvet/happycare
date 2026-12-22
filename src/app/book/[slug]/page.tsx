@@ -36,11 +36,26 @@ export default async function BookPage({
       <p className="mt-4 leading-7 text-muted">{service.blurb}</p>
       {usda ? (
         <p className="mt-3 text-sm leading-6 text-muted">
+          {dest ? (
+            <>
+              <Link className="text-ink underline" href={`/travel/${dest.slug}`}>
+                USDA instructions for {dest.name}
+              </Link>
+              .{" "}
+            </>
+          ) : (
+            <>
+              <Link className="text-ink underline" href="/travel">
+                USDA instructions by country
+              </Link>
+              .{" "}
+            </>
+          )}
           Questions:{" "}
           <a className="text-ink" href={PRACTICE.tel}>
             {PRACTICE.phoneDisplay}
           </a>
-          . Prefer to book here so the VEHCS fields are complete.
+          .
         </p>
       ) : null}
       <div className="mt-8">

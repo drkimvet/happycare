@@ -10,7 +10,7 @@ export function SiteHeader() {
         </Link>
         <nav className="flex flex-wrap items-center justify-end gap-x-5 gap-y-2 text-sm text-muted">
           <a href={PRACTICE.tel}>{PRACTICE.phoneDisplay}</a>
-          <Link href="/#travel">USDA travel</Link>
+          <Link href="/travel">USDA rules</Link>
           <Link href="/book/usda-certificate">Book</Link>
           <Link href="/pay">Pay</Link>
         </nav>

@@ -36,7 +36,9 @@ function DestinationCard({ item }: { item: Destination }) {
     <article className="flex flex-col rounded-xl border border-line bg-card p-5">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h3 className="text-2xl">{item.name}</h3>
+          <h3 className="text-2xl">
+            <Link href={`/travel/${item.slug}`}>{item.name}</Link>
+          </h3>
           <p className="mt-1 text-xs uppercase tracking-[0.14em] text-muted">{item.region}</p>
         </div>
         <p className="font-serif text-2xl">{formatUsd(item.happyCareCents)}</p>
@@ -76,8 +78,12 @@ export function TravelChart() {
       </p>
       <h2 className="mt-2 text-3xl">Destination fees and requirements</h2>
       <p className="mt-3 max-w-3xl text-sm leading-7 text-muted">
-        Book the country, enter the animal and rabies details, and Dr. Kim files in VEHCS. APHIS
-        and FAVN lab fees are extra. APHIS rules as of {TRAVEL_AS_OF}.
+        Fees and the short requirement line. Full client steps, USDA links, and CDC return rules
+        are on{" "}
+        <Link href="/travel" className="text-ink underline">
+          USDA rules
+        </Link>
+        . APHIS pages as of {TRAVEL_AS_OF}.
       </p>
 
       <div className="mt-6 hidden overflow-x-auto rounded-xl border border-line bg-card lg:block">
@@ -99,7 +105,9 @@ export function TravelChart() {
             {DESTINATIONS.map((item) => (
               <tr key={item.slug} className="border-t border-line align-top">
                 <td className="px-4 py-4">
-                  <p className="font-semibold">{item.name}</p>
+                  <p className="font-semibold">
+                    <Link href={`/travel/${item.slug}`}>{item.name}</Link>
+                  </p>
                   <p className="mt-1 text-xs text-muted">{item.region}</p>
                 </td>
                 <td className="whitespace-nowrap px-4 py-4">

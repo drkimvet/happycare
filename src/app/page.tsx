@@ -25,6 +25,9 @@ export default function Home() {
         <Link className="btn btn-primary" href="/book/usda-certificate">
           Book a USDA certificate
         </Link>
+        <Link className="btn btn-ghost" href="/travel">
+          USDA rules
+        </Link>
         <a className="btn btn-ghost" href={PRACTICE.tel}>
           Call {PRACTICE.phoneDisplay}
         </a>

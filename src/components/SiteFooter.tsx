@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { PRACTICE } from "@/lib/catalog";
 
 export function SiteFooter() {
@@ -12,9 +13,12 @@ export function SiteFooter() {
         </p>
         <p className="mt-3">
           New York license {PRACTICE.nyLicense}. New Jersey license {PRACTICE.njLicense}. USDA
-          APHIS Category II {PRACTICE.usda}, through {PRACTICE.usdaThrough}. Book online; call
-          only if you need to talk. This is not an emergency line. A veterinarian-client-patient
-          relationship starts after Dr. Kim accepts the case.
+          APHIS Category II {PRACTICE.usda}, through {PRACTICE.usdaThrough}.{" "}
+          <Link className="text-ink" href="/travel">
+            USDA rules
+          </Link>
+          . Book online; call only if you need to talk. This is not an emergency line. A
+          veterinarian-client-patient relationship starts after Dr. Kim accepts the case.
         </p>
       </div>
     </footer>
