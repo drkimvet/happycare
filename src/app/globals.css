@@ -104,3 +104,15 @@ h3 {
   color: var(--ink);
   background: transparent;
 }
+
+@media print {
+  header,
+  footer,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+  }
+}

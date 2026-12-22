@@ -1,6 +1,6 @@
 # Happy Care
 
-House-call veterinary practice of Dr. Yujin Kim, DVM, PhD. Dogs and cats in New York and New Jersey. Clients book and pay here for a house-call exam, a telemedicine consult, a USDA health certificate, or a quoted balance.
+House-call veterinary practice of Dr. Yujin Kim, DVM, PhD. Dogs and cats in New York and New Jersey. Book online — do not wait on a call. Phone (646) 801-8225. USDA certificates are issued in VEHCS from the intake form.
 
 This is not an emergency hospital, not CE, and not a broker. Payments go to her Stripe account once `STRIPE_SECRET_KEY` is set.
 

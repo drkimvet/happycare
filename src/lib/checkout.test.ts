@@ -13,6 +13,18 @@ test("USDA sample checkout stores the destination fee", async () => {
       zip: "10011",
       petName: "MoMo",
       species: "dog",
+      street: "12 Pine Street",
+      city: "New York",
+      state: "NY",
+      breed: "Poodle",
+      sex: "neutered",
+      dateOfBirth: "2020-04-01",
+      color: "Apricot",
+      microchip: "981020000000000",
+      travelDate: "2027-03-15",
+      rabiesDate: "2026-06-01",
+      rabiesProduct: "Nobivac 3",
+      rabiesExpires: "2029-06-01",
       destination: "japan",
       amountDollars: "1.00",
     },
@@ -23,12 +35,13 @@ test("USDA sample checkout stores the destination fee", async () => {
     assert.equal(result.sample, true);
     const id = new URL(result.url).searchParams.get("booking");
     assert.ok(id);
-    const rows = await sql<{ amount_cents: number; destination: string }>(
-      "select amount_cents, destination from bookings where id = $1",
+    const rows = await sql<{ amount_cents: number; destination: string; intake: string }>(
+      "select amount_cents, destination, intake from bookings where id = $1",
       [id],
     );
     assert.equal(rows[0]?.amount_cents, 29500);
     assert.equal(rows[0]?.destination, "japan");
+    assert.match(rows[0]?.intake ?? "", /981020000000000/);
   }
 });
 

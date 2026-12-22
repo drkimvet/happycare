@@ -1,5 +1,6 @@
 import { getService, type CatalogItem, type ServiceSlug } from "./catalog";
 import { getDestination } from "./destinations";
+import { EMPTY_INTAKE, pickIntake, validateIntake, type Intake } from "./intake";
 
 export type BookingInput = {
   service: string;
@@ -13,7 +14,7 @@ export type BookingInput = {
   notes?: string;
   amountDollars?: string;
   destination?: string;
-};
+} & Partial<Intake>;
 
 export type ValidBooking = {
   service: CatalogItem;
@@ -27,6 +28,7 @@ export type ValidBooking = {
   notes: string;
   amountCents: number;
   destination: string;
+  intake: Intake;
 };
 
 const NY_NJ_ZIP = /^(0[78]\d{3}|1[0-4]\d{3}|00501|06390)$/;
@@ -128,6 +130,11 @@ export function validateBooking(input: BookingInput):
     amountCents = parsed;
   }
 
+  const intake =
+    service.slug === "invoice" ? { ...EMPTY_INTAKE } : pickIntake(input as Record<string, unknown>);
+  const intakeError = validateIntake(service.slug, destination, intake);
+  if (intakeError) return { ok: false, error: intakeError };
+
   return {
     ok: true,
     value: {
@@ -142,6 +149,7 @@ export function validateBooking(input: BookingInput):
       notes,
       amountCents,
       destination,
+      intake,
     },
   };
 }

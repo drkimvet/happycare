@@ -18,7 +18,7 @@ const sourceSerif = Source_Serif_4({
 export const metadata: Metadata = {
   title: `${PRACTICE.name} — house-call veterinary care`,
   description:
-    "House calls, telemedicine, and USDA health certificates for dogs and cats in New York and New Jersey. Dr. Yujin Kim, DVM, PhD.",
+    "Book house calls, telemedicine, and USDA VEHCS certificates online for dogs and cats in New York and New Jersey. Dr. Yujin Kim, DVM, PhD. (646) 801-8225.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CheckoutForm } from "@/components/CheckoutForm";
-import { getService, listedPrice, stripeConfigured } from "@/lib/catalog";
+import { PRACTICE, formatUsd, getService, listedPrice, stripeConfigured } from "@/lib/catalog";
 import { getDestination } from "@/lib/destinations";
 
 export const dynamic = "force-dynamic";
@@ -23,19 +23,27 @@ export default async function BookPage({
   const dest = usda ? getDestination(to) : undefined;
 
   return (
-    <main className="mx-auto w-full max-w-xl px-5 py-12">
+    <main className="mx-auto w-full max-w-2xl px-5 py-12">
       <Link href={usda ? "/#travel" : "/"} className="text-sm text-muted">
-        {usda ? "← Destination chart" : "← All services"}
+        {usda ? "← Fees by country" : "← All services"}
       </Link>
-      <h1 className="mt-4 text-4xl">{service.name}</h1>
-      <p className="mt-3 text-lg text-moss">{listedPrice(service)}</p>
+      <h1 className="mt-4 text-4xl">
+        {usda && dest ? `${service.name} · ${dest.name}` : service.name}
+      </h1>
+      <p className="mt-3 text-lg text-moss">
+        {dest ? formatUsd(dest.happyCareCents) : listedPrice(service)}
+      </p>
       <p className="mt-4 leading-7 text-muted">{service.blurb}</p>
+      {usda ? (
+        <p className="mt-3 text-sm leading-6 text-muted">
+          Questions:{" "}
+          <a className="text-ink" href={PRACTICE.tel}>
+            {PRACTICE.phoneDisplay}
+          </a>
+          . Prefer to book here so the VEHCS fields are complete.
+        </p>
+      ) : null}
       <div className="mt-8">
-        {usda ? (
-          <h2 className="mb-4 text-2xl">
-            {dest ? `Book ${dest.name}` : "Choose a destination and book"}
-          </h2>
-        ) : null}
         <CheckoutForm
           service={service}
           sample={!stripeConfigured()}

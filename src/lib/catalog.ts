@@ -17,6 +17,9 @@ export const PRACTICE = {
   name: "Happy Care",
   doctor: "Dr. Yujin Kim, DVM, PhD",
   region: "New York and New Jersey",
+  phone: "6468018225",
+  phoneDisplay: "(646) 801-8225",
+  tel: "tel:+16468018225",
   nyLicense: "015460",
   njLicense: "29VI00839300",
   usda: "090773",
@@ -49,13 +52,13 @@ export const SERVICES: CatalogItem[] = [
   {
     slug: "usda-certificate",
     name: "USDA health certificate",
-    short: "VEHCS certificates. Fees follow the destination — titer, dewormer, and timeline.",
+    short: "Enter travel details online. Dr. Kim files the certificate in VEHCS.",
     priceCents: 14500,
     blurb:
-      "Certificates are issued in USDA VEHCS (Veterinary Export Health Certification System). Pick the country on the chart. The Happy Care fee is the exam, treatments given at the visit, and the certificate. APHIS endorsement and Kansas State FAVN lab fees are separate.",
+      "Fill the form once. Dr. Kim uses it to issue the certificate in USDA VEHCS. APHIS endorsement and Kansas State FAVN lab fees are billed separately.",
     includes: [
-      "VEHCS certificate for the listed country",
-      "Exam in the destination’s time window",
+      "Online VEHCS intake",
+      "Exam in the destination’s window",
       "Dogs and cats",
     ],
   },

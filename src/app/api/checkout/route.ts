@@ -1,4 +1,5 @@
 import { createCheckout } from "@/lib/checkout";
+import { EMPTY_INTAKE } from "@/lib/intake";
 import { publicOrigin, sameOriginWrite } from "@/lib/origin";
 
 export const dynamic = "force-dynamic";
@@ -21,6 +22,10 @@ export async function POST(request: Request) {
     return Response.json({ error: "Invalid request." }, { status: 400 });
   }
   const input = body as Record<string, unknown>;
+  const intake: Record<string, string> = {};
+  for (const key of Object.keys(EMPTY_INTAKE)) {
+    intake[key] = String(input[key] ?? "");
+  }
   const result = await createCheckout(
     {
       service: String(input.service ?? ""),
@@ -34,6 +39,7 @@ export async function POST(request: Request) {
       notes: String(input.notes ?? ""),
       amountDollars: String(input.amountDollars ?? ""),
       destination: String(input.destination ?? ""),
+      ...intake,
     },
     publicOrigin(request),
   );

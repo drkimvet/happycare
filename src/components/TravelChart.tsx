@@ -56,12 +56,7 @@ function DestinationCard({ item }: { item: Destination }) {
         </div>
       </dl>
       <p className="mt-3 text-sm leading-6 text-muted">
-        <span className="font-semibold text-ink">Clock: {item.clock}.</span> {item.timeline}
-      </p>
-      <p className="mt-2 text-sm leading-6 text-muted">{item.dewormerDetail}</p>
-      <p className="mt-2 text-sm leading-6 text-muted">{item.titerDetail}</p>
-      <p className="mt-3 text-sm leading-6">
-        {item.vehcs} {aphisLine(item)}.
+        <span className="font-semibold text-ink">{item.clock}.</span> {aphisLine(item)}.
       </p>
       <Link
         className="btn btn-primary mt-5"
@@ -81,10 +76,8 @@ export function TravelChart() {
       </p>
       <h2 className="mt-2 text-3xl">Destination fees and requirements</h2>
       <p className="mt-3 max-w-3xl text-sm leading-7 text-muted">
-        The Happy Care fee is the exam, treatments given at the visit, and the certificate issued
-        in USDA VEHCS. APHIS endorsement and Kansas State FAVN lab fees are extra. Rules are
-        those APHIS published as of {TRAVEL_AS_OF}; they change, so Dr. Kim checks the live
-        destination page before she signs.
+        Book the country, enter the animal and rabies details, and Dr. Kim files in VEHCS. APHIS
+        and FAVN lab fees are extra. APHIS rules as of {TRAVEL_AS_OF}.
       </p>
 
       <div className="mt-6 hidden overflow-x-auto rounded-xl border border-line bg-card lg:block">
@@ -147,9 +140,8 @@ export function TravelChart() {
       </div>
 
       <p className="mt-4 text-xs leading-6 text-muted">
-        Puerto Rico is an interstate health certificate, not a VEHCS export. Germany needs APHIS
-        ink endorsement (mail-back). Japan is the FAVN titer route: 180 days after the blood
-        draw before arrival. Fees shown are Happy Care professional fees, not a government quote.
+        Puerto Rico is interstate, not VEHCS. Germany is ink endorsement. Japan is FAVN plus 180
+        days. Fees are Happy Care professional fees.
       </p>
     </section>
   );

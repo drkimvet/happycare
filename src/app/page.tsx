@@ -15,16 +15,24 @@ export default function Home() {
         {PRACTICE.region}
       </p>
       <h1 className="mt-3 max-w-xl text-4xl leading-tight sm:text-5xl">
-        Veterinary care that comes to the home.
+        Book online. Skip the phone tag.
       </h1>
       <p className="mt-5 max-w-2xl text-lg leading-8 text-muted">
-        {PRACTICE.doctor} sees dogs and cats for house calls, video consults, and USDA travel
-        certificates. Pay here to request a visit. She confirms by email before the appointment is
-        held.
+        {PRACTICE.doctor} sees dogs and cats at home and issues USDA certificates in VEHCS from
+        the form you submit. Enter the owner, pet, microchip, rabies, and travel details once.
       </p>
+      <div className="mt-6 flex flex-wrap items-center gap-3">
+        <Link className="btn btn-primary" href="/book/usda-certificate">
+          Book a USDA certificate
+        </Link>
+        <a className="btn btn-ghost" href={PRACTICE.tel}>
+          Call {PRACTICE.phoneDisplay}
+        </a>
+      </div>
       {!live ? (
         <p className="mt-6 max-w-2xl rounded-md border border-line bg-paper-2 px-4 py-3 text-sm text-muted">
-          Sample prices are shown. Card payments turn on after Stripe is connected in App Secrets.
+          Bookings are recorded in sample mode until Stripe is connected. Dr. Kim still gets the
+          VEHCS worksheet.
         </p>
       ) : null}
 
@@ -34,11 +42,6 @@ export default function Home() {
             <h2 className="text-2xl">{item.name}</h2>
             <p className="mt-2 text-sm leading-6 text-muted">{item.short}</p>
             <p className="mt-6 font-serif text-3xl">{listedPrice(item)}</p>
-            <ul className="mt-4 flex-1 list-disc space-y-1 pl-5 text-sm text-muted">
-              {item.includes.map((line) => (
-                <li key={line}>{line}</li>
-              ))}
-            </ul>
             <Link className="btn btn-primary mt-6" href={`/book/${item.slug}`}>
               Book
             </Link>

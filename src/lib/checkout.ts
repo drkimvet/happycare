@@ -4,6 +4,7 @@ import { validateBooking, type BookingInput } from "./booking";
 import { stripeConfigured } from "./catalog";
 import { sql } from "./db";
 import { getDestination } from "./destinations";
+import { serializeIntake } from "./intake";
 
 const HOURLY_CAP = 8;
 
@@ -40,8 +41,8 @@ export async function createCheckout(
     await sql(
       `insert into bookings (
         id, stripe_session_id, service, amount_cents, currency, status,
-        client_name, email, phone, zip, pet_name, species, preferred_date, notes, destination
-      ) values ($1,$2,$3,$4,'usd','sample',$5,$6,$7,$8,$9,$10,$11,$12,$13)`,
+        client_name, email, phone, zip, pet_name, species, preferred_date, notes, destination, intake
+      ) values ($1,$2,$3,$4,'usd','sample',$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)`,
       [
         id,
         `sample_${id}`,
@@ -56,6 +57,7 @@ export async function createCheckout(
         booking.preferredDate || null,
         booking.notes || null,
         booking.destination || null,
+        serializeIntake(booking.intake),
       ],
     );
     return { ok: true, url: `${origin}/thanks?sample=1&booking=${id}`, sample: true };
@@ -104,8 +106,8 @@ export async function createCheckout(
   await sql(
     `insert into bookings (
       id, stripe_session_id, service, amount_cents, currency, status,
-      client_name, email, phone, zip, pet_name, species, preferred_date, notes, destination
-    ) values ($1,$2,$3,$4,'usd','pending',$5,$6,$7,$8,$9,$10,$11,$12,$13)`,
+      client_name, email, phone, zip, pet_name, species, preferred_date, notes, destination, intake
+    ) values ($1,$2,$3,$4,'usd','pending',$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)`,
     [
       id,
       session.id,
@@ -120,6 +122,7 @@ export async function createCheckout(
       booking.preferredDate || null,
       booking.notes || null,
       booking.destination || null,
+      serializeIntake(booking.intake),
     ],
   );
 

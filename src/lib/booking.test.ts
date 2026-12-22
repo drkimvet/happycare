@@ -35,6 +35,9 @@ test("house-call booking needs pet, phone, and NY/NJ zip", () => {
     email: "ada@example.com",
     phone: "(917) 555-0101",
     zip: "10011",
+    street: "12 Pine Street",
+    city: "New York",
+    state: "NY",
     petName: "MoMo",
     species: "dog",
     preferredDate: "2027-01-15",
@@ -90,8 +93,20 @@ test("USDA booking prices from the destination, not a client amount", () => {
     email: "ada@example.com",
     phone: "9175550101",
     zip: "10011",
+    street: "12 Pine Street",
+    city: "New York",
+    state: "NY",
     petName: "MoMo",
     species: "dog",
+    breed: "Poodle",
+    sex: "neutered",
+    dateOfBirth: "2020-04-01",
+    color: "Apricot",
+    microchip: "981020000000000",
+    travelDate: "2027-03-15",
+    rabiesDate: "2026-06-01",
+    rabiesProduct: "Nobivac 3",
+    rabiesExpires: "2029-06-01",
     destination: "japan",
     amountDollars: "1.00",
   });
@@ -99,6 +114,7 @@ test("USDA booking prices from the destination, not a client amount", () => {
   if (japan.ok) {
     assert.equal(japan.value.amountCents, 29500);
     assert.equal(japan.value.destination, "japan");
+    assert.equal(japan.value.intake.microchip, "981020000000000");
   }
 
   const germany = validateBooking({
@@ -107,8 +123,20 @@ test("USDA booking prices from the destination, not a client amount", () => {
     email: "ada@example.com",
     phone: "9175550101",
     zip: "07030",
+    street: "40 Hudson Street",
+    city: "Hoboken",
+    state: "NJ",
     petName: "MoMo",
     species: "cat",
+    breed: "DSH",
+    sex: "spayed",
+    dateOfBirth: "2019-01-01",
+    color: "Black",
+    microchip: "981020000000001",
+    travelDate: "2027-04-01",
+    rabiesDate: "2026-05-01",
+    rabiesProduct: "Nobivac 1",
+    rabiesExpires: "2029-05-01",
     destination: "germany",
   });
   assert.equal(germany.ok, true);

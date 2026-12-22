@@ -8,10 +8,11 @@ export function SiteHeader() {
         <Link href="/" className="font-serif text-xl tracking-tight text-ink">
           {PRACTICE.name}
         </Link>
-        <nav className="flex items-center gap-5 text-sm text-muted">
-          <Link href="/#services">Services</Link>
+        <nav className="flex flex-wrap items-center justify-end gap-x-5 gap-y-2 text-sm text-muted">
+          <a href={PRACTICE.tel}>{PRACTICE.phoneDisplay}</a>
           <Link href="/#travel">USDA travel</Link>
-          <Link href="/pay">Pay a balance</Link>
+          <Link href="/book/usda-certificate">Book</Link>
+          <Link href="/pay">Pay</Link>
         </nav>
       </div>
     </header>
