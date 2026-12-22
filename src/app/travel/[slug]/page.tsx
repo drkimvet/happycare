@@ -30,12 +30,12 @@ export default async function CountryRulesPage({
       <h1 className="mt-2 text-4xl">{dest.name}</h1>
       <p className="mt-3 text-lg text-moss">{formatUsd(dest.happyCareCents)} Happy Care</p>
       <p className="mt-2 text-sm text-muted">
-        {dest.aphisNote} APHIS page last modified {dest.aphisUpdated}.
+        {dest.aphisNote} Source last modified {dest.aphisUpdated}.
       </p>
 
       <p className="mt-6 leading-7">
-        These are the client steps Dr. Kim follows from the USDA APHIS pet-travel page. The
-        official text is on{" "}
+        This sheet is built from the posted certificate, not the HTML summary. Download the form,
+        then read{" "}
         <a className="underline" href={dest.source} target="_blank" rel="noreferrer">
           APHIS: pet travel to {dest.name}
         </a>
@@ -59,6 +59,37 @@ export default async function CountryRulesPage({
           <p className="mt-2 text-sm leading-6 text-muted">{dest.timeline}</p>
         </div>
       </dl>
+
+      <section className="mt-10">
+        <h2 className="text-2xl">Download the form</h2>
+        <ul className="mt-4 space-y-3">
+          {dest.forms.map((form) => (
+            <li
+              key={form.file}
+              className="flex flex-wrap items-baseline justify-between gap-2 rounded-xl border border-line bg-card px-4 py-3"
+            >
+              <span className="text-sm leading-6">{form.title}</span>
+              <span className="flex gap-3 text-sm">
+                <a className="underline" href={form.file} download>
+                  Download
+                </a>
+                <a className="text-muted underline" href={form.official} target="_blank" rel="noreferrer">
+                  Official copy
+                </a>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="mt-10">
+        <h2 className="text-2xl">What the certificate certifies</h2>
+        <ol className="mt-4 list-decimal space-y-3 pl-5 leading-7">
+          {dest.entries.map((entry) => (
+            <li key={entry}>{entry}</li>
+          ))}
+        </ol>
+      </section>
 
       <section className="mt-10">
         <h2 className="text-2xl">Instructions</h2>

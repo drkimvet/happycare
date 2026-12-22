@@ -9,3 +9,16 @@ test("official USDA and CDC URLs are listed", () => {
   assert.equal(APHIS_FEE.noTestsCents, 10100);
   assert.equal(APHIS_FEE.oneTwoTestsCents, 16000);
 });
+
+test("each frequent destination has a posted certificate URL", () => {
+  for (const url of [
+    USDA.dominicanRepublicForm,
+    USDA.brazilForm,
+    USDA.chileForm,
+    USDA.euWithTreatment,
+    USDA.japanFormAc,
+    USDA.puertoRicoPrda,
+  ]) {
+    assert.match(url, /^https:\/\//);
+  }
+});

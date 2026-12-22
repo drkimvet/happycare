@@ -26,15 +26,13 @@ test("Japan intake needs a microchip and rabies dates", () => {
   );
 });
 
-test("Puerto Rico intake allows a missing microchip", () => {
-  assert.equal(
-    validateIntake(
-      "usda-certificate",
-      "puerto-rico",
-      pickIntake({ ...usda, microchip: "" }),
-    ),
-    null,
-  );
+test("Puerto Rico, Chile, Brazil, and Dominican Republic intake allow a missing microchip", () => {
+  for (const slug of ["puerto-rico", "chile", "brazil", "dominican-republic"]) {
+    assert.equal(
+      validateIntake("usda-certificate", slug, pickIntake({ ...usda, microchip: "" })),
+      null,
+    );
+  }
 });
 
 test("house-call intake needs a NY or NJ street address", () => {

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CheckoutForm } from "@/components/CheckoutForm";
-import { PRACTICE, formatUsd, getService, listedPrice, stripeConfigured } from "@/lib/catalog";
+import { PRACTICE, getService, listedPrice, stripeConfigured } from "@/lib/catalog";
 import { getDestination } from "@/lib/destinations";
 
 export const dynamic = "force-dynamic";
@@ -27,31 +27,15 @@ export default async function BookPage({
       <Link href={usda ? "/#travel" : "/"} className="text-sm text-muted">
         {usda ? "← Fees by country" : "← All services"}
       </Link>
-      <h1 className="mt-4 text-4xl">
-        {usda && dest ? `${service.name} · ${dest.name}` : service.name}
-      </h1>
-      <p className="mt-3 text-lg text-moss">
-        {dest ? formatUsd(dest.happyCareCents) : listedPrice(service)}
-      </p>
+      <h1 className="mt-4 text-4xl">{service.name}</h1>
+      <p className="mt-3 text-lg text-moss">{listedPrice(service)}</p>
       <p className="mt-4 leading-7 text-muted">{service.blurb}</p>
       {usda ? (
         <p className="mt-3 text-sm leading-6 text-muted">
-          {dest ? (
-            <>
-              <Link className="text-ink underline" href={`/travel/${dest.slug}`}>
-                USDA instructions for {dest.name}
-              </Link>
-              .{" "}
-            </>
-          ) : (
-            <>
-              <Link className="text-ink underline" href="/travel">
-                USDA instructions by country
-              </Link>
-              .{" "}
-            </>
-          )}
-          Questions:{" "}
+          <Link className="text-ink underline" href="/travel">
+            USDA instructions by country
+          </Link>
+          . The fee, microchip, and form follow the destination you pick below. Questions:{" "}
           <a className="text-ink" href={PRACTICE.tel}>
             {PRACTICE.phoneDisplay}
           </a>

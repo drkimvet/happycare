@@ -90,7 +90,7 @@ export function validateIntake(
   }
 
   const dest = getDestination(destination);
-  if (dest && dest.slug !== "puerto-rico") {
+  if (dest?.chipRequired) {
     if (!MICROCHIP.test(intake.microchip)) {
       return "Enter the ISO microchip number (9–15 characters).";
     }

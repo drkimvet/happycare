@@ -78,8 +78,8 @@ export function TravelChart() {
       </p>
       <h2 className="mt-2 text-3xl">Destination fees and requirements</h2>
       <p className="mt-3 max-w-3xl text-sm leading-7 text-muted">
-        Fees and the short requirement line. Full client steps, USDA links, and CDC return rules
-        are on{" "}
+        Fees and the short requirement line. Full client steps, the posted certificate, USDA
+        links, and CDC return rules are on{" "}
         <Link href="/travel" className="text-ink underline">
           USDA rules
         </Link>

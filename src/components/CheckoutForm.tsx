@@ -21,7 +21,7 @@ export function CheckoutForm({ service, sample, initialDestination = "" }: Props
   const usda = service.slug === "usda-certificate";
   const visit = service.slug === "house-call" || usda;
   const dest = useMemo(() => getDestination(destination), [destination]);
-  const chipRequired = Boolean(dest && dest.slug !== "puerto-rico");
+  const chipRequired = Boolean(dest?.chipRequired);
   const titerAsked = dest?.titer === "yes";
 
   const payLabel = invoice
@@ -84,7 +84,7 @@ export function CheckoutForm({ service, sample, initialDestination = "" }: Props
           </select>
           {dest ? (
             <p className="text-sm leading-6 text-muted">
-              {dest.clock}. {dest.vehcs}{" "}
+              {dest.name} · {formatUsd(dest.happyCareCents)}. {dest.clock}. {dest.vehcs}{" "}
               <Link className="text-ink underline" href={`/travel/${dest.slug}`}>
                 Full USDA rules
               </Link>

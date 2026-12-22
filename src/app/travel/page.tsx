@@ -14,8 +14,9 @@ export default function TravelGuidePage() {
       <h1 className="mt-2 text-4xl">USDA pet travel, in order</h1>
       <p className="mt-4 text-lg leading-8 text-muted">
         Destination countries set the rules. USDA APHIS publishes them and endorses the
-        certificate. Dr. Kim issues the certificate in VEHCS from the form you submit. Always
-        re-read the APHIS page for your country before you fly — they change without notice.
+        certificate. Each country sheet is built from the posted health-certificate PDF — the
+        entry statements Dr. Kim files in VEHCS — not from a web summary. Always re-read the
+        APHIS page and the form before you fly; they change without notice.
       </p>
       <p className="mt-3 text-sm text-muted">
         Happy Care summary as of {TRAVEL_AS_OF}. Official text:{" "}
