@@ -1,3 +1,5 @@
+import { minDestinationCents } from "./destinations";
+
 export type ServiceSlug = "house-call" | "telemedicine" | "usda-certificate" | "invoice";
 
 export type CatalogItem = {
@@ -47,13 +49,13 @@ export const SERVICES: CatalogItem[] = [
   {
     slug: "usda-certificate",
     name: "USDA health certificate",
-    short: "Category II accredited interstate and export certificates.",
+    short: "VEHCS certificates. Fees follow the destination — titer, dewormer, and timeline.",
     priceCents: 14500,
     blurb:
-      "Bring vaccine records. An exam is included when one has not been done in the window the destination requires. International certificates may need extra lab work, which is billed separately.",
+      "Certificates are issued in USDA VEHCS (Veterinary Export Health Certification System). Pick the country on the chart. The Happy Care fee is the exam, treatments given at the visit, and the certificate. APHIS endorsement and Kansas State FAVN lab fees are separate.",
     includes: [
-      "Accredited Category II certificate",
-      "Exam when the destination requires one",
+      "VEHCS certificate for the listed country",
+      "Exam in the destination’s time window",
       "Dogs and cats",
     ],
   },
@@ -80,6 +82,12 @@ export function formatUsd(cents: number): string {
     currency: "USD",
     maximumFractionDigits: cents % 100 === 0 ? 0 : 2,
   }).format(cents / 100);
+}
+
+export function listedPrice(item: CatalogItem): string {
+  if (item.priceCents == null) return "Quoted";
+  if (item.slug === "usda-certificate") return `From ${formatUsd(minDestinationCents())}`;
+  return formatUsd(item.priceCents);
 }
 
 export function stripeConfigured(): boolean {

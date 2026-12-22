@@ -3,6 +3,7 @@ import Stripe from "stripe";
 import { validateBooking, type BookingInput } from "./booking";
 import { stripeConfigured } from "./catalog";
 import { sql } from "./db";
+import { getDestination } from "./destinations";
 
 const HOURLY_CAP = 8;
 
@@ -32,14 +33,15 @@ export async function createCheckout(
   }
 
   const id = randomUUID();
+  const destinationLabel = getDestination(booking.destination)?.name ?? "";
   const stripe = stripeClient();
 
   if (!stripe) {
     await sql(
       `insert into bookings (
         id, stripe_session_id, service, amount_cents, currency, status,
-        client_name, email, phone, zip, pet_name, species, preferred_date, notes
-      ) values ($1,$2,$3,$4,'usd','sample',$5,$6,$7,$8,$9,$10,$11,$12)`,
+        client_name, email, phone, zip, pet_name, species, preferred_date, notes, destination
+      ) values ($1,$2,$3,$4,'usd','sample',$5,$6,$7,$8,$9,$10,$11,$12,$13)`,
       [
         id,
         `sample_${id}`,
@@ -53,6 +55,7 @@ export async function createCheckout(
         booking.species || null,
         booking.preferredDate || null,
         booking.notes || null,
+        booking.destination || null,
       ],
     );
     return { ok: true, url: `${origin}/thanks?sample=1&booking=${id}`, sample: true };
@@ -65,10 +68,13 @@ export async function createCheckout(
     cancel_url:
       booking.service.slug === "invoice"
         ? `${origin}/pay`
-        : `${origin}/book/${booking.service.slug}`,
+        : booking.service.slug === "usda-certificate" && booking.destination
+          ? `${origin}/book/${booking.service.slug}?to=${booking.destination}`
+          : `${origin}/book/${booking.service.slug}`,
     metadata: {
       booking_id: id,
       service: booking.service.slug,
+      destination: booking.destination.slice(0, 80),
       pet_name: booking.petName.slice(0, 80),
       zip: booking.zip.slice(0, 10),
     },
@@ -79,7 +85,9 @@ export async function createCheckout(
           currency: "usd",
           unit_amount: booking.amountCents,
           product_data: {
-            name: booking.service.name,
+            name: destinationLabel
+              ? `${booking.service.name} · ${destinationLabel}`
+              : booking.service.name,
             description: booking.petName
               ? `${booking.petName} · ${booking.clientName}`
               : booking.clientName,
@@ -96,8 +104,8 @@ export async function createCheckout(
   await sql(
     `insert into bookings (
       id, stripe_session_id, service, amount_cents, currency, status,
-      client_name, email, phone, zip, pet_name, species, preferred_date, notes
-    ) values ($1,$2,$3,$4,'usd','pending',$5,$6,$7,$8,$9,$10,$11,$12)`,
+      client_name, email, phone, zip, pet_name, species, preferred_date, notes, destination
+    ) values ($1,$2,$3,$4,'usd','pending',$5,$6,$7,$8,$9,$10,$11,$12,$13)`,
     [
       id,
       session.id,
@@ -111,6 +119,7 @@ export async function createCheckout(
       booking.species || null,
       booking.preferredDate || null,
       booking.notes || null,
+      booking.destination || null,
     ],
   );
 

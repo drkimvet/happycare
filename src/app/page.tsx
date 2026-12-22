@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { PRACTICE, SERVICES, formatUsd, stripeConfigured } from "@/lib/catalog";
+import { TravelChart } from "@/components/TravelChart";
+import { PRACTICE, SERVICES, listedPrice, stripeConfigured } from "@/lib/catalog";
 
 export const dynamic = "force-dynamic";
 
@@ -32,7 +33,7 @@ export default function Home() {
           <article key={item.slug} className="flex flex-col rounded-xl border border-line bg-card p-6">
             <h2 className="text-2xl">{item.name}</h2>
             <p className="mt-2 text-sm leading-6 text-muted">{item.short}</p>
-            <p className="mt-6 font-serif text-3xl">{formatUsd(item.priceCents ?? 0)}</p>
+            <p className="mt-6 font-serif text-3xl">{listedPrice(item)}</p>
             <ul className="mt-4 flex-1 list-disc space-y-1 pl-5 text-sm text-muted">
               {item.includes.map((line) => (
                 <li key={line}>{line}</li>
@@ -44,6 +45,8 @@ export default function Home() {
           </article>
         ))}
       </section>
+
+      <TravelChart />
 
       <section className="mt-8 rounded-xl border border-line bg-card p-6 sm:flex sm:items-center sm:justify-between sm:gap-8">
         <div>

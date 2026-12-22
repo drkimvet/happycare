@@ -72,6 +72,49 @@ test("rejects horses and out-of-region zips", () => {
   assert.equal(california.ok, false);
 });
 
+test("USDA booking prices from the destination, not a client amount", () => {
+  const missing = validateBooking({
+    service: "usda-certificate",
+    clientName: "Ada Kim",
+    email: "ada@example.com",
+    phone: "9175550101",
+    zip: "10011",
+    petName: "MoMo",
+    species: "dog",
+  });
+  assert.equal(missing.ok, false);
+
+  const japan = validateBooking({
+    service: "usda-certificate",
+    clientName: "Ada Kim",
+    email: "ada@example.com",
+    phone: "9175550101",
+    zip: "10011",
+    petName: "MoMo",
+    species: "dog",
+    destination: "japan",
+    amountDollars: "1.00",
+  });
+  assert.equal(japan.ok, true);
+  if (japan.ok) {
+    assert.equal(japan.value.amountCents, 29500);
+    assert.equal(japan.value.destination, "japan");
+  }
+
+  const germany = validateBooking({
+    service: "usda-certificate",
+    clientName: "Ada Kim",
+    email: "ada@example.com",
+    phone: "9175550101",
+    zip: "07030",
+    petName: "MoMo",
+    species: "cat",
+    destination: "germany",
+  });
+  assert.equal(germany.ok, true);
+  if (germany.ok) assert.equal(germany.value.amountCents, 22500);
+});
+
 test("invoice booking uses the typed amount", () => {
   const ok = validateBooking({
     service: "invoice",

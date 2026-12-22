@@ -21,4 +21,4 @@ In Stripe, point the webhook at `/api/webhook` on the published app for `checkou
 
 Until those secrets are set, the site runs in sample mode and does not charge a card.
 
-Listed prices live in `src/lib/catalog.ts` and can be changed there.
+Listed prices live in `src/lib/catalog.ts`. USDA destination fees, dewormer, rabies titer, and timeline live in `src/lib/destinations.ts`. Certificates are issued in USDA VEHCS.

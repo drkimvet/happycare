@@ -1,7 +1,8 @@
 import Link from "next/link";
 import Stripe from "stripe";
-import { formatUsd } from "@/lib/catalog";
+import { formatUsd, getService } from "@/lib/catalog";
 import { sql } from "@/lib/db";
+import { getDestination } from "@/lib/destinations";
 
 export const dynamic = "force-dynamic";
 
@@ -11,12 +12,13 @@ type Booking = {
   amount_cents: number;
   client_name: string;
   pet_name: string | null;
+  destination: string | null;
 };
 
 async function loadBooking(sessionId: string | undefined, sampleId: string | undefined) {
   if (sessionId) {
     const rows = await sql<Booking>(
-      "select service, status, amount_cents, client_name, pet_name from bookings where stripe_session_id = $1 limit 1",
+      "select service, status, amount_cents, client_name, pet_name, destination from bookings where stripe_session_id = $1 limit 1",
       [sessionId],
     );
     if (rows[0]) return rows[0];
@@ -31,6 +33,7 @@ async function loadBooking(sessionId: string | undefined, sampleId: string | und
           amount_cents: session.amount_total ?? 0,
           client_name: session.customer_details?.name ?? "you",
           pet_name: session.metadata?.pet_name || null,
+          destination: session.metadata?.destination || null,
         };
       }
     } catch {
@@ -39,7 +42,7 @@ async function loadBooking(sessionId: string | undefined, sampleId: string | und
   }
   if (sampleId) {
     const rows = await sql<Booking>(
-      "select service, status, amount_cents, client_name, pet_name from bookings where id = $1 limit 1",
+      "select service, status, amount_cents, client_name, pet_name, destination from bookings where id = $1 limit 1",
       [sampleId],
     );
     return rows[0] ?? null;
@@ -70,7 +73,11 @@ export default async function ThanksPage({
       {booking ? (
         <p className="mt-6 rounded-md border border-line bg-card px-4 py-3 text-sm">
           {booking.client_name}
-          {booking.pet_name ? ` · ${booking.pet_name}` : ""} · {booking.service.replaceAll("-", " ")}{" "}
+          {booking.pet_name ? ` · ${booking.pet_name}` : ""} ·{" "}
+          {getService(booking.service)?.name ?? booking.service.replaceAll("-", " ")}
+          {booking.destination
+            ? ` · ${getDestination(booking.destination)?.name ?? booking.destination}`
+            : ""}{" "}
           · {formatUsd(booking.amount_cents)}
         </p>
       ) : null}

@@ -1,4 +1,5 @@
 import { getService, type CatalogItem, type ServiceSlug } from "./catalog";
+import { getDestination } from "./destinations";
 
 export type BookingInput = {
   service: string;
@@ -11,6 +12,7 @@ export type BookingInput = {
   preferredDate?: string;
   notes?: string;
   amountDollars?: string;
+  destination?: string;
 };
 
 export type ValidBooking = {
@@ -24,6 +26,7 @@ export type ValidBooking = {
   preferredDate: string;
   notes: string;
   amountCents: number;
+  destination: string;
 };
 
 const NY_NJ_ZIP = /^(0[78]\d{3}|1[0-4]\d{3}|00501|06390)$/;
@@ -104,7 +107,15 @@ export function validateBooking(input: BookingInput):
   if (notes.length > MAX_NOTES) return { ok: false, error: "Keep notes under 800 characters." };
 
   let amountCents: number;
-  if (service.priceCents != null) {
+  let destination = "";
+  if (service.slug === "usda-certificate") {
+    const dest = getDestination(String(input.destination ?? ""));
+    if (!dest) {
+      return { ok: false, error: "Choose the destination country." };
+    }
+    destination = dest.slug;
+    amountCents = dest.happyCareCents;
+  } else if (service.priceCents != null) {
     amountCents = service.priceCents;
   } else {
     const parsed = parseAmountDollars(String(input.amountDollars ?? ""), service);
@@ -130,6 +141,7 @@ export function validateBooking(input: BookingInput):
       preferredDate,
       notes,
       amountCents,
+      destination,
     },
   };
 }

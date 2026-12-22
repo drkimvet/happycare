@@ -10,6 +10,7 @@ export function SiteHeader() {
         </Link>
         <nav className="flex items-center gap-5 text-sm text-muted">
           <Link href="/#services">Services</Link>
+          <Link href="/#travel">USDA travel</Link>
           <Link href="/pay">Pay a balance</Link>
         </nav>
       </div>

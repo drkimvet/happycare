@@ -1,6 +1,36 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createCheckout } from "./checkout";
+import { sql } from "./db";
+
+test("USDA sample checkout stores the destination fee", async () => {
+  const result = await createCheckout(
+    {
+      service: "usda-certificate",
+      clientName: "Ada Kim",
+      email: `japan+${Date.now()}@example.com`,
+      phone: "9175550101",
+      zip: "10011",
+      petName: "MoMo",
+      species: "dog",
+      destination: "japan",
+      amountDollars: "1.00",
+    },
+    "http://127.0.0.1:3000",
+  );
+  assert.equal(result.ok, true);
+  if (result.ok) {
+    assert.equal(result.sample, true);
+    const id = new URL(result.url).searchParams.get("booking");
+    assert.ok(id);
+    const rows = await sql<{ amount_cents: number; destination: string }>(
+      "select amount_cents, destination from bookings where id = $1",
+      [id],
+    );
+    assert.equal(rows[0]?.amount_cents, 29500);
+    assert.equal(rows[0]?.destination, "japan");
+  }
+});
 
 test("sample checkout records a booking without Stripe", async () => {
   const result = await createCheckout(

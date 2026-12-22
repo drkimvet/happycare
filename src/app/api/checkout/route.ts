@@ -33,6 +33,7 @@ export async function POST(request: Request) {
       preferredDate: String(input.preferredDate ?? ""),
       notes: String(input.notes ?? ""),
       amountDollars: String(input.amountDollars ?? ""),
+      destination: String(input.destination ?? ""),
     },
     publicOrigin(request),
   );
