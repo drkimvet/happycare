@@ -228,6 +228,7 @@ Suggested names are short so they show up after three letters.
 | `ddx-snx14` | Assessment | Hungarian Vizsla SNX14 CCD |
 | `ddx-scn8a` | Assessment | Alpine Dachsbracke SCN8A ataxia |
 | `ddx-hypothyroid` | Assessment | Canine hypothyroidism / not T4-alone |
+| `ddx-tt4levo` | Assessment | Canine levothyroxine on TT4-alone / not fT4-confirmed |
 | `ddx-hac` | Assessment | Canine HAC / not Cushing reflex |
 | `ddx-hyperthyroid` | Assessment | Feline hyperthyroidism / not a wellness T4 |
 | `ddx-felv` | Assessment | FeLV antigen / FIV antibody / not SNAP-alone |
@@ -720,6 +721,7 @@ Suggested names are short so they show up after three letters.
 | `dc-snx14` | Discharge | After Hungarian Vizsla SNX14 talk |
 | `dc-scn8a` | Discharge | After Alpine Dachsbracke SCN8A talk |
 | `dc-hypothyroid` | Discharge | After hypothyroidism / T4 talk |
+| `dc-tt4levo` | Discharge | After TT4-alone levothyroxine talk |
 | `dc-hac` | Discharge | After HAC / Cushing talk |
 | `dc-hyperthyroid` | Discharge | After hyperthyroid / methimazole talk |
 | `dc-felv` | Discharge | After FeLV / FIV SNAP talk |
@@ -3564,6 +3566,21 @@ DDX:
 
 Do not: harvest a 22-mcg table. Harvest an 80% cholesterol table. Copy a T4-alone table. Send a fat Golden home as hypothyroid on T4 alone. Harvest a 20–40% TSH table.
 Do next: Name canine hypothyroidism. Not T4-alone. △ Plumb. Do not copy a levothyroxine table.
+
+### `ddx-tt4levo`
+
+Levothyroxine on TT4-alone — {{patient.name}}
+Canine levothyroxine on TT4-alone [yes / not]. Not fT4-confirmed [yes / not]. Never-measured free T4 [yes / not]. Packet 299 hypothyroidism [ ]. Packet 185 IVDD [ ]. Packet 300 HAC [ ]. Weight-only dose-up [ ].
+
+DDX:
+1. Named levothyroxine / thyroxine plus total T4 / TT4 / slightly low T4 — **Canine levothyroxine on TT4-alone. Not fT4-confirmed**
+2. Peterson JAVMA 1997 PMID 9394888: pair TT4 with fT4 / TSH. Dixon JSAP 1999 PMID 10088086 loc-adjacent. Stop treating a slightly low T4 as a start. △ Plumb
+3. Packet 299 owns named hypothyroidism. Packet 185 owns IVDD. Packet 300 owns HAC. Packet 301 owns feline hyperthyroidism. On-treatment panel is monitoring, not a new diagnosis. Bare levothyroxine stays 299. Bare slightly low T4 stays dark. Paired free T4 without negation stays 299
+4. Do not harvest a 22-mcg table. Do not raise levothyroxine for weight. Kantrowitz 2001 leftover NTI is 299. Kantrowitz 1999 leftover phenobarbital T4 is leftover anticonvulsant. Freudenberg 2026 leftover recency is not this loc. Bertin 2024 leftover equine thyroid is leftover horse
+5. Dog or cat can fire. Horse does not fire. Dual never-measured free T4 still fires this loc. Dual paired free T4 stays 299. Dual hypothyroidism without levothyroxine-plus-TT4 language stays 299. Do not copy a levothyroxine table
+
+Do not: harvest a 22-mcg table. Raise levothyroxine for weight. Treat leftover hypothyroidism-alone as this loc. Treat 299 as this loc. Treat a paired free T4 as this loc alone.
+Do next: Name canine levothyroxine on TT4-alone. Not fT4-confirmed. △ Plumb. Packet 299 still owns named hypothyroidism. Do not copy a levothyroxine table.
 
 ### `ddx-hac`
 
@@ -8647,6 +8664,14 @@ Return now for worse weakness, or if you cannot keep them comfortable. {{locatio
 Give only the medicines we sent, as labeled. Do not start a thyroid pill from the cabinet. Do not add leftover steroids.
 
 Return now for collapse, not eating, or if the skin or energy is getting worse instead of better. {{location.phonenumber}}
+
+### `dc-tt4levo`
+
+{{patient.name}} was started on thyroid hormone after a slightly low total T4. That number alone is not a confirmed diagnosis. We still need a free T4 (or TSH) before calling this a lifelong problem, and a panel drawn while on the pill is monitoring, not a new diagnosis.
+
+Give only the medicines we sent, as labeled. Do not increase the thyroid pill because of weight. Do not start a leftover thyroid pill from the cabinet.
+
+Return now for restlessness, panting, vomiting, or if eating or drinking changes. {{location.phonenumber}}
 
 ### `dc-hac`
 

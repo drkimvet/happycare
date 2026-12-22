@@ -5788,6 +5788,42 @@ HYPOTHYROID_RE = re.compile(
     r"\blevothyroxine\b",
     re.I,
 )
+# Packet 461: named levothyroxine / thyroxine plus total T4 /
+# TT4 / slightly low T4. Confirmatory free T4 / fT4 /
+# functional T4 keeps this loc dark unless the free T4 is
+# negated (never measured). Not hypothyroidism-alone (299).
+# Not HAC (300). Not IVDD (185). Do not harvest a 22-mcg
+# table. Do not raise the dose for weight. Dogs and cats.
+# Skip horse.
+TT4LEVO_RE = re.compile(
+    r"levothyroxine|"
+    r"\bthyroxine\b|"
+    r"thyroid (?:hormone|supplementation|pill|tablet)",
+    re.I,
+)
+TT4LEVO_SIGN_RE = re.compile(
+    r"slightly low (?:total[ -]?)?t4|"
+    r"total[ -]?t4|"
+    r"\btt4\b|"
+    r"(?:a bit|slightly|mildly) low (?:total[ -]?)?t4|"
+    r"t4 (?:was )?(?:a bit|slightly|mildly) low|"
+    r"low total t4",
+    re.I,
+)
+TT4LEVO_FT4_RE = re.compile(
+    r"free[ -]?t4|"
+    r"\bft4\b|"
+    r"functional[ -]?t4",
+    re.I,
+)
+TT4LEVO_FT4_NEG_RE = re.compile(
+    r"(?:never|not (?:been )?|without|did not |didn't |no ).{0,40}"
+    r"(?:free[ -]?t4|\bft4\b|functional[ -]?t4)"
+    r"|"
+    r"(?:free[ -]?t4|\bft4\b|functional[ -]?t4).{0,40}"
+    r"(?:never|not (?:measured|checked|done|run))",
+    re.I,
+)
 # Do not use \bcushing reflex\b (TBI). Do not use bare ALP,
 # PU/PD, potbelly, or panting (299 / Addison). Not
 # hypothyroidism (299). Do not harvest a UCCR / LDDST /
@@ -6699,6 +6735,17 @@ HORNER_FACE_RE = re.compile(
 
 HINDGUT = {"hamster", "guinea pig", "rabbit", "chinchilla"}
 SA = {"dog", "cat", "canine", "feline", "puppy", "kitten"}
+
+
+def _tt4levo_named(spec: str | None, text: str) -> bool:
+    """Levothyroxine started on total T4 without confirmatory free T4."""
+    if spec not in {"dog", "cat"}:
+        return False
+    if not TT4LEVO_RE.search(text) or not TT4LEVO_SIGN_RE.search(text):
+        return False
+    if TT4LEVO_FT4_RE.search(text) and not TT4LEVO_FT4_NEG_RE.search(text):
+        return False
+    return True
 
 
 def _norm_species(species: str | None) -> str:
@@ -11116,6 +11163,7 @@ def analyze(
         and CEHOLF_RE.search(text)
         and CEHOLF_SIGN_RE.search(text)
     )
+    steal_tt4levo_dx = _tt4levo_named(spec, text)
     if fuo_named and not (
         steal_ie
         or steal_bart
@@ -11378,6 +11426,7 @@ def analyze(
         or steal_cehvag_dx
         or steal_cehacc_dx
         or steal_ceholf_dx
+        or steal_tt4levo_dx
     ):
         if spec == "cat":
             fuo_loc = (
@@ -20649,7 +20698,64 @@ def analyze(
         do_next.append("Correct osmolality slowly. Fluids first. △ insulin in Plumb if used.")
         sources.append("Merck diabetes; Plunkett HHS chapter (legal split) for the ketone-negative trap only")
 
-    hypo_named = spec in {"dog", "cat"} and HYPOTHYROID_RE.search(text)
+    tt4levo_named = _tt4levo_named(spec, text)
+    if tt4levo_named:
+        if spec == "cat":
+            tt4levo_loc = (
+                "Feline levothyroxine on TT4-alone. Not fT4-confirmed."
+            )
+        else:
+            tt4levo_loc = (
+                "Canine levothyroxine on TT4-alone. Not fT4-confirmed."
+            )
+        localization = (
+            f"{localization} Also {tt4levo_loc}"
+            if localization
+            else tt4levo_loc
+        )
+        hard_stops.append(
+            "Slightly low total T4 is not a levothyroxine start. "
+            "Pair with fT4 (equilibrium dialysis) or TSH. "
+            "Do not raise levothyroxine for weight. "
+            "On-treatment panel is monitoring, not a new diagnosis."
+        )
+        do_not.append(
+            "Do not harvest a 22-mcg table. "
+            "Do not copy a T4-alone table. "
+            "Do not send a fat dog home as hypothyroid on T4 alone. "
+            "Packet 299 still owns named hypothyroidism. "
+            "Packet 185 still owns IVDD. "
+            "Packet 300 still owns HAC."
+        )
+        do_next.append(
+            "Name canine levothyroxine on TT4-alone. Not fT4-confirmed. "
+            "△ Plumb. Do not copy a levothyroxine table."
+        )
+        sources.append(
+            "Peterson ME, Melián C, Nichols R. Measurement of serum total "
+            "thyroxine, triiodothyronine, free thyroxine, and thyrotropin "
+            "concentrations for diagnosis of hypothyroidism in dogs. "
+            "J Am Vet Med Assoc. 1997. PMID 9394888. "
+            "Dixon RM, Mooney CT. Evaluation of serum free thyroxine and "
+            "thyrotropin concentrations in the diagnosis of canine "
+            "hypothyroidism. J Small Anim Pract. 1999. PMID 10088086. "
+            "Heseltine. Merck Veterinary Manual. Hypothyroidism in Animals. "
+            "May 2024 / May 2025. △ levothyroxine in Plumb."
+        )
+        if DEX_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no DexSP, including for TT4-alone levothyroxine."
+            )
+        if NSAID_RE.search(text) and AZOTEMIA_RE.search(text):
+            hard_stops.append(
+                "Azotemic: still no NSAID, including for TT4-alone levothyroxine."
+            )
+
+    hypo_named = (
+        spec in {"dog", "cat"}
+        and HYPOTHYROID_RE.search(text)
+        and not tt4levo_named
+    )
     if hypo_named:
         if spec == "cat":
             hypo_loc = "Iatrogenic feline hypothyroidism. Not T4-alone."

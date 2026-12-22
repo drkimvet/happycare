@@ -9095,6 +9095,41 @@ Night rule: named cephalexin / cefazolin / cefaclor / cefpodoxime / cefovecin / 
 - Attending: Horse ceftriaxone plus glossopharyngeal neuropathy — fire or skip?
 - Attending: Cat plus cefazolin plus glossopharyngeal neuropathy — which loc fires, and why?
 
+## 461. Canine levothyroxine on TT4-alone (Peterson 1997)
+
+No dedicated Plunkett TT4-alone-levothyroxine chapter in the owned SA EM splits. Packet 299 still owns named hypothyroidism / not T4-alone. Packet 185 still owns IVDD. Packet 300 still owns HAC. Packet 301 still owns feline hyperthyroidism. Peterson *J Am Vet Med Assoc* 1997 PMID 9394888 (112 cites, RCR 5.64 — loc-fit: TT4 / fT4 / TSH for diagnosis of canine hypothyroidism). Dixon and Mooney *J Small Anim Pract* 1999 PMID 10088086 (70 cites, RCR 3.49 — loc-adjacent fT4 and TSH). Kantrowitz *J Am Vet Med Assoc* 2001 PMID 11561650 (93 cites, RCR 4.09 — leftover nonthyroidal illness T4, packet 299). Kantrowitz *J Am Vet Med Assoc* 1999 PMID 10382022 (33 cites, RCR 1.74 — leftover phenobarbital T4, not this loc). Freudenberg *Tierarztl Prax* 2026 PMID 42854727 — leftover recency, not this loc. Bertin *Equine Vet J* 2024 PMID 37533378 — leftover horse, skip. PubMed weight (NIH iCite 2026-12-21; citations / journal / affiliation, not recency): loc-fit chemistry is Peterson 1997. Do not overweight leftover recency or leftover equine thyroid. Heseltine Merck May 2024 / May 2025 still names pair T4 with fT4 (equilibrium dialysis) or TSH; overdiagnosed; do not treat sick euthyroid. Dual levothyroxine plus slightly low total T4 without free T4 fires 461 without 299. Dual levothyroxine plus free T4 without negation stays 299, not this loc. Dual never-measured free T4 still fires this loc. Dual hypothyroidism without levothyroxine-plus-TT4 language stays 299, not this loc. Dual IVDD stays 185, not this loc. Dual HAC stays 300, not this loc. Human chemistry is not canine incidence. Do not harvest a 22-mcg levothyroxine table as lobby law. Do not raise levothyroxine for weight. Do not fire on bare levothyroxine. Do not fire on bare slightly low T4. Do not fire on bare hypothyroidism. On-treatment panel is monitoring, not a new diagnosis. Dogs and cats. Skip horse.
+
+Agree with Peterson 1997 / Dixon 1999 / Heseltine 2024/2025: **named levothyroxine plus slightly low total T4 without confirmatory free T4 is not fT4-confirmed.** Do not start on TT4-alone. Printed levothyroxine mcg/kg stay on the page (`△ Plumb`).
+
+Night split: named levothyroxine / thyroxine plus total T4 / TT4 / slightly low T4 is canine (or feline) levothyroxine on TT4-alone; not fT4-confirmed. Bare levothyroxine stays 299. Bare slightly low T4 stays dark. Bare hypothyroidism stays 299. Dual never-measured free T4 still fires. Dual paired free T4 stays 299. Horse does not fire.
+
+Book/public traps:
+
+- Do not harvest a 22-mcg table.
+- Do not copy a T4-alone table.
+- Do not raise levothyroxine for weight.
+- Do not send a fat dog home as hypothyroid on T4 alone.
+- Do not treat leftover nonthyroidal illness T4 as this loc (299).
+- Do not treat leftover phenobarbital T4 as this loc.
+- Do not treat leftover recency as this loc.
+- Do not treat leftover equine thyroid as this loc.
+- Do not treat named hypothyroidism-alone as this loc (299).
+- Do not treat IVDD as this loc (185).
+- Do not treat HAC as this loc (300).
+- Do not treat a paired free T4 without negation as this loc.
+- Do not treat an on-treatment panel as a new diagnosis.
+
+Night rule: named levothyroxine plus slightly low total T4 without confirmatory free T4 → **Canine levothyroxine on TT4-alone. Not fT4-confirmed.** △ Plumb.
+
+가채점 (original; not official NAVLE/board):
+- NAVLE 1: Why is slightly low total T4 plus levothyroxine not leftover-hypothyroidism-alone night?
+- NAVLE 2: Why does levothyroxine plus free T4 without negation stay 299, not this loc?
+- NAVLE 3: Dual-named “levothyroxine, slightly low total T4, never measured free T4” — which loc should fire, and why does 299 stay dark?
+- Oral: How do you tell the owner a slightly low T4 is not a lifelong thyroid pill, without inventing a mcg/kg table?
+- Attending: If the query is only “levothyroxine,” why does this gate stay dark?
+- Attending: Horse levothyroxine plus slightly low total T4 — fire or skip?
+- Attending: Cat plus levothyroxine plus slightly low total T4 — which loc fires, and why?
+
 ## 460. Canine cephalosporin-associated olfactory neuropathy (Sumner 1964)
 
 No dedicated Plunkett cephalosporin-olfactory-neuropathy chapter in the owned SA EM splits. Packet 459 still owns accessory neuropathy. Packet 458 still owns vagus neuropathy. Packet 457 still owns glossopharyngeal neuropathy. Packet 456 still owns hypoglossal neuropathy. Packet 447 still owns phrenic neuropathy. The existing big-pupil CN III loc still owns dilated / CN III without neuropath language. Packet 170 still owns dilated-fixed optic neuritis as the blindness loc. Sumner *Brain* 1964 PMID 14156077 (137 cites — loc-fit: post-traumatic first-nerve anosmia). Mott and Leopold *Med Clin North Am* 1991 PMID 1943323 (111 cites, RCR 5.43 — loc-adjacent disorders of taste and smell). Kirschenbaum *Lancet* 2020 PMID 32659210 (86 cites, RCR 4.58 — leftover COVID inflammatory olfactory neuropathy, not this loc). Hwang *Acta Neurol Taiwan* 2006 PMID 16599281 (119 cites, RCR 2.82 — leftover SARS olfactory neuropathy, not this loc). Justusson *Headache* 2016 PMID 27699779 (0 cites — leftover iatrogenic olfactory neuropathy, not this loc). PubMed `ceftriaxone AND (olfactory neuropathy OR olfactory nerve palsy)` returned 0 items. PubMed weight (NIH iCite 2026-12-20; citations / journal / affiliation, not recency): loc-fit chemistry is Sumner 1964. Do not overweight leftover recency or leftover infectious COVID/SARS. Packet 459 still owns accessory neuropathy. Packet 458 still owns vagus neuropathy. Packet 457 still owns glossopharyngeal neuropathy. Packet 456 still owns hypoglossal neuropathy. Packet 455 still owns trochlear neuropathy. Packet 454 still owns abducens neuropathy. Packet 453 still owns oculomotor neuropathy. Packet 452 still owns vestibulocochlear neuropathy. Packet 451 still owns trigeminal neuropathy. Packet 450 still owns facial neuropathy. Packet 449 still owns cranial neuropathy. Packet 447 still owns phrenic neuropathy. The existing big-pupil CN III loc still owns dilated / CN III. Packet 170 still owns dilated-fixed optic neuritis. Packet 137 still owns facial CN VII. Packet 401 still owns cephalosporin poor CSF penetration. Dual olfactory neuropathy without CSF / encephalitis language fires 460 without 401. Dual accessory neuropathy stays 459, not this loc. Dual CN I without neuropath language stays dark, not this loc. Dual first-nerve without neuropath language stays dark, not this loc. Dual vagus neuropathy stays 458, not this loc. Dual glossopharyngeal neuropathy stays 457, not this loc. Dual hypoglossal neuropathy stays 456, not this loc. Dual phrenic neuropathy stays 447, not this loc. Dual trochlear neuropathy stays 455, not this loc. Dual abducens neuropathy stays 454, not this loc. Dual oculomotor neuropathy stays 453, not this loc. Dual vestibulocochlear neuropathy stays 452, not this loc. Dual optic neuritis stays 448, not this loc. Dual trigeminal neuropathy stays 451, not this loc. Dual GBS stays 441, not this loc. Dual encephalitis stays 438, not this loc. Packet 402 still owns cephalosporin seizures. Packet 410 still owns cefepime neurotoxicity. Packet 415 still owns DRESS. Human chemistry is not canine incidence. Do not harvest a cephalosporin mg/kg table as lobby law. Do not fire on bare cephalexin. Do not fire on bare seizure. Do not fire on CN I without neuropath language. Do not fire on first-nerve without neuropath language. Do not fire on accessory neuropathy without olfactory neuropathy language. Dogs and cats. Skip horse.

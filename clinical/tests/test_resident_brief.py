@@ -23535,6 +23535,101 @@ class ResidentBriefTests(unittest.TestCase):
         self.assertNotIn("feline cephalosporin-associated olfactory neuropathy", loc)
         self.assertIsNone(b["mg_per_kg"])
 
+    def test_canine_tt4levo_is_not_ft4_confirmed(self):
+        b = analyze("dog", "levothyroxine, slightly low total T4")
+        loc = b["localization"].lower()
+        self.assertIn("canine levothyroxine on tt4-alone", loc)
+        self.assertIn("not ft4-confirmed", loc)
+        self.assertNotIn("canine hypothyroidism", loc)
+        joined = " ".join(b["hard_stops"] + b["do_not"] + b["do_next"]).lower()
+        self.assertIn("do not raise levothyroxine for weight", joined)
+        self.assertIn("22-mcg table", joined)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_never_measured_free_t4_still_fires_tt4levo(self):
+        b = analyze(
+            "dog",
+            "levothyroxine, slightly low total T4, never measured free T4",
+        )
+        loc = b["localization"].lower()
+        self.assertIn("canine levothyroxine on tt4-alone", loc)
+        self.assertIn("not ft4-confirmed", loc)
+        self.assertNotIn("canine hypothyroidism", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_functional_t4_not_measured_fires_tt4levo(self):
+        b = analyze(
+            "dog",
+            "thyroxine, slightly low total T4, functional T4 was not measured",
+        )
+        loc = b["localization"].lower()
+        self.assertIn("canine levothyroxine on tt4-alone", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_paired_free_t4_is_not_tt4levo(self):
+        b = analyze("dog", "levothyroxine, total T4, free T4")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine levothyroxine on tt4-alone", loc)
+        self.assertNotIn("not ft4-confirmed", loc)
+        self.assertIn("canine hypothyroidism", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_bare_levothyroxine_is_not_tt4levo(self):
+        b = analyze("dog", "levothyroxine")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine levothyroxine on tt4-alone", loc)
+        self.assertNotIn("not ft4-confirmed", loc)
+        self.assertIn("canine hypothyroidism", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_bare_slightly_low_t4_is_not_tt4levo(self):
+        b = analyze("dog", "slightly low total T4")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine levothyroxine on tt4-alone", loc)
+        self.assertNotIn("not ft4-confirmed", loc)
+        self.assertNotIn("canine hypothyroidism", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_hypothyroidism_alone_is_not_tt4levo(self):
+        b = analyze("dog", "hypothyroidism")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine levothyroxine on tt4-alone", loc)
+        self.assertNotIn("not ft4-confirmed", loc)
+        self.assertIn("canine hypothyroidism", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_feline_tt4levo_fires(self):
+        b = analyze("cat", "levothyroxine, slightly low total T4")
+        loc = b["localization"].lower()
+        self.assertIn("feline levothyroxine on tt4-alone", loc)
+        self.assertIn("not ft4-confirmed", loc)
+        self.assertNotIn("canine levothyroxine on tt4-alone", loc)
+        self.assertNotIn("iatrogenic feline hypothyroidism", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_horse_is_not_tt4levo(self):
+        b = analyze("horse", "levothyroxine, slightly low total T4")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine levothyroxine on tt4-alone", loc)
+        self.assertNotIn("feline levothyroxine on tt4-alone", loc)
+        self.assertNotIn("not ft4-confirmed", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_ivdd_is_not_tt4levo(self):
+        b = analyze("dog", "IVDD, back pain")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine levothyroxine on tt4-alone", loc)
+        self.assertNotIn("not ft4-confirmed", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
+    def test_hac_is_not_tt4levo(self):
+        b = analyze("dog", "hyperadrenocorticism")
+        loc = (b["localization"] or "").lower()
+        self.assertNotIn("canine levothyroxine on tt4-alone", loc)
+        self.assertNotIn("not ft4-confirmed", loc)
+        self.assertIn("canine hyperadrenocorticism", loc)
+        self.assertIsNone(b["mg_per_kg"])
+
     def test_pancreatitis_jaundice_concatenates_not_mucocele(self):
         b = analyze("dog", "pancreatitis, jaundice")
         loc = (b["localization"] or "").lower()

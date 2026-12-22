@@ -142,6 +142,7 @@ class PublicCardInvariants(unittest.TestCase):
         self.assertIn("do not pirate mosby", NAVLE_SYLL.lower())
         self.assertIn("gene leftovers 285–298 are closed", NAVLE_SYLL.lower())
         self.assertIn("canine hypothyroidism", NAVLE_SYLL.lower())
+        self.assertIn("levothyroxine on tt4-alone", NAVLE_SYLL.lower())
 
     def test_verification_log_flags_outdated_and_unit_traps(self):
         self.assertIn("tartaric", VERIF.lower())
@@ -716,6 +717,8 @@ class PublicCardInvariants(unittest.TestCase):
         self.assertIn("not snx14", VERIF.lower())
         self.assertIn("canine hypothyroidism", VERIF.lower())
         self.assertIn("not t4-alone", VERIF.lower())
+        self.assertIn("levothyroxine on tt4-alone", VERIF.lower())
+        self.assertIn("not ft4-confirmed", VERIF.lower())
         self.assertIn("canine hyperadrenocorticism", VERIF.lower())
         self.assertIn("not cushing reflex", VERIF.lower())
         self.assertIn("feline hyperthyroidism", VERIF.lower())
@@ -1601,6 +1604,8 @@ class PublicCardInvariants(unittest.TestCase):
         self.assertIn("`dc-cehacc`", MACRO)
         self.assertIn("`ddx-ceholf`", MACRO)
         self.assertIn("`dc-ceholf`", MACRO)
+        self.assertIn("`ddx-tt4levo`", MACRO)
+        self.assertIn("`dc-tt4levo`", MACRO)
         self.assertIn("do not flex the neck", MACRO.lower())
         self.assertIn("ventral fix", MACRO.lower())
         self.assertIn("mri or myelo", MACRO.lower())
@@ -1735,6 +1740,8 @@ class PublicCardInvariants(unittest.TestCase):
         self.assertIn("not snx14", MACRO.lower())
         self.assertIn("canine hypothyroidism", MACRO.lower())
         self.assertIn("not t4-alone", MACRO.lower())
+        self.assertIn("levothyroxine on tt4-alone", MACRO.lower())
+        self.assertIn("not ft4-confirmed", MACRO.lower())
         self.assertIn("canine hyperadrenocorticism", MACRO.lower())
         self.assertIn("not cushing reflex", MACRO.lower())
         self.assertIn("feline hyperthyroidism", MACRO.lower())
@@ -2344,6 +2351,8 @@ class PublicCardInvariants(unittest.TestCase):
             "not snx14",
             "canine hypothyroidism",
             "not t4-alone",
+            "canine levothyroxine on tt4-alone",
+            "not ft4-confirmed",
             "canine hyperadrenocorticism",
             "not cushing reflex",
             "feline hyperthyroidism",
