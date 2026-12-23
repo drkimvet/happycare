@@ -70,12 +70,26 @@ def main():
         FONT,
         10.5,
     )
+    doc[10].insert_text(
+        (48, 684),
+        "A pet poison hotline can also help if you cannot reach a clinic.",
+        fontfile=FONT,
+        fontsize=10.5,
+        color=INK,
+    )
     replace_span(
         doc[12],
         "Bain M. Separation Anxiety in Dogs. Today's Veterinary Practice, May/June 2025.",
         "Bain M. Algorithmic Approach: Separation Anxiety in Dogs. Today's Veterinary Practice, May/June 2025.",
         FONT,
         10,
+    )
+    replace_span(
+        doc[12],
+        "toolkit: canine separation anxiety. aaha.org",
+        "toolkit sample case: canine separation anxiety. aaha.org",
+        FONT,
+        11,
     )
 
     LOCAL_OUT.parent.mkdir(parents=True, exist_ok=True)

@@ -23,7 +23,7 @@ What is inside:
 
 You receive one US Letter PDF. Type into it with a free PDF reader, or print it. Nothing is shipped.
 
-This is a record, not a treatment or training plan. It does not diagnose separation anxiety or replace veterinary care. If your dog is injured, unwell, or changed suddenly, call your vet first.
+This is a record, not a treatment, training plan, or medical product. It does not diagnose separation anxiety or replace veterinary care. If your dog is injured, unwell, or changed suddenly, call your vet first.
 
 Made with the help of AI tools.
 
@@ -51,9 +51,15 @@ Opening soon. Comment “leave” if you want the link when checkout is live.
 
 ## Gumroad support note (optional)
 
-Subject: Digital pet health log — allowed?
+Email: support@gumroad.com
 
-I want to sell a $9 fillable PDF for dog owners. It is a household observation log they can bring to their own veterinarian. It does not diagnose, treat, or ship a physical product, and it says it does not create a veterinary relationship. Is that allowed under your medical-product rules?
+Subject: Digital pet observation log — allowed?
+
+I want to sell a $9 fillable PDF for dog owners. It is a household observation log they can bring to their own veterinarian. It does not diagnose, treat, prescribe, or ship a physical product, and it says it does not create a veterinary relationship.
+
+Your help article “Things not allowed on Gumroad” lists “food products, medical products, skincare or beauty supplies,” and gumroad.com/prohibited (revised 16 September 2026) bans pharmacies, internet pharmacies, and pseudo pharmaceuticals. This file is a digital form, not a drug, device, or clinic.
+
+Is a pet behavior log in that medical-products category, or is it allowed as a digital download?
 
 ## File to upload
 
